@@ -718,3 +718,76 @@ box-shadow:0 10px 25px rgba(0,0,0,0.35);
 transform:scale(1.02);
 }
 
+/* ==================================================
+   PAGE STAGE — GALERIES ET IMAGES
+================================================== */
+
+.stage-page .stage-gallery {
+  width: 100%;
+  margin: 35px auto 0;
+}
+
+/* Galerie avec une seule image */
+
+.stage-page .stage-gallery-single {
+  display: flex;
+  justify-content: center;
+  max-width: 780px;
+}
+
+/* Galerie avec deux images */
+
+.stage-page .stage-gallery-double {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1050px;
+}
+
+/* Bloc de chaque capture */
+
+.stage-page .stage-gallery .project-shot {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 14px;
+}
+
+/* Images */
+
+.stage-page .stage-gallery .project-shot img {
+  display: block;
+  width: 100%;
+  height: 330px;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+/* Légendes */
+
+.stage-page .stage-gallery .project-shot figcaption {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Téléphone */
+
+@media (max-width: 768px) {
+
+  .stage-page .stage-gallery-double {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+
+  .stage-page .stage-gallery .project-shot {
+    max-width: 100%;
+  }
+
+  .stage-page .stage-gallery .project-shot img {
+    height: auto;
+    max-height: 330px;
+  }
+}

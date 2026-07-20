@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    Stage AP-HP — Hôpital Avicenne | Thileepan Edvin
+  </title>
+
+  <meta
+    name="description"
+    content="Présentation du stage de Thileepan Edvin à l'Hôpital Avicenne AP-HP : audit fonctionnel, analyse backend, intégration LDAP et amélioration d'une application web."
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body class="stage-page">
+
+<!-- HEADER -->
+
+<header class="site-header">
+
+  <div class="container header-container">
+
+    <a href="index.html" class="logo">
+      <span class="logo-light">THILEEPAN</span>
+      <span class="logo-accent">EDVIN</span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="index.html#projets">← Retour</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <button
+      id="theme-toggle"
+      class="theme-toggle"
+      aria-label="Changer le thème"
+    >
+      🌙
+    </button>
+
+  </div>
+
+</header>
+
+
+<main>
+
+  <!-- PRÉSENTATION DU STAGE -->
+
+  <section class="project-hero">
+
+    <div class="container narrow">
+
+      <p class="section-kicker">
+        Stage de deuxième année — BUT Informatique
+      </p>
+
+      <h1>
+        Stage AP-HP — Hôpital Avicenne
+      </h1>
+
+      <p class="project-intro">
+        Analyse et amélioration d’un prototype d’application web
+        destiné au pilotage d’une Unité de Diagnostic Rapide.
+
+        Mon travail a porté sur l’audit fonctionnel, l’analyse du backend,
+        l’intégration LDAP / Active Directory et la correction de plusieurs
+        problèmes liés aux dossiers patients et aux utilisateurs.
+      </p>
+
+      <div class="tags big-tags">
+        <span>Java</span>
+        <span>Spring Boot</span>
+        <span>PostgreSQL</span>
+        <span>LDAP</span>
+        <span>Active Directory</span>
+        <span>Maven</span>
+      </div>
+
+      <div class="hero-actions">
+
+  
+        <a
+          href="index.html#projets"
+          class="btn btn-secondary"
+        >
+          Retour aux projets
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTEXTE DU STAGE -->
+
+  <section class="section">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <h2>Contexte du stage</h2>
+
+        <p class="section-subtitle">
+          Stage réalisé du 20 avril au 12 juin 2026 au sein de
+          l’Hôpital Avicenne, établissement rattaché à l’AP-HP.
+        </p>
+
+      </div>
+
+
+      <div class="project-info-grid">
+
+        <div class="info-card">
+
+          <h3>Structure d’accueil</h3>
+
+          <p>
+            L’AP-HP regroupe plusieurs établissements hospitaliers
+            en Île-de-France. Mon stage s’est déroulé à l’Hôpital
+            Avicenne, dans un environnement où les outils informatiques
+            doivent être fiables, sécurisés et adaptés aux besoins médicaux.
+          </p>
+
+        </div>
+
+
+        <div class="info-card">
+
+          <h3>Besoin métier</h3>
+
+          <p>
+            Le projet répondait à un besoin de l’Unité de Diagnostic
+            Rapide de Jean-Verdier : remplacer progressivement
+            un fichier partagé par une application permettant de
+            centraliser les données patients et de suivre l’activité du service.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="project-gallery stage-gallery stage-gallery-single">
+
+        <figure class="project-shot">
+
+          <img
+            src="./assets/images/Stage/connexion_udr.png"
+            alt="Page de connexion de l'application UDR"
+            loading="lazy"
+          >
+
+          <figcaption>
+            Page de connexion du prototype de pilotage UDR
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- OBJECTIFS -->
+
+  <section class="section section-alt">
+
+    <div class="container narrow">
+
+      <div class="section-heading">
+
+        <h2>Objectifs de ma mission</h2>
+
+        <p class="section-subtitle">
+          Comprendre le prototype existant, identifier ses limites
+          et contribuer à sa fiabilisation dans un environnement hospitalier.
+        </p>
+
+      </div>
+
+
+      <div class="project-info-grid">
+
+        <div class="info-card">
+
+          <h3>Analyser l’existant</h3>
+
+          <ul>
+            <li>Découvrir le fonctionnement général du POC</li>
+            <li>Tester les principales fonctionnalités</li>
+            <li>Identifier les bugs visibles côté utilisateur</li>
+            <li>Comprendre l’architecture du backend</li>
+          </ul>
+
+        </div>
+
+
+        <div class="info-card">
+
+          <h3>Améliorer l’application</h3>
+
+          <ul>
+            <li>Renforcer la validation des données</li>
+            <li>Améliorer la cohérence des dossiers patients</li>
+            <li>Sécuriser certaines actions administratives</li>
+            <li>Intégrer l’authentification Active Directory</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MISSION 1 -->
+
+  <section class="section">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <p class="section-kicker">
+          Mission 1
+        </p>
+
+        <h2>
+          Audit fonctionnel du prototype
+        </h2>
+
+        <p class="section-subtitle">
+          La première étape a consisté à tester l’application
+          comme un utilisateur afin d’identifier les anomalies,
+          les incohérences et les fonctionnalités à améliorer.
+        </p>
+
+      </div>
+
+
+      <div class="project-info-grid">
+
+        <div class="info-card">
+
+          <h3>Modules testés</h3>
+
+          <ul>
+            <li>Création et modification des dossiers patients</li>
+            <li>Gestion des utilisateurs</li>
+            <li>Statistiques et graphiques</li>
+            <li>Import et export CSV</li>
+            <li>Journal d’audit</li>
+            <li>Commentaires et activité HDJ</li>
+          </ul>
+
+        </div>
+
+
+        <div class="info-card">
+
+          <h3>Problèmes observés</h3>
+
+          <ul>
+            <li>Valeurs incohérentes acceptées dans les formulaires</li>
+            <li>Dates saisies dans un ordre illogique</li>
+            <li>Messages d’erreur parfois insuffisants</li>
+            <li>Imports CSV bloqués ou incomplets</li>
+            <li>Données pouvant fausser les statistiques</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+
+      <div class="project-gallery stage-gallery stage-gallery-double">
+
+        <figure class="project-shot">
+
+          <img
+            src="./assets/images/Stage/accueil_udr.png"
+            alt="Page d'accueil de l'application UDR"
+            loading="lazy"
+          >
+
+          <figcaption>
+            Tableau de bord principal du prototype
+          </figcaption>
+
+        </figure>
+
+
+        <figure class="project-shot">
+
+          <img
+            src="./assets/images/Stage/incoherence_patient.png"
+            alt="Exemple de données incohérentes dans un dossier patient"
+            loading="lazy"
+          >
+
+          <figcaption>
+            Exemple d’incohérence détectée dans un dossier patient
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MISSION 2 -->
+
+  <section class="section section-alt">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <p class="section-kicker">
+          Mission 2
+        </p>
+
+        <h2>
+          Analyse technique du backend
+        </h2>
+
+        <p class="section-subtitle">
+          Après l’audit fonctionnel, j’ai étudié le code source
+          afin de relier les problèmes observés dans l’interface
+          aux différentes couches du backend.
+        </p>
+
+      </div>
+
+
+      <div class="project-info-grid">
+
+        <div class="info-card">
+
+          <h3>Architecture étudiée</h3>
+
+          <ul>
+            <li>Contrôleurs Spring Boot</li>
+            <li>Services et logique métier</li>
+            <li>DTO de création et de modification</li>
+            <li>Entités Java</li>
+            <li>Repositories PostgreSQL</li>
+            <li>Spring Security</li>
+          </ul>
+
+        </div>
+
+
+        <div class="info-card">
+
+          <h3>Analyse réalisée</h3>
+
+          <ul>
+            <li>Recherche de l’origine des anomalies</li>
+            <li>Étude du parcours complet des données</li>
+            <li>Analyse des validations existantes</li>
+            <li>Étude des champs dynamiques</li>
+            <li>Analyse de l’import et de l’export CSV</li>
+            <li>Préparation de pistes de correction</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+
+      <div class="project-gallery stage-gallery stage-gallery-double">
+
+        <figure class="project-shot">
+
+          <img
+            src="./assets/images/Stage/code_backend.png"
+            alt="Analyse du code backend dans IntelliJ IDEA"
+            loading="lazy"
+          >
+
+          <figcaption>
+            Analyse des services, contrôleurs, DTO et repositories
+          </figcaption>
+
+        </figure>
+
+
+        <figure class="project-shot">
+
+          <img
+            src="./assets/images/Stage/code_commentaires.png"
+            alt="Exemple de code commenté analysé pendant le stage"
+            loading="lazy"
+          >
+
+          <figcaption>
+            Étude du fonctionnement et de la sécurité du backend
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ENVIRONNEMENT TECHNIQUE -->
+
+  <section class="section">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <h2>
+          Environnement technique
+        </h2>
+
+        <p class="section-subtitle">
+          Mise en place d’un environnement local et d’une machine
+          virtuelle Linux pour compiler, transférer et tester l’application.
+        </p>
+
+      </div>
+
+
+      <div class="project-info-grid">
+
+        <div class="info-card">
+
+          <h3>Technologies utilisées</h3>
+
+          <ul>
+            <li>Java et Spring Boot</li>
+            <li>Spring Security</li>
+            <li>PostgreSQL</li>
+            <li>Maven</li>
+            <li>IntelliJ IDEA</li>
+            <li>Git et GitHub</li>
+            <li>Machine virtuelle Linux</li>
+          </ul>
+
+        </div>
+
+
+        <div class="info-card">
+
+          <h3>Cycle de travail</h3>
+
+          <ul>
+            <li>Analyse et modification du projet en local</li>
+            <li>Compilation avec Maven</li>
+            <li>Génération du fichier JAR</li>
+            <li>Transfert du fichier vers la machine virtuelle</li>
+            <li>Lancement avec la base PostgreSQL</li>
+            <li>Vérification du fonctionnement dans le navigateur</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+
+      <div class="project-gallery stage-gallery stage-gallery-single">
+
+        <figure class="project-shot">
+
+          <img
+            src="./assets/images/Stage/transfert_vm.png"
+            alt="Transfert et lancement du projet sur une machine virtuelle"
+            loading="lazy"
+          >
+
+          <figcaption>
+            Transfert du fichier JAR et lancement de l’application sur la VM
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MISSION 3 -->
+
+  <section class="section section-alt">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <p class="section-kicker">
+          Mission 3
+        </p>
+
+        <h2>
+          Intégration LDAP / Active Directory
+        </h2>
+
+        <p class="section-subtitle">
+          Adaptation du système d’authentification afin de permettre
+          aux utilisateurs de se connecter avec leurs identifiants
+          professionnels AP-HP.
+        </p>
+
+      </div>
+
+
+      <div class="project-info-grid">
+
+        <div class="info-card">
+
+          <h3>Système hybride</h3>
+
+          <ul>
+            <li>Active Directory pour l’authentification</li>
+            <li>Groupes AD pour déterminer les droits</li>
+            <li>PostgreSQL pour les profils applicatifs</li>
+            <li>Spring Security pour la gestion des accès</li>
+          </ul>
+
+        </div>
+
+
+        <div class="info-card">
+
+          <h3>Gestion des rôles</h3>
+
+          <ul>
+            <li>Groupe administrateurs : rôle ADMINISTRATEUR</li>
+            <li>Groupe médecins : rôle MÉDECIN</li>
+            <li>Aucun groupe autorisé : accès refusé</li>
+            <li>Création automatique du profil lors de la première connexion</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+
+      <div class="project-gallery stage-gallery stage-gallery-double">
+
+        <figure class="project-shot">
+
+          <img
+            src="./assets/images/Stage/ldap_configuration.png"
+            alt="Configuration LDAP ajoutée dans l'application Spring Boot"
+            loading="lazy"
+          >
+
+          <figcaption>
+            Configuration LDAP ajoutée au projet Spring Boot
+          </figcaption>
+
+        </figure>
+
+
+        <figure class="project-shot">
+
+          <img
+            src="./assets/images/Stage/roles_postgresql.png"
+            alt="Vérification des utilisateurs et des rôles dans PostgreSQL"
+            loading="lazy"
+          >
+
+          <figcaption>
+            Vérification des profils et des rôles dans PostgreSQL
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MISSION 4 -->
+
+  <section class="section">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <p class="section-kicker">
+          Mission 4
+        </p>
+
+        <h2>
+          Développement et correction du POC
+        </h2>
+
+        <p class="section-subtitle">
+          Correction des anomalies prioritaires identifiées pendant
+          les tests et validées avec mon maître de stage.
+        </p>
+
+      </div>
+
+
+      <div class="project-info-grid">
+
+        <div class="info-card">
+
+          <h3>Dossiers patients</h3>
+
+          <ul>
+            <li>Validation des noms et prénoms</li>
+            <li>Contrôle du format de l’IPP</li>
+            <li>Code postal limité à cinq chiffres</li>
+            <li>Vérification des dates futures</li>
+            <li>Contrôle de la cohérence chronologique</li>
+            <li>Renforcement du calcul du statut du dossier</li>
+          </ul>
+
+        </div>
+
+
+        <div class="info-card">
+
+          <h3>Gestion des utilisateurs</h3>
+
+          <ul>
+            <li>Validation des logins professionnels</li>
+            <li>Prise en charge des adresses e-mail AP-HP</li>
+            <li>Amélioration des messages d’erreur</li>
+            <li>Suppression des faux messages de succès</li>
+            <li>Protection contre l’auto-désactivation d’un administrateur</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+
+      <div class="project-gallery stage-gallery stage-gallery-double">
+
+        <figure class="project-shot">
+
+          <img
+            src="./assets/images/Stage/validation_patient.png"
+            alt="Contrôle ajouté lors de la création d'un patient"
+            loading="lazy"
+          >
+
+          <figcaption>
+            Rejet automatique des données patient incohérentes
+          </figcaption>
+
+        </figure>
+
+
+        <figure class="project-shot">
+
+          <img
+            src="./assets/images/Stage/validation_utilisateur.png"
+            alt="Message d'erreur lors de la création d'un utilisateur"
+            loading="lazy"
+          >
+
+          <figcaption>
+            Amélioration de la validation et des messages utilisateur
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- TESTS ET VALIDATION -->
+
+  <section class="section section-alt">
+
+    <div class="container narrow">
+
+      <div class="section-heading">
+
+        <h2>
+          Tests et validation
+        </h2>
+
+        <p class="section-subtitle">
+          Chaque correction a été vérifiée avec plusieurs scénarios
+          fonctionnels et des requêtes SQL de contrôle.
+        </p>
+
+      </div>
+
+
+      <div class="project-info-grid">
+
+        <div class="info-card">
+
+          <h3>Tests fonctionnels</h3>
+
+          <ul>
+            <li>Saisie volontaire de données incorrectes</li>
+            <li>Tests de dates médicales incompatibles</li>
+            <li>Tests de différents formats de login</li>
+            <li>Vérification des messages affichés</li>
+            <li>Contrôle des actions administratives sensibles</li>
+          </ul>
+
+        </div>
+
+
+        <div class="info-card">
+
+          <h3>Vérifications techniques</h3>
+
+          <ul>
+            <li>Compilation du projet avec Maven</li>
+            <li>Analyse des logs du backend</li>
+            <li>Inspection des requêtes HTTP avec le navigateur</li>
+            <li>Requêtes SQL dans PostgreSQL</li>
+            <li>Comparaison entre la base et l’interface</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- LIMITE TECHNIQUE -->
+
+  <section class="section">
+
+    <div class="container narrow">
+
+      <div class="section-heading">
+
+        <h2>
+          Une limite technique identifiée
+        </h2>
+
+        <p class="section-subtitle">
+          Certains champs dynamiques, comme le sexe, le médecin traitant,
+          le mode de contact ou le champ « adressé par », nécessitaient
+          une analyse plus approfondie.
+        </p>
+
+      </div>
+
+
+      <div class="project-info-grid">
+
+        <div class="info-card">
+
+          <h3>Chemin complet de la donnée</h3>
+
+          <ul>
+            <li>Formulaire HTML</li>
+            <li>JavaScript</li>
+            <li>Appel API</li>
+            <li>Contrôleur backend</li>
+            <li>Service métier</li>
+            <li>Base PostgreSQL</li>
+            <li>Affichage dans le dossier patient</li>
+          </ul>
+
+        </div>
+
+
+        <div class="info-card">
+
+          <h3>Décision adoptée</h3>
+
+          <p>
+            J’ai choisi de ne pas modifier largement cette partie
+            sans comprendre entièrement son fonctionnement.
+
+            Cette démarche prudente permettait d’éviter d’introduire
+            une régression dans une application manipulant des données sensibles.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- BILAN -->
+
+  <section class="section section-alt">
+
+    <div class="container narrow">
+
+      <div class="section-heading">
+
+        <h2>
+          Bilan du stage
+        </h2>
+
+        <p class="section-subtitle">
+          Une expérience professionnelle qui m’a permis de progresser
+          techniquement et de découvrir le rôle essentiel de
+          l’informatique dans un environnement hospitalier.
+        </p>
+
+      </div>
+
+
+      <div class="project-info-grid">
+
+        <div class="info-card">
+
+          <h3>Compétences techniques</h3>
+
+          <ul>
+            <li>Analyse d’une application existante</li>
+            <li>Développement backend avec Spring Boot</li>
+            <li>Utilisation de PostgreSQL</li>
+            <li>Authentification LDAP et Active Directory</li>
+            <li>Débogage et analyse des logs</li>
+            <li>Tests fonctionnels et validation des données</li>
+          </ul>
+
+        </div>
+
+
+        <div class="info-card">
+
+          <h3>Compétences professionnelles</h3>
+
+          <ul>
+            <li>Autonomie</li>
+            <li>Rigueur</li>
+            <li>Communication avec une équipe technique</li>
+            <li>Compréhension d’un besoin métier</li>
+            <li>Présentation et justification de mes choix</li>
+            <li>Prise en compte des risques de régression</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+  <div class="container footer-container">
+
+    <p>
+      © 2026 Thileepan Edvin — Portfolio
+    </p>
+
+  </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
