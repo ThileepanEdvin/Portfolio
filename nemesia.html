@@ -1,108 +1,162 @@
 <!DOCTYPE html>
+
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEMESIA — Projet | Thileepan Edvin</title>
-  <meta name="description" content="Projet JavaFX NEMESIA : jeu 2D avec collisions, gravité, inventaire et architecture MVC." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-</head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n="t1">NEMESIA — Projet | Thileepan Edvin</title>
+<meta content="Projet JavaFX NEMESIA : jeu 2D avec collisions, gravité, inventaire et architecture MVC." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet">
+</link><style>
+.language-toggle {
+  font-family: inherit;
+  font-weight: 800;
+  letter-spacing: .04em;
+  min-width: 44px;
+  cursor: pointer;
+}
+</style></head>
 <body>
-  <header class="site-header">
-    <div class="container header-container">
-      <a href="index.html" class="logo">
-        <span class="logo-light">THILEEPAN</span>
-        <span class="logo-accent">EDVIN</span>
-      </a>
-
-      <nav class="main-nav">
-        <a href="index.html#projets">← Retour</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-
-      <button id="theme-toggle" class="theme-toggle" aria-label="Changer le thème">🌙</button>
-    </div>
-  </header>
-
-  <main>
-    <section class="project-hero">
-      <div class="container narrow">
-        <p class="section-kicker">Projet JavaFX</p>
-        <h1>NEMESIA — Jeu 2D JavaFX</h1>
-        <p class="project-intro">
+<header class="site-header">
+<div class="container header-container">
+<a class="logo" href="index.html">
+<span class="logo-light">THILEEPAN</span>
+<span class="logo-accent">EDVIN</span>
+</a>
+<nav class="main-nav">
+<a data-i18n="t2" href="index.html#projets">← Retour</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+<button aria-label="Passer le site en anglais" class="theme-toggle language-toggle" id="language-toggle" type="button">EN</button><button aria-label="Changer le thème" class="theme-toggle" data-theme-aria-en="Change theme" data-theme-aria-fr="Changer le thème" id="theme-toggle">🌙</button>
+</div>
+</header>
+<main>
+<section class="project-hero">
+<div class="container narrow">
+<p class="section-kicker" data-i18n="t3">Projet JavaFX</p>
+<h1 data-i18n="t4">NEMESIA — Jeu 2D JavaFX</h1>
+<p class="project-intro" data-i18n="t5">
           Projet de jeu 2D inspiré de Terraria intégrant déplacement, saut, gravité,
           collisions, inventaire et terrain matriciel avec une architecture MVC claire.
         </p>
+<div class="tags big-tags">
+<span>Java</span>
+<span>JavaFX</span>
+<span>MVC</span>
+<span>Collisions</span>
+<span data-i18n="t6">Inventaire</span>
+</div>
+<div class="hero-actions">
+<a class="btn btn-primary" data-i18n="t7" href="https://github.com/ThileepanEdvin" rel="noreferrer" target="_blank">Voir sur GitHub</a>
+<a class="btn btn-secondary" data-i18n="t8" href="index.html#projets">Retour aux projets</a>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="container narrow">
+<div class="project-gallery">
+<figure class="project-shot">
+<img alt="Menu principal NEMESIA" data-i18n-alt="a23" src="assets/images/Nemesia/accueil_Nemesia.png"/>
+<figcaption data-i18n="t9">Menu principal — ambiance générale et interface</figcaption>
+</figure>
+<figure class="project-shot">
+<img alt="Gameplay NEMESIA" data-i18n-alt="a24" src="assets/images/Nemesia/Spawn.png"/>
+<figcaption data-i18n="t10">Gameplay — terrain, maison, HUD et inventaire</figcaption>
+</figure>
+<figure class="project-shot small-centered-shot">
+<img alt="Table de craft NEMESIA" data-i18n-alt="a25" src="assets/images/Nemesia/za1.png"/>
+<figcaption data-i18n="t11">Table de craft — échange de matériaux contre des armes</figcaption>
+</figure>
+</div>
+<div class="project-info-grid">
+<div class="info-card">
+<h3 data-i18n="t12">Fonctionnalités</h3>
+<ul>
+<li data-i18n="t13">Déplacement horizontal, saut et gravité</li>
+<li data-i18n="t14">Collisions avec le terrain</li>
+<li data-i18n="t15">Inventaire et sélection d’objets</li>
+<li data-i18n="t16">Terrain matriciel avec affichage dynamique</li>
+<li data-i18n="t17">Organisation MVC</li>
+</ul>
+</div>
+<div class="info-card">
+<h3 data-i18n="t18">Ce que cela montre</h3>
+<ul>
+<li data-i18n="t19">Maîtrise de Java et JavaFX</li>
+<li data-i18n="t20">Structuration propre du projet</li>
+<li data-i18n="t21">Gestion logique d’un jeu 2D</li>
+<li data-i18n="t22">Travail sur l’interface et l’interaction utilisateur</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container footer-container">
+<p>© 2026 Thileepan Edvin — Portfolio</p>
+</div>
+</footer>
+<script src="script.js"></script><script>
+(() => {
+  const translations = {"t1": {"fr": "NEMESIA — Projet | Thileepan Edvin", "en": "NEMESIA — Project | Thileepan Edvin"}, "t2": {"fr": "← Retour", "en": "← Back"}, "t3": {"fr": "Projet JavaFX", "en": "JavaFX Project"}, "t4": {"fr": "NEMESIA — Jeu 2D JavaFX", "en": "NEMESIA — 2D JavaFX Game"}, "t5": {"fr": "Projet de jeu 2D inspiré de Terraria intégrant déplacement, saut, gravité, collisions, inventaire et terrain matriciel avec une architecture MVC claire.", "en": "2D game project inspired by Terraria, featuring movement, jumping, gravity, collisions, an inventory system and a matrix-based terrain with a clear MVC architecture."}, "t6": {"fr": "Inventaire", "en": "Inventory"}, "t7": {"fr": "Voir sur GitHub", "en": "View on GitHub"}, "t8": {"fr": "Retour aux projets", "en": "Back to projects"}, "t9": {"fr": "Menu principal — ambiance générale et interface", "en": "Main menu — overall atmosphere and interface"}, "t10": {"fr": "Gameplay — terrain, maison, HUD et inventaire", "en": "Gameplay — terrain, house, HUD and inventory"}, "t11": {"fr": "Table de craft — échange de matériaux contre des armes", "en": "Crafting table — exchanging materials for weapons"}, "t12": {"fr": "Fonctionnalités", "en": "Features"}, "t13": {"fr": "Déplacement horizontal, saut et gravité", "en": "Horizontal movement, jumping and gravity"}, "t14": {"fr": "Collisions avec le terrain", "en": "Terrain collisions"}, "t15": {"fr": "Inventaire et sélection d’objets", "en": "Inventory and item selection"}, "t16": {"fr": "Terrain matriciel avec affichage dynamique", "en": "Matrix-based terrain with dynamic rendering"}, "t17": {"fr": "Organisation MVC", "en": "MVC organisation"}, "t18": {"fr": "Ce que cela montre", "en": "What It Demonstrates"}, "t19": {"fr": "Maîtrise de Java et JavaFX", "en": "Java and JavaFX proficiency"}, "t20": {"fr": "Structuration propre du projet", "en": "Clean project structure"}, "t21": {"fr": "Gestion logique d’un jeu 2D", "en": "2D game logic management"}, "t22": {"fr": "Travail sur l’interface et l’interaction utilisateur", "en": "User interface and interaction design"}, "a23": {"fr": "Menu principal NEMESIA", "en": "NEMESIA main menu"}, "a24": {"fr": "Gameplay NEMESIA", "en": "NEMESIA gameplay"}, "a25": {"fr": "Table de craft NEMESIA", "en": "NEMESIA crafting table"}};
+  const toggle = document.getElementById('language-toggle');
+  const themeToggle = document.getElementById('theme-toggle');
+  const metaDescriptions = document.querySelectorAll('meta[name="description"]');
+  const pageMeta = {"fr_title": "NEMESIA — Projet | Thileepan Edvin", "en_title": "NEMESIA — Project | Thileepan Edvin", "fr_desc": "Projet JavaFX NEMESIA : jeu 2D avec collisions, gravité, inventaire et architecture MVC.", "en_desc": "NEMESIA JavaFX project: a 2D game with collisions, gravity, inventory and MVC architecture."};
 
-        <div class="tags big-tags">
-          <span>Java</span>
-          <span>JavaFX</span>
-          <span>MVC</span>
-          <span>Collisions</span>
-          <span>Inventaire</span>
-        </div>
+  function setLanguage(lang) {
+    document.documentElement.lang = lang;
 
-        <div class="hero-actions">
-          <a href="https://github.com/ThileepanEdvin" target="_blank" rel="noreferrer" class="btn btn-primary">Voir sur GitHub</a>
-          <a href="index.html#projets" class="btn btn-secondary">Retour aux projets</a>
-        </div>
-      </div>
-    </section>
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const item = translations[el.dataset.i18n];
+      if (item) el.textContent = item[lang];
+    });
 
-    <section class="section">
-      <div class="container narrow">
-        <div class="project-gallery">
-          <figure class="project-shot">
-            <img src="assets/images/Nemesia/accueil_Nemesia.png" alt="Menu principal NEMESIA">
-            <figcaption>Menu principal — ambiance générale et interface</figcaption>
-          </figure>
+    document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+      const item = translations[el.dataset.i18nAlt];
+      if (item) el.alt = item[lang];
+    });
 
-          <figure class="project-shot">
-            <img src="assets/images/Nemesia/Spawn.png" alt="Gameplay NEMESIA">
-            <figcaption>Gameplay — terrain, maison, HUD et inventaire</figcaption>
-          </figure>
+    document.title = lang === 'en' ? pageMeta.en_title : pageMeta.fr_title;
+    metaDescriptions.forEach((tag) => {
+      const value = lang === 'en' ? pageMeta.en_desc : pageMeta.fr_desc;
+      if (value) tag.setAttribute('content', value);
+    });
 
-          <figure class="project-shot small-centered-shot">
-            <img src="assets/images/Nemesia/za1.png" alt="Table de craft NEMESIA">
-            <figcaption>Table de craft — échange de matériaux contre des armes</figcaption>
-          </figure>
-        </div>
+    if (themeToggle) {
+      themeToggle.setAttribute(
+        'aria-label',
+        lang === 'en'
+          ? themeToggle.dataset.themeAriaEn
+          : themeToggle.dataset.themeAriaFr
+      );
+    }
 
-        <div class="project-info-grid">
-          <div class="info-card">
-            <h3>Fonctionnalités</h3>
-            <ul>
-              <li>Déplacement horizontal, saut et gravité</li>
-              <li>Collisions avec le terrain</li>
-              <li>Inventaire et sélection d’objets</li>
-              <li>Terrain matriciel avec affichage dynamique</li>
-              <li>Organisation MVC</li>
-            </ul>
-          </div>
+    if (toggle) {
+      toggle.textContent = lang === 'en' ? 'FR' : 'EN';
+      toggle.setAttribute(
+        'aria-label',
+        lang === 'en' ? 'Switch website to French' : 'Passer le site en anglais'
+      );
+    }
 
-          <div class="info-card">
-            <h3>Ce que cela montre</h3>
-            <ul>
-              <li>Maîtrise de Java et JavaFX</li>
-              <li>Structuration propre du projet</li>
-              <li>Gestion logique d’un jeu 2D</li>
-              <li>Travail sur l’interface et l’interaction utilisateur</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+    localStorage.setItem('portfolio-language', lang);
+  }
 
-  <footer class="site-footer">
-    <div class="container footer-container">
-      <p>© 2026 Thileepan Edvin — Portfolio</p>
-    </div>
-  </footer>
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const current = document.documentElement.lang === 'en' ? 'en' : 'fr';
+      setLanguage(current === 'fr' ? 'en' : 'fr');
+    });
+  }
 
-  <script src="script.js"></script>
+  const saved = localStorage.getItem('portfolio-language');
+  setLanguage(saved === 'en' ? 'en' : 'fr');
+})();
+</script>
 </body>
 </html>

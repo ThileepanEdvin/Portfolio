@@ -1,320 +1,275 @@
 <!DOCTYPE html>
+
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buvette 2.0 — Projet | Thileepan Edvin</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n="t1">Buvette 2.0 — Projet | Thileepan Edvin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+<style>
+.language-toggle {
+  font-family: inherit;
+  font-weight: 800;
+  letter-spacing: .04em;
+  min-width: 44px;
+  cursor: pointer;
+}
+</style></head>
 <body>
-
 <header class="site-header">
 <div class="container header-container">
-
-<a href="index.html" class="logo">
+<a class="logo" href="index.html">
 <span class="logo-light">THILEEPAN</span>
 <span class="logo-accent">EDVIN</span>
 </a>
-
 <nav class="main-nav">
-<a href="index.html#projets">← Retour</a>
+<a data-i18n="t2" href="index.html#projets">← Retour</a>
 <a href="index.html#contact">Contact</a>
 </nav>
-
-<button id="theme-toggle" class="theme-toggle">🌙</button>
-
+<button aria-label="Passer le site en anglais" class="theme-toggle language-toggle" id="language-toggle" type="button">EN</button><button class="theme-toggle" data-theme-aria-en="Change theme" data-theme-aria-fr="Changer le thème" id="theme-toggle">🌙</button>
 </div>
 </header>
-
 <main>
-
 <section class="project-hero">
 <div class="container narrow">
-
-<p class="section-kicker">Projet full-stack</p>
-
-<h1>Buvette 2.0 — Application Web</h1>
-
-<p class="project-intro">
+<p class="section-kicker" data-i18n="t3">Projet full-stack</p>
+<h1 data-i18n="t4">Buvette 2.0 — Application Web</h1>
+<p class="project-intro" data-i18n="t5">
 Application web permettant la gestion complète d’une Buvette :
 clients, recharges, commandes, gestion des stocks et administration.
 </p>
-
 <div class="tags big-tags">
 <span>PHP</span>
 <span>MySQL</span>
 <span>JavaScript</span>
 <span>Bootstrap</span>
 </div>
-
 <div class="hero-actions">
-    <a href="https://github.com/ThileepanEdvin" target="_blank" rel="noreferrer" class="btn btn-primary">Voir sur GitHub</a>
-    <a href="index.html#projets" class="btn btn-secondary">Retour aux projets</a>
+<a class="btn btn-primary" data-i18n="t6" href="https://github.com/ThileepanEdvin" rel="noreferrer" target="_blank">Voir sur GitHub</a>
+<a class="btn btn-secondary" data-i18n="t7" href="index.html#projets">Retour aux projets</a>
 </div>
-
 </div>
 </section>
-
-
-
 <section class="section">
-
 <div class="container">
-
 <div class="section-heading">
-<h2>Interface Inscription / Connexion</h2>
+<h2 data-i18n="t8">Interface Inscription / Connexion</h2>
 </div>
-
 <div class="project-gallery">
-
 <figure class="project-shot">
-<img src="./assets/images/Buvette/accueil1.png" alt="Accueil">
-<figcaption>Page d’accueil — inscription et connexion</figcaption>
+<img alt="Accueil" data-i18n-alt="a47" src="./assets/images/Buvette/accueil1.png"/>
+<figcaption data-i18n="t9">Page d’accueil — inscription et connexion</figcaption>
 </figure>
-
 </div>
-
 </div>
-
 </section>
-
 <section class="section section-alt">
-
 <div class="container">
-
 <div class="section-heading">
-<h2>Interface Client</h2>
-<p class="section-subtitle">
+<h2 data-i18n="t10">Interface Client</h2>
+<p class="section-subtitle" data-i18n="t11">
 Interface simple permettant aux utilisateurs de gérer leur solde et leurs commandes.
 </p>
 </div>
-
-
 <div class="project-gallery">
-
 <figure class="project-shot">
-<img src="./assets/images/Buvette/client_accueil.png" alt="Client accueil">
-<figcaption>Dashboard client — solde et commandes</figcaption>
+<img alt="Client accueil" data-i18n-alt="a48" src="./assets/images/Buvette/client_accueil.png"/>
+<figcaption data-i18n="t12">Dashboard client — solde et commandes</figcaption>
 </figure>
-
 <figure class="project-shot">
-<img src="./assets/images/Buvette/client_recharge.png" alt="Recharge client">
-<figcaption>Recharge rapide du compte</figcaption>
+<img alt="Recharge client" data-i18n-alt="a49" src="./assets/images/Buvette/client_recharge.png"/>
+<figcaption data-i18n="t13">Recharge rapide du compte</figcaption>
 </figure>
-
-
 </div>
-
 </div>
-
 </section>
-
-
-
 <section class="section">
-
 <div class="container">
-
 <div class="section-heading">
-<h2>Interface Barman</h2>
-<p class="section-subtitle">
+<h2 data-i18n="t14">Interface Barman</h2>
+<p class="section-subtitle" data-i18n="t15">
 Interface dédiée au personnel pour gérer les commandes et les clients.
 </p>
 </div>
-
-
 <div class="project-gallery">
-
 <figure class="project-shot">
-<img src="./assets/images/Buvette/barman_accueil.png" alt="Barman accueil">
-<figcaption>Tableau de bord barman</figcaption>
+<img alt="Barman accueil" data-i18n-alt="a50" src="./assets/images/Buvette/barman_accueil.png"/>
+<figcaption data-i18n="t16">Tableau de bord barman</figcaption>
 </figure>
-
-
 <figure class="project-shot">
-<img src="./assets/images/Buvette/barman_commande.png" alt="Commande">
-<figcaption>Gestion des commandes</figcaption>
+<img alt="Commande" data-i18n-alt="a51" src="./assets/images/Buvette/barman_commande.png"/>
+<figcaption data-i18n="t17">Gestion des commandes</figcaption>
 </figure>
 
 <figure class="project-shot">
-<img src="assets/images/Buvette/barman_client.png">
-<figcaption>Recherche et gestion des clients</figcaption>
+<img alt="Clients" data-i18n-alt="a52" src="./assets/images/Buvette/barman_client.png"/>
+<figcaption data-i18n="t19">Recherche et gestion des clients</figcaption>
 </figure>
-
-<figure class="project-shot">
-<img src="./assets/images/Buvette/barman_client.png" alt="Clients">
-<figcaption>Recherche et gestion des clients</figcaption>
-</figure>
-
 </div>
-
 </div>
-
 </section>
-
-
-
 <section class="section section-alt">
-
 <div class="container">
-
 <div class="section-heading">
-<h2>Interface Administrateur</h2>
-<p class="section-subtitle">
+<h2 data-i18n="t20">Interface Administrateur</h2>
+<p class="section-subtitle" data-i18n="t21">
 Interface centrale pour gérer la plateforme et superviser les utilisateurs.
 </p>
 </div>
-
-
 <div class="project-gallery">
-
 <figure class="project-shot">
-<img src="./assets/images/Buvette/adminaccueil.png" alt="Admin">
-<figcaption>Dashboard administrateur</figcaption>
+<img alt="Admin" data-i18n-alt="a53" src="./assets/images/Buvette/adminaccueil.png"/>
+<figcaption data-i18n="t22">Dashboard administrateur</figcaption>
 </figure>
-
 <figure class="project-shot">
-<img src="./assets/images/Buvette/adm_asso.png" alt="Associations">
-<figcaption>Validation des associations</figcaption>
+<img alt="Associations" data-i18n-alt="a54" src="./assets/images/Buvette/adm_asso.png"/>
+<figcaption data-i18n="t23">Validation des associations</figcaption>
 </figure>
-
-
 <figure class="project-shot">
-<img src="./assets/images/Buvette/admin_actif.png" alt="Utilisateurs">
-<figcaption>Gestion des utilisateurs</figcaption>
+<img alt="Utilisateurs" data-i18n-alt="a55" src="./assets/images/Buvette/admin_actif.png"/>
+<figcaption data-i18n="t24">Gestion des utilisateurs</figcaption>
 </figure>
-
 <figure class="project-shot">
-<img src="./assets/images/Buvette/admin_actif2.png" alt="Statistiques">
-<figcaption>Statistiques globales</figcaption>
+<img alt="Statistiques" data-i18n-alt="a56" src="./assets/images/Buvette/admin_actif2.png"/>
+<figcaption data-i18n="t25">Statistiques globales</figcaption>
 </figure>
-
-
 </div>
-
 </div>
-
 </section>
-
-
-
 <section class="section">
-
 <div class="container">
-
 <div class="section-heading">
-<h2>Interface Gestionnaire</h2>
-<p class="section-subtitle">
+<h2 data-i18n="t26">Interface Gestionnaire</h2>
+<p class="section-subtitle" data-i18n="t27">
 Gestion avancée des produits, fournisseurs et trésorerie.
 </p>
 </div>
-
-
 <div class="project-gallery">
-
 <figure class="project-shot">
-<img src="./assets/images/Buvette/gestionnaire_accueil.png" alt="Gestionnaire">
-<figcaption>Dashboard gestionnaire</figcaption>
+<img alt="Gestionnaire" data-i18n-alt="a57" src="./assets/images/Buvette/gestionnaire_accueil.png"/>
+<figcaption data-i18n="t28">Dashboard gestionnaire</figcaption>
 </figure>
-
 <figure class="project-shot">
-<img src="./assets/images/Buvette/gst_creationproduit.png" alt="Produit">
-<figcaption>Création de produit</figcaption>
+<img alt="Produit" data-i18n-alt="a58" src="./assets/images/Buvette/gst_creationproduit.png"/>
+<figcaption data-i18n="t29">Création de produit</figcaption>
 </figure>
-
 <figure class="project-shot">
-<img src="./assets/images/Buvette/gst_fournisseur.png" alt="Fournisseur">
-<figcaption>Ajout de fournisseur</figcaption>
+<img alt="Fournisseur" data-i18n-alt="a59" src="./assets/images/Buvette/gst_fournisseur.png"/>
+<figcaption data-i18n="t30">Ajout de fournisseur</figcaption>
 </figure>
-
 <figure class="project-shot">
-<img src="./assets/images/Buvette/gst_achatfournisseur.png" alt="Achat">
-<figcaption>Achat fournisseur</figcaption>
+<img alt="Achat" data-i18n-alt="a60" src="./assets/images/Buvette/gst_achatfournisseur.png"/>
+<figcaption data-i18n="t31">Achat fournisseur</figcaption>
 </figure>
-
 <figure class="project-shot">
-<img src="./assets/images/Buvette/gst_stocker_produit.png" alt="Stock">
-<figcaption>Gestion du stock</figcaption>
+<img alt="Stock" data-i18n-alt="a61" src="./assets/images/Buvette/gst_stocker_produit.png"/>
+<figcaption data-i18n="t32">Gestion du stock</figcaption>
 </figure>
-
 <figure class="project-shot">
-<img src="./assets/images/Buvette/gst_utilisateur.png" alt="Utilisateur">
-<figcaption>Gestion des rôles utilisateurs</figcaption>
+<img alt="Utilisateur" data-i18n-alt="a62" src="./assets/images/Buvette/gst_utilisateur.png"/>
+<figcaption data-i18n="t33">Gestion des rôles utilisateurs</figcaption>
 </figure>
-
 </div>
-
 </div>
-
 </section>
-
 </main>
-
-
-
 <section class="section">
-
 <div class="container narrow">
-
 <div class="section-heading">
 <h2>Concept</h2>
-
-<p class="section-subtitle">
+<p class="section-subtitle" data-i18n="t34">
 Le projet vise à moderniser la gestion d’une Buvette en supprimant les paiements en espèces.
 Chaque client possède un compte rechargeable et peut payer directement via son solde.
 Les barmans disposent d’un tableau de bord pour gérer les commandes et les stocks.
 </p>
-
 </div>
-
-
 <div class="project-info-grid">
-
 <div class="info-card">
-<h3>Fonctionnalités principales</h3>
-
+<h3 data-i18n="t35">Fonctionnalités principales</h3>
 <ul>
-<li>Création de comptes clients rechargeables</li>
-<li>Gestion des commandes en temps réel</li>
-<li>Suivi des stocks</li>
-<li>Gestion des rôles utilisateurs (client, barman, admin)</li>
-<li>Interface administrateur complète</li>
+<li data-i18n="t36">Création de comptes clients rechargeables</li>
+<li data-i18n="t37">Gestion des commandes en temps réel</li>
+<li data-i18n="t38">Suivi des stocks</li>
+<li data-i18n="t39">Gestion des rôles utilisateurs (client, barman, admin)</li>
+<li data-i18n="t40">Interface administrateur complète</li>
 </ul>
-
 </div>
-
-
 <div class="info-card">
-<h3>Architecture technique</h3>
-
+<h3 data-i18n="t41">Architecture technique</h3>
 <ul>
-<li>PHP natif côté serveur</li>
-<li>Base de données MySQL</li>
-<li>Requêtes SQL dynamiques</li>
-<li>JavaScript pour les interactions</li>
-<li>Bootstrap pour l'interface responsive</li>
+<li data-i18n="t42">PHP natif côté serveur</li>
+<li data-i18n="t43">Base de données MySQL</li>
+<li data-i18n="t44">Requêtes SQL dynamiques</li>
+<li data-i18n="t45">JavaScript pour les interactions</li>
+<li data-i18n="t46">Bootstrap pour l'interface responsive</li>
 </ul>
-
 </div>
-
 </div>
-
 </div>
-
 </section>
-
-
-
 <footer class="site-footer">
 <div class="container footer-container">
 <p>© 2026 Thileepan Edvin — Portfolio</p>
 </div>
 </footer>
+<script src="script.js"></script><script>
+(() => {
+  const translations = {"t1": {"fr": "Buvette 2.0 — Projet | Thileepan Edvin", "en": "Buvette 2.0 — Project | Thileepan Edvin"}, "t2": {"fr": "← Retour", "en": "← Back"}, "t3": {"fr": "Projet full-stack", "en": "Full-stack project"}, "t4": {"fr": "Buvette 2.0 — Application Web", "en": "Buvette 2.0 — Web Application"}, "t5": {"fr": "Application web permettant la gestion complète d’une Buvette : clients, recharges, commandes, gestion des stocks et administration.", "en": "Web application providing complete management of a refreshment stand: customers, account top-ups, orders, inventory and administration."}, "t6": {"fr": "Voir sur GitHub", "en": "View on GitHub"}, "t7": {"fr": "Retour aux projets", "en": "Back to projects"}, "t8": {"fr": "Interface Inscription / Connexion", "en": "Registration / Login Interface"}, "t9": {"fr": "Page d’accueil — inscription et connexion", "en": "Home page — registration and login"}, "t10": {"fr": "Interface Client", "en": "Customer Interface"}, "t11": {"fr": "Interface simple permettant aux utilisateurs de gérer leur solde et leurs commandes.", "en": "Simple interface allowing users to manage their balance and orders."}, "t12": {"fr": "Dashboard client — solde et commandes", "en": "Customer dashboard — balance and orders"}, "t13": {"fr": "Recharge rapide du compte", "en": "Quick account top-up"}, "t14": {"fr": "Interface Barman", "en": "Bartender Interface"}, "t15": {"fr": "Interface dédiée au personnel pour gérer les commandes et les clients.", "en": "Dedicated staff interface for managing orders and customers."}, "t16": {"fr": "Tableau de bord barman", "en": "Bartender dashboard"}, "t17": {"fr": "Gestion des commandes", "en": "Order management"}, "t18": {"fr": "Recherche et gestion des clients", "en": "Customer search and management"}, "t19": {"fr": "Recherche et gestion des clients", "en": "Customer search and management"}, "t20": {"fr": "Interface Administrateur", "en": "Administrator Interface"}, "t21": {"fr": "Interface centrale pour gérer la plateforme et superviser les utilisateurs.", "en": "Central interface for managing the platform and supervising users."}, "t22": {"fr": "Dashboard administrateur", "en": "Administrator dashboard"}, "t23": {"fr": "Validation des associations", "en": "Association approval"}, "t24": {"fr": "Gestion des utilisateurs", "en": "User management"}, "t25": {"fr": "Statistiques globales", "en": "Overall statistics"}, "t26": {"fr": "Interface Gestionnaire", "en": "Manager Interface"}, "t27": {"fr": "Gestion avancée des produits, fournisseurs et trésorerie.", "en": "Advanced management of products, suppliers and finances."}, "t28": {"fr": "Dashboard gestionnaire", "en": "Manager dashboard"}, "t29": {"fr": "Création de produit", "en": "Product creation"}, "t30": {"fr": "Ajout de fournisseur", "en": "Supplier creation"}, "t31": {"fr": "Achat fournisseur", "en": "Supplier purchase"}, "t32": {"fr": "Gestion du stock", "en": "Inventory management"}, "t33": {"fr": "Gestion des rôles utilisateurs", "en": "User role management"}, "t34": {"fr": "Le projet vise à moderniser la gestion d’une Buvette en supprimant les paiements en espèces. Chaque client possède un compte rechargeable et peut payer directement via son solde. Les barmans disposent d’un tableau de bord pour gérer les commandes et les stocks.", "en": "The project aims to modernise refreshment-stand management by removing cash payments. Each customer has a rechargeable account and can pay directly using their balance. Bartenders have a dashboard to manage orders and inventory."}, "t35": {"fr": "Fonctionnalités principales", "en": "Main Features"}, "t36": {"fr": "Création de comptes clients rechargeables", "en": "Creation of rechargeable customer accounts"}, "t37": {"fr": "Gestion des commandes en temps réel", "en": "Real-time order management"}, "t38": {"fr": "Suivi des stocks", "en": "Inventory tracking"}, "t39": {"fr": "Gestion des rôles utilisateurs (client, barman, admin)", "en": "User role management (customer, bartender, admin)"}, "t40": {"fr": "Interface administrateur complète", "en": "Complete administrator interface"}, "t41": {"fr": "Architecture technique", "en": "Technical Architecture"}, "t42": {"fr": "PHP natif côté serveur", "en": "Native PHP on the server side"}, "t43": {"fr": "Base de données MySQL", "en": "MySQL database"}, "t44": {"fr": "Requêtes SQL dynamiques", "en": "Dynamic SQL queries"}, "t45": {"fr": "JavaScript pour les interactions", "en": "JavaScript for interactions"}, "t46": {"fr": "Bootstrap pour l'interface responsive", "en": "Bootstrap for the responsive interface"}, "a47": {"fr": "Accueil", "en": "Home page"}, "a48": {"fr": "Client accueil", "en": "Customer home page"}, "a49": {"fr": "Recharge client", "en": "Customer account top-up"}, "a50": {"fr": "Barman accueil", "en": "Bartender home page"}, "a51": {"fr": "Commande", "en": "Order management"}, "a52": {"fr": "Clients", "en": "Customers"}, "a53": {"fr": "Admin", "en": "Administrator dashboard"}, "a54": {"fr": "Associations", "en": "Associations"}, "a55": {"fr": "Utilisateurs", "en": "Users"}, "a56": {"fr": "Statistiques", "en": "Statistics"}, "a57": {"fr": "Gestionnaire", "en": "Manager dashboard"}, "a58": {"fr": "Produit", "en": "Product"}, "a59": {"fr": "Fournisseur", "en": "Supplier"}, "a60": {"fr": "Achat", "en": "Purchase"}, "a61": {"fr": "Stock", "en": "Inventory"}, "a62": {"fr": "Utilisateur", "en": "User"}};
+  const toggle = document.getElementById('language-toggle');
+  const themeToggle = document.getElementById('theme-toggle');
+  const metaDescriptions = document.querySelectorAll('meta[name="description"]');
+  const pageMeta = {"fr_title": "Buvette 2.0 — Projet | Thileepan Edvin", "en_title": "Buvette 2.0 — Project | Thileepan Edvin", "fr_desc": "", "en_desc": "Buvette 2.0 full-stack web application: customer accounts, orders, inventory, user roles and administration."};
 
-<script src="script.js"></script>
+  function setLanguage(lang) {
+    document.documentElement.lang = lang;
 
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const item = translations[el.dataset.i18n];
+      if (item) el.textContent = item[lang];
+    });
+
+    document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+      const item = translations[el.dataset.i18nAlt];
+      if (item) el.alt = item[lang];
+    });
+
+    document.title = lang === 'en' ? pageMeta.en_title : pageMeta.fr_title;
+    metaDescriptions.forEach((tag) => {
+      const value = lang === 'en' ? pageMeta.en_desc : pageMeta.fr_desc;
+      if (value) tag.setAttribute('content', value);
+    });
+
+    if (themeToggle) {
+      themeToggle.setAttribute(
+        'aria-label',
+        lang === 'en'
+          ? themeToggle.dataset.themeAriaEn
+          : themeToggle.dataset.themeAriaFr
+      );
+    }
+
+    if (toggle) {
+      toggle.textContent = lang === 'en' ? 'FR' : 'EN';
+      toggle.setAttribute(
+        'aria-label',
+        lang === 'en' ? 'Switch website to French' : 'Passer le site en anglais'
+      );
+    }
+
+    localStorage.setItem('portfolio-language', lang);
+  }
+
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const current = document.documentElement.lang === 'en' ? 'en' : 'fr';
+      setLanguage(current === 'fr' ? 'en' : 'fr');
+    });
+  }
+
+  const saved = localStorage.getItem('portfolio-language');
+  setLanguage(saved === 'en' ? 'en' : 'fr');
+})();
+</script>
 </body>
 </html>

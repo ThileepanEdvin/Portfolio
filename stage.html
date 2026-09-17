@@ -1,80 +1,52 @@
 <!DOCTYPE html>
+
 <html lang="fr">
-
 <head>
-  <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n="t1">
     Stage AP-HP — Hôpital Avicenne | Thileepan Edvin
   </title>
-
-  <meta
-    name="description"
-    content="Présentation du stage de Thileepan Edvin à l'Hôpital Avicenne AP-HP : audit fonctionnel, analyse backend, intégration LDAP et amélioration d'une application web."
-  >
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  >
-
-  <link rel="stylesheet" href="style.css">
-</head>
-
-
+<meta content="Présentation du stage de Thileepan Edvin à l'Hôpital Avicenne AP-HP : audit fonctionnel, analyse backend, intégration LDAP et amélioration d'une application web." name="description"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+<style>
+.language-toggle {
+  font-family: inherit;
+  font-weight: 800;
+  letter-spacing: .04em;
+  min-width: 44px;
+  cursor: pointer;
+}
+</style></head>
 <body class="stage-page">
-
 <!-- HEADER -->
-
 <header class="site-header">
-
-  <div class="container header-container">
-
-    <a href="index.html" class="logo">
-      <span class="logo-light">THILEEPAN</span>
-      <span class="logo-accent">EDVIN</span>
-    </a>
-
-    <nav class="main-nav">
-      <a href="index.html#projets">← Retour</a>
-      <a href="index.html#contact">Contact</a>
-    </nav>
-
-    <button
-      id="theme-toggle"
-      class="theme-toggle"
-      aria-label="Changer le thème"
-    >
+<div class="container header-container">
+<a class="logo" href="index.html">
+<span class="logo-light">THILEEPAN</span>
+<span class="logo-accent">EDVIN</span>
+</a>
+<nav class="main-nav">
+<a data-i18n="t2" href="index.html#projets">← Retour</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+<button aria-label="Passer le site en anglais" class="theme-toggle language-toggle" id="language-toggle" type="button">EN</button><button aria-label="Changer le thème" class="theme-toggle" data-theme-aria-en="Change theme" data-theme-aria-fr="Changer le thème" id="theme-toggle">
       🌙
     </button>
-
-  </div>
-
+</div>
 </header>
-
-
 <main>
-
-  <!-- PRÉSENTATION DU STAGE -->
-
-  <section class="project-hero">
-
-    <div class="container narrow">
-
-      <p class="section-kicker">
+<!-- PRÉSENTATION DU STAGE -->
+<section class="project-hero">
+<div class="container narrow">
+<p class="section-kicker" data-i18n="t3">
         Stage de deuxième année — BUT Informatique
       </p>
-
-      <h1>
+<h1 data-i18n="t4">
         Stage AP-HP — Hôpital Avicenne
       </h1>
-
-      <p class="project-intro">
+<p class="project-intro" data-i18n="t5">
         Analyse et amélioration d’un prototype d’application web
         destiné au pilotage d’une Unité de Diagnostic Rapide.
 
@@ -82,828 +54,537 @@
         l’intégration LDAP / Active Directory et la correction de plusieurs
         problèmes liés aux dossiers patients et aux utilisateurs.
       </p>
-
-      <div class="tags big-tags">
-        <span>Java</span>
-        <span>Spring Boot</span>
-        <span>PostgreSQL</span>
-        <span>LDAP</span>
-        <span>Active Directory</span>
-        <span>Maven</span>
-      </div>
-
-      <div class="hero-actions">
-
-  
-        <a
-          href="index.html#projets"
-          class="btn btn-secondary"
-        >
+<div class="tags big-tags">
+<span>Java</span>
+<span>Spring Boot</span>
+<span>PostgreSQL</span>
+<span>LDAP</span>
+<span>Active Directory</span>
+<span>Maven</span>
+</div>
+<div class="hero-actions">
+<a class="btn btn-secondary" data-i18n="t6" href="index.html#projets">
           Retour aux projets
         </a>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- CONTEXTE DU STAGE -->
-
-  <section class="section">
-
-    <div class="container">
-
-      <div class="section-heading">
-
-        <h2>Contexte du stage</h2>
-
-        <p class="section-subtitle">
+</div>
+</div>
+</section>
+<!-- CONTEXTE DU STAGE -->
+<section class="section">
+<div class="container">
+<div class="section-heading">
+<h2 data-i18n="t7">Contexte du stage</h2>
+<p class="section-subtitle" data-i18n="t8">
           Stage réalisé du 20 avril au 12 juin 2026 au sein de
           l’Hôpital Avicenne, établissement rattaché à l’AP-HP.
         </p>
-
-      </div>
-
-
-      <div class="project-info-grid">
-
-        <div class="info-card">
-
-          <h3>Structure d’accueil</h3>
-
-          <p>
+</div>
+<div class="project-info-grid">
+<div class="info-card">
+<h3 data-i18n="t9">Structure d’accueil</h3>
+<p data-i18n="t10">
             L’AP-HP regroupe plusieurs établissements hospitaliers
             en Île-de-France. Mon stage s’est déroulé à l’Hôpital
             Avicenne, dans un environnement où les outils informatiques
             doivent être fiables, sécurisés et adaptés aux besoins médicaux.
           </p>
-
-        </div>
-
-
-        <div class="info-card">
-
-          <h3>Besoin métier</h3>
-
-          <p>
+</div>
+<div class="info-card">
+<h3 data-i18n="t11">Besoin métier</h3>
+<p data-i18n="t12">
             Le projet répondait à un besoin de l’Unité de Diagnostic
             Rapide de Jean-Verdier : remplacer progressivement
             un fichier partagé par une application permettant de
             centraliser les données patients et de suivre l’activité du service.
           </p>
-
-        </div>
-
-      </div>
-
-
-      <div class="project-gallery stage-gallery stage-gallery-single">
-
-        <figure class="project-shot">
-
-          <img
-            src="./assets/images/Stage/connexion_udr.png"
-            alt="Page de connexion de l'application UDR"
-            loading="lazy"
-          >
-
-          <figcaption>
+</div>
+</div>
+<div class="project-gallery stage-gallery stage-gallery-single">
+<figure class="project-shot">
+<img alt="Page de connexion de l'application UDR" data-i18n-alt="a150" loading="lazy" src="./assets/images/Stage/connexion_udr.png"/>
+<figcaption data-i18n="t13">
             Page de connexion du prototype de pilotage UDR
           </figcaption>
-
-        </figure>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- OBJECTIFS -->
-
-  <section class="section section-alt">
-
-    <div class="container narrow">
-
-      <div class="section-heading">
-
-        <h2>Objectifs de ma mission</h2>
-
-        <p class="section-subtitle">
+</figure>
+</div>
+</div>
+</section>
+<!-- OBJECTIFS -->
+<section class="section section-alt">
+<div class="container narrow">
+<div class="section-heading">
+<h2 data-i18n="t14">Objectifs de ma mission</h2>
+<p class="section-subtitle" data-i18n="t15">
           Comprendre le prototype existant, identifier ses limites
           et contribuer à sa fiabilisation dans un environnement hospitalier.
         </p>
-
-      </div>
-
-
-      <div class="project-info-grid">
-
-        <div class="info-card">
-
-          <h3>Analyser l’existant</h3>
-
-          <ul>
-            <li>Découvrir le fonctionnement général du POC</li>
-            <li>Tester les principales fonctionnalités</li>
-            <li>Identifier les bugs visibles côté utilisateur</li>
-            <li>Comprendre l’architecture du backend</li>
-          </ul>
-
-        </div>
-
-
-        <div class="info-card">
-
-          <h3>Améliorer l’application</h3>
-
-          <ul>
-            <li>Renforcer la validation des données</li>
-            <li>Améliorer la cohérence des dossiers patients</li>
-            <li>Sécuriser certaines actions administratives</li>
-            <li>Intégrer l’authentification Active Directory</li>
-          </ul>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- MISSION 1 -->
-
-  <section class="section">
-
-    <div class="container">
-
-      <div class="section-heading">
-
-        <p class="section-kicker">
+</div>
+<div class="project-info-grid">
+<div class="info-card">
+<h3 data-i18n="t16">Analyser l’existant</h3>
+<ul>
+<li data-i18n="t17">Découvrir le fonctionnement général du POC</li>
+<li data-i18n="t18">Tester les principales fonctionnalités</li>
+<li data-i18n="t19">Identifier les bugs visibles côté utilisateur</li>
+<li data-i18n="t20">Comprendre l’architecture du backend</li>
+</ul>
+</div>
+<div class="info-card">
+<h3 data-i18n="t21">Améliorer l’application</h3>
+<ul>
+<li data-i18n="t22">Renforcer la validation des données</li>
+<li data-i18n="t23">Améliorer la cohérence des dossiers patients</li>
+<li data-i18n="t24">Sécuriser certaines actions administratives</li>
+<li data-i18n="t25">Intégrer l’authentification Active Directory</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- MISSION 1 -->
+<section class="section">
+<div class="container">
+<div class="section-heading">
+<p class="section-kicker" data-i18n="t26">
           Mission 1
         </p>
-
-        <h2>
+<h2 data-i18n="t27">
           Audit fonctionnel du prototype
         </h2>
-
-        <p class="section-subtitle">
+<p class="section-subtitle" data-i18n="t28">
           La première étape a consisté à tester l’application
           comme un utilisateur afin d’identifier les anomalies,
           les incohérences et les fonctionnalités à améliorer.
         </p>
-
-      </div>
-
-
-      <div class="project-info-grid">
-
-        <div class="info-card">
-
-          <h3>Modules testés</h3>
-
-          <ul>
-            <li>Création et modification des dossiers patients</li>
-            <li>Gestion des utilisateurs</li>
-            <li>Statistiques et graphiques</li>
-            <li>Import et export CSV</li>
-            <li>Journal d’audit</li>
-            <li>Commentaires et activité HDJ</li>
-          </ul>
-
-        </div>
-
-
-        <div class="info-card">
-
-          <h3>Problèmes observés</h3>
-
-          <ul>
-            <li>Valeurs incohérentes acceptées dans les formulaires</li>
-            <li>Dates saisies dans un ordre illogique</li>
-            <li>Messages d’erreur parfois insuffisants</li>
-            <li>Imports CSV bloqués ou incomplets</li>
-            <li>Données pouvant fausser les statistiques</li>
-          </ul>
-
-        </div>
-
-      </div>
-
-
-      <div class="project-gallery stage-gallery stage-gallery-double">
-
-        <figure class="project-shot">
-
-          <img
-            src="./assets/images/Stage/accueil_udr.png"
-            alt="Page d'accueil de l'application UDR"
-            loading="lazy"
-          >
-
-          <figcaption>
+</div>
+<div class="project-info-grid">
+<div class="info-card">
+<h3 data-i18n="t29">Modules testés</h3>
+<ul>
+<li data-i18n="t30">Création et modification des dossiers patients</li>
+<li data-i18n="t31">Gestion des utilisateurs</li>
+<li data-i18n="t32">Statistiques et graphiques</li>
+<li data-i18n="t33">Import et export CSV</li>
+<li data-i18n="t34">Journal d’audit</li>
+<li data-i18n="t35">Commentaires et activité HDJ</li>
+</ul>
+</div>
+<div class="info-card">
+<h3 data-i18n="t36">Problèmes observés</h3>
+<ul>
+<li data-i18n="t37">Valeurs incohérentes acceptées dans les formulaires</li>
+<li data-i18n="t38">Dates saisies dans un ordre illogique</li>
+<li data-i18n="t39">Messages d’erreur parfois insuffisants</li>
+<li data-i18n="t40">Imports CSV bloqués ou incomplets</li>
+<li data-i18n="t41">Données pouvant fausser les statistiques</li>
+</ul>
+</div>
+</div>
+<div class="project-gallery stage-gallery stage-gallery-double">
+<figure class="project-shot">
+<img alt="Page d'accueil de l'application UDR" data-i18n-alt="a151" loading="lazy" src="./assets/images/Stage/accueil_udr.png"/>
+<figcaption data-i18n="t42">
             Tableau de bord principal du prototype
           </figcaption>
-
-        </figure>
-
-
-        <figure class="project-shot">
-
-          <img
-            src="./assets/images/Stage/incoherence_patient.png"
-            alt="Exemple de données incohérentes dans un dossier patient"
-            loading="lazy"
-          >
-
-          <figcaption>
+</figure>
+<figure class="project-shot">
+<img alt="Exemple de données incohérentes dans un dossier patient" data-i18n-alt="a152" loading="lazy" src="./assets/images/Stage/incoherence_patient.png"/>
+<figcaption data-i18n="t43">
             Exemple d’incohérence détectée dans un dossier patient
           </figcaption>
-
-        </figure>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- MISSION 2 -->
-
-  <section class="section section-alt">
-
-    <div class="container">
-
-      <div class="section-heading">
-
-        <p class="section-kicker">
+</figure>
+</div>
+</div>
+</section>
+<!-- MISSION 2 -->
+<section class="section section-alt">
+<div class="container">
+<div class="section-heading">
+<p class="section-kicker" data-i18n="t44">
           Mission 2
         </p>
-
-        <h2>
+<h2 data-i18n="t45">
           Analyse technique du backend
         </h2>
-
-        <p class="section-subtitle">
+<p class="section-subtitle" data-i18n="t46">
           Après l’audit fonctionnel, j’ai étudié le code source
           afin de relier les problèmes observés dans l’interface
           aux différentes couches du backend.
         </p>
-
-      </div>
-
-
-      <div class="project-info-grid">
-
-        <div class="info-card">
-
-          <h3>Architecture étudiée</h3>
-
-          <ul>
-            <li>Contrôleurs Spring Boot</li>
-            <li>Services et logique métier</li>
-            <li>DTO de création et de modification</li>
-            <li>Entités Java</li>
-            <li>Repositories PostgreSQL</li>
-            <li>Spring Security</li>
-          </ul>
-
-        </div>
-
-
-        <div class="info-card">
-
-          <h3>Analyse réalisée</h3>
-
-          <ul>
-            <li>Recherche de l’origine des anomalies</li>
-            <li>Étude du parcours complet des données</li>
-            <li>Analyse des validations existantes</li>
-            <li>Étude des champs dynamiques</li>
-            <li>Analyse de l’import et de l’export CSV</li>
-            <li>Préparation de pistes de correction</li>
-          </ul>
-
-        </div>
-
-      </div>
-
-
-      <div class="project-gallery stage-gallery stage-gallery-double">
-
-        <figure class="project-shot">
-
-          <img
-            src="./assets/images/Stage/code_backend.png"
-            alt="Analyse du code backend dans IntelliJ IDEA"
-            loading="lazy"
-          >
-
-          <figcaption>
+</div>
+<div class="project-info-grid">
+<div class="info-card">
+<h3 data-i18n="t47">Architecture étudiée</h3>
+<ul>
+<li data-i18n="t48">Contrôleurs Spring Boot</li>
+<li data-i18n="t49">Services et logique métier</li>
+<li data-i18n="t50">DTO de création et de modification</li>
+<li data-i18n="t51">Entités Java</li>
+<li data-i18n="t52">Repositories PostgreSQL</li>
+<li>Spring Security</li>
+</ul>
+</div>
+<div class="info-card">
+<h3 data-i18n="t53">Analyse réalisée</h3>
+<ul>
+<li data-i18n="t54">Recherche de l’origine des anomalies</li>
+<li data-i18n="t55">Étude du parcours complet des données</li>
+<li data-i18n="t56">Analyse des validations existantes</li>
+<li data-i18n="t57">Étude des champs dynamiques</li>
+<li data-i18n="t58">Analyse de l’import et de l’export CSV</li>
+<li data-i18n="t59">Préparation de pistes de correction</li>
+</ul>
+</div>
+</div>
+<div class="project-gallery stage-gallery stage-gallery-double">
+<figure class="project-shot">
+<img alt="Analyse du code backend dans IntelliJ IDEA" data-i18n-alt="a153" loading="lazy" src="./assets/images/Stage/code_backend.png"/>
+<figcaption data-i18n="t60">
             Analyse des services, contrôleurs, DTO et repositories
           </figcaption>
-
-        </figure>
-
-
-        <figure class="project-shot">
-
-          <img
-            src="./assets/images/Stage/code_commentaires.png"
-            alt="Exemple de code commenté analysé pendant le stage"
-            loading="lazy"
-          >
-
-          <figcaption>
+</figure>
+<figure class="project-shot">
+<img alt="Exemple de code commenté analysé pendant le stage" data-i18n-alt="a154" loading="lazy" src="./assets/images/Stage/code_commentaires.png"/>
+<figcaption data-i18n="t61">
             Étude du fonctionnement et de la sécurité du backend
           </figcaption>
-
-        </figure>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- ENVIRONNEMENT TECHNIQUE -->
-
-  <section class="section">
-
-    <div class="container">
-
-      <div class="section-heading">
-
-        <h2>
+</figure>
+</div>
+</div>
+</section>
+<!-- ENVIRONNEMENT TECHNIQUE -->
+<section class="section">
+<div class="container">
+<div class="section-heading">
+<h2 data-i18n="t62">
           Environnement technique
         </h2>
-
-        <p class="section-subtitle">
+<p class="section-subtitle" data-i18n="t63">
           Mise en place d’un environnement local et d’une machine
           virtuelle Linux pour compiler, transférer et tester l’application.
         </p>
-
-      </div>
-
-
-      <div class="project-info-grid">
-
-        <div class="info-card">
-
-          <h3>Technologies utilisées</h3>
-
-          <ul>
-            <li>Java et Spring Boot</li>
-            <li>Spring Security</li>
-            <li>PostgreSQL</li>
-            <li>Maven</li>
-            <li>IntelliJ IDEA</li>
-            <li>Git et GitHub</li>
-            <li>Machine virtuelle Linux</li>
-          </ul>
-
-        </div>
-
-
-        <div class="info-card">
-
-          <h3>Cycle de travail</h3>
-
-          <ul>
-            <li>Analyse et modification du projet en local</li>
-            <li>Compilation avec Maven</li>
-            <li>Génération du fichier JAR</li>
-            <li>Transfert du fichier vers la machine virtuelle</li>
-            <li>Lancement avec la base PostgreSQL</li>
-            <li>Vérification du fonctionnement dans le navigateur</li>
-          </ul>
-
-        </div>
-
-      </div>
-
-
-      <div class="project-gallery stage-gallery stage-gallery-single">
-
-        <figure class="project-shot">
-
-          <img
-            src="./assets/images/Stage/transfert_vm.png"
-            alt="Transfert et lancement du projet sur une machine virtuelle"
-            loading="lazy"
-          >
-
-          <figcaption>
+</div>
+<div class="project-info-grid">
+<div class="info-card">
+<h3 data-i18n="t64">Technologies utilisées</h3>
+<ul>
+<li data-i18n="t65">Java et Spring Boot</li>
+<li>Spring Security</li>
+<li>PostgreSQL</li>
+<li>Maven</li>
+<li>IntelliJ IDEA</li>
+<li data-i18n="t66">Git et GitHub</li>
+<li data-i18n="t67">Machine virtuelle Linux</li>
+</ul>
+</div>
+<div class="info-card">
+<h3 data-i18n="t68">Cycle de travail</h3>
+<ul>
+<li data-i18n="t69">Analyse et modification du projet en local</li>
+<li data-i18n="t70">Compilation avec Maven</li>
+<li data-i18n="t71">Génération du fichier JAR</li>
+<li data-i18n="t72">Transfert du fichier vers la machine virtuelle</li>
+<li data-i18n="t73">Lancement avec la base PostgreSQL</li>
+<li data-i18n="t74">Vérification du fonctionnement dans le navigateur</li>
+</ul>
+</div>
+</div>
+<div class="project-gallery stage-gallery stage-gallery-single">
+<figure class="project-shot">
+<img alt="Transfert et lancement du projet sur une machine virtuelle" data-i18n-alt="a155" loading="lazy" src="./assets/images/Stage/transfert_vm.png"/>
+<figcaption data-i18n="t75">
             Transfert du fichier JAR et lancement de l’application sur la VM
           </figcaption>
-
-        </figure>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- MISSION 3 -->
-
-  <section class="section section-alt">
-
-    <div class="container">
-
-      <div class="section-heading">
-
-        <p class="section-kicker">
+</figure>
+</div>
+</div>
+</section>
+<!-- MISSION 3 -->
+<section class="section section-alt">
+<div class="container">
+<div class="section-heading">
+<p class="section-kicker" data-i18n="t76">
           Mission 3
         </p>
-
-        <h2>
+<h2 data-i18n="t77">
           Intégration LDAP / Active Directory
         </h2>
-
-        <p class="section-subtitle">
+<p class="section-subtitle" data-i18n="t78">
           Adaptation du système d’authentification afin de permettre
           aux utilisateurs de se connecter avec leurs identifiants
           professionnels AP-HP.
         </p>
-
-      </div>
-
-
-      <div class="project-info-grid">
-
-        <div class="info-card">
-
-          <h3>Système hybride</h3>
-
-          <ul>
-            <li>Active Directory pour l’authentification</li>
-            <li>Groupes AD pour déterminer les droits</li>
-            <li>PostgreSQL pour les profils applicatifs</li>
-            <li>Spring Security pour la gestion des accès</li>
-          </ul>
-
-        </div>
-
-
-        <div class="info-card">
-
-          <h3>Gestion des rôles</h3>
-
-          <ul>
-            <li>Groupe administrateurs : rôle ADMINISTRATEUR</li>
-            <li>Groupe médecins : rôle MÉDECIN</li>
-            <li>Aucun groupe autorisé : accès refusé</li>
-            <li>Création automatique du profil lors de la première connexion</li>
-          </ul>
-
-        </div>
-
-      </div>
-
-
-      <div class="project-gallery stage-gallery stage-gallery-double">
-
-        <figure class="project-shot">
-
-          <img
-            src="./assets/images/Stage/ldap_configuration.png"
-            alt="Configuration LDAP ajoutée dans l'application Spring Boot"
-            loading="lazy"
-          >
-
-          <figcaption>
+</div>
+<div class="project-info-grid">
+<div class="info-card">
+<h3 data-i18n="t79">Système hybride</h3>
+<ul>
+<li data-i18n="t80">Active Directory pour l’authentification</li>
+<li data-i18n="t81">Groupes AD pour déterminer les droits</li>
+<li data-i18n="t82">PostgreSQL pour les profils applicatifs</li>
+<li data-i18n="t83">Spring Security pour la gestion des accès</li>
+</ul>
+</div>
+<div class="info-card">
+<h3 data-i18n="t84">Gestion des rôles</h3>
+<ul>
+<li data-i18n="t85">Groupe administrateurs : rôle ADMINISTRATEUR</li>
+<li data-i18n="t86">Groupe médecins : rôle MÉDECIN</li>
+<li data-i18n="t87">Aucun groupe autorisé : accès refusé</li>
+<li data-i18n="t88">Création automatique du profil lors de la première connexion</li>
+</ul>
+</div>
+</div>
+<div class="project-gallery stage-gallery stage-gallery-double">
+<figure class="project-shot">
+<img alt="Configuration LDAP ajoutée dans l'application Spring Boot" data-i18n-alt="a156" loading="lazy" src="./assets/images/Stage/ldap_configuration.png"/>
+<figcaption data-i18n="t89">
             Configuration LDAP ajoutée au projet Spring Boot
           </figcaption>
-
-        </figure>
-
-
-        <figure class="project-shot">
-
-          <img
-            src="./assets/images/Stage/roles_postgresql.png"
-            alt="Vérification des utilisateurs et des rôles dans PostgreSQL"
-            loading="lazy"
-          >
-
-          <figcaption>
+</figure>
+<figure class="project-shot">
+<img alt="Vérification des utilisateurs et des rôles dans PostgreSQL" data-i18n-alt="a157" loading="lazy" src="./assets/images/Stage/roles_postgresql.png"/>
+<figcaption data-i18n="t90">
             Vérification des profils et des rôles dans PostgreSQL
           </figcaption>
-
-        </figure>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- MISSION 4 -->
-
-  <section class="section">
-
-    <div class="container">
-
-      <div class="section-heading">
-
-        <p class="section-kicker">
+</figure>
+</div>
+</div>
+</section>
+<!-- MISSION 4 -->
+<section class="section">
+<div class="container">
+<div class="section-heading">
+<p class="section-kicker" data-i18n="t91">
           Mission 4
         </p>
-
-        <h2>
+<h2 data-i18n="t92">
           Développement et correction du POC
         </h2>
-
-        <p class="section-subtitle">
+<p class="section-subtitle" data-i18n="t93">
           Correction des anomalies prioritaires identifiées pendant
           les tests et validées avec mon maître de stage.
         </p>
-
-      </div>
-
-
-      <div class="project-info-grid">
-
-        <div class="info-card">
-
-          <h3>Dossiers patients</h3>
-
-          <ul>
-            <li>Validation des noms et prénoms</li>
-            <li>Contrôle du format de l’IPP</li>
-            <li>Code postal limité à cinq chiffres</li>
-            <li>Vérification des dates futures</li>
-            <li>Contrôle de la cohérence chronologique</li>
-            <li>Renforcement du calcul du statut du dossier</li>
-          </ul>
-
-        </div>
-
-
-        <div class="info-card">
-
-          <h3>Gestion des utilisateurs</h3>
-
-          <ul>
-            <li>Validation des logins professionnels</li>
-            <li>Prise en charge des adresses e-mail AP-HP</li>
-            <li>Amélioration des messages d’erreur</li>
-            <li>Suppression des faux messages de succès</li>
-            <li>Protection contre l’auto-désactivation d’un administrateur</li>
-          </ul>
-
-        </div>
-
-      </div>
-
-
-      <div class="project-gallery stage-gallery stage-gallery-double">
-
-        <figure class="project-shot">
-
-          <img
-            src="./assets/images/Stage/validation_patient.png"
-            alt="Contrôle ajouté lors de la création d'un patient"
-            loading="lazy"
-          >
-
-          <figcaption>
+</div>
+<div class="project-info-grid">
+<div class="info-card">
+<h3 data-i18n="t94">Dossiers patients</h3>
+<ul>
+<li data-i18n="t95">Validation des noms et prénoms</li>
+<li data-i18n="t96">Contrôle du format de l’IPP</li>
+<li data-i18n="t97">Code postal limité à cinq chiffres</li>
+<li data-i18n="t98">Vérification des dates futures</li>
+<li data-i18n="t99">Contrôle de la cohérence chronologique</li>
+<li data-i18n="t100">Renforcement du calcul du statut du dossier</li>
+</ul>
+</div>
+<div class="info-card">
+<h3 data-i18n="t101">Gestion des utilisateurs</h3>
+<ul>
+<li data-i18n="t102">Validation des logins professionnels</li>
+<li data-i18n="t103">Prise en charge des adresses e-mail AP-HP</li>
+<li data-i18n="t104">Amélioration des messages d’erreur</li>
+<li data-i18n="t105">Suppression des faux messages de succès</li>
+<li data-i18n="t106">Protection contre l’auto-désactivation d’un administrateur</li>
+</ul>
+</div>
+</div>
+<div class="project-gallery stage-gallery stage-gallery-double">
+<figure class="project-shot">
+<img alt="Contrôle ajouté lors de la création d'un patient" data-i18n-alt="a158" loading="lazy" src="./assets/images/Stage/validation_patient.png"/>
+<figcaption data-i18n="t107">
             Rejet automatique des données patient incohérentes
           </figcaption>
-
-        </figure>
-
-
-        <figure class="project-shot">
-
-          <img
-            src="./assets/images/Stage/validation_utilisateur.png"
-            alt="Message d'erreur lors de la création d'un utilisateur"
-            loading="lazy"
-          >
-
-          <figcaption>
+</figure>
+<figure class="project-shot">
+<img alt="Message d'erreur lors de la création d'un utilisateur" data-i18n-alt="a159" loading="lazy" src="./assets/images/Stage/validation_utilisateur.png"/>
+<figcaption data-i18n="t108">
             Amélioration de la validation et des messages utilisateur
           </figcaption>
-
-        </figure>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- TESTS ET VALIDATION -->
-
-  <section class="section section-alt">
-
-    <div class="container narrow">
-
-      <div class="section-heading">
-
-        <h2>
+</figure>
+</div>
+</div>
+</section>
+<!-- TESTS ET VALIDATION -->
+<section class="section section-alt">
+<div class="container narrow">
+<div class="section-heading">
+<h2 data-i18n="t109">
           Tests et validation
         </h2>
-
-        <p class="section-subtitle">
+<p class="section-subtitle" data-i18n="t110">
           Chaque correction a été vérifiée avec plusieurs scénarios
           fonctionnels et des requêtes SQL de contrôle.
         </p>
-
-      </div>
-
-
-      <div class="project-info-grid">
-
-        <div class="info-card">
-
-          <h3>Tests fonctionnels</h3>
-
-          <ul>
-            <li>Saisie volontaire de données incorrectes</li>
-            <li>Tests de dates médicales incompatibles</li>
-            <li>Tests de différents formats de login</li>
-            <li>Vérification des messages affichés</li>
-            <li>Contrôle des actions administratives sensibles</li>
-          </ul>
-
-        </div>
-
-
-        <div class="info-card">
-
-          <h3>Vérifications techniques</h3>
-
-          <ul>
-            <li>Compilation du projet avec Maven</li>
-            <li>Analyse des logs du backend</li>
-            <li>Inspection des requêtes HTTP avec le navigateur</li>
-            <li>Requêtes SQL dans PostgreSQL</li>
-            <li>Comparaison entre la base et l’interface</li>
-          </ul>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- LIMITE TECHNIQUE -->
-
-  <section class="section">
-
-    <div class="container narrow">
-
-      <div class="section-heading">
-
-        <h2>
+</div>
+<div class="project-info-grid">
+<div class="info-card">
+<h3 data-i18n="t111">Tests fonctionnels</h3>
+<ul>
+<li data-i18n="t112">Saisie volontaire de données incorrectes</li>
+<li data-i18n="t113">Tests de dates médicales incompatibles</li>
+<li data-i18n="t114">Tests de différents formats de login</li>
+<li data-i18n="t115">Vérification des messages affichés</li>
+<li data-i18n="t116">Contrôle des actions administratives sensibles</li>
+</ul>
+</div>
+<div class="info-card">
+<h3 data-i18n="t117">Vérifications techniques</h3>
+<ul>
+<li data-i18n="t118">Compilation du projet avec Maven</li>
+<li data-i18n="t119">Analyse des logs du backend</li>
+<li data-i18n="t120">Inspection des requêtes HTTP avec le navigateur</li>
+<li data-i18n="t121">Requêtes SQL dans PostgreSQL</li>
+<li data-i18n="t122">Comparaison entre la base et l’interface</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- LIMITE TECHNIQUE -->
+<section class="section">
+<div class="container narrow">
+<div class="section-heading">
+<h2 data-i18n="t123">
           Une limite technique identifiée
         </h2>
-
-        <p class="section-subtitle">
+<p class="section-subtitle" data-i18n="t124">
           Certains champs dynamiques, comme le sexe, le médecin traitant,
           le mode de contact ou le champ « adressé par », nécessitaient
           une analyse plus approfondie.
         </p>
-
-      </div>
-
-
-      <div class="project-info-grid">
-
-        <div class="info-card">
-
-          <h3>Chemin complet de la donnée</h3>
-
-          <ul>
-            <li>Formulaire HTML</li>
-            <li>JavaScript</li>
-            <li>Appel API</li>
-            <li>Contrôleur backend</li>
-            <li>Service métier</li>
-            <li>Base PostgreSQL</li>
-            <li>Affichage dans le dossier patient</li>
-          </ul>
-
-        </div>
-
-
-        <div class="info-card">
-
-          <h3>Décision adoptée</h3>
-
-          <p>
+</div>
+<div class="project-info-grid">
+<div class="info-card">
+<h3 data-i18n="t125">Chemin complet de la donnée</h3>
+<ul>
+<li data-i18n="t126">Formulaire HTML</li>
+<li>JavaScript</li>
+<li data-i18n="t127">Appel API</li>
+<li data-i18n="t128">Contrôleur backend</li>
+<li data-i18n="t129">Service métier</li>
+<li data-i18n="t130">Base PostgreSQL</li>
+<li data-i18n="t131">Affichage dans le dossier patient</li>
+</ul>
+</div>
+<div class="info-card">
+<h3 data-i18n="t132">Décision adoptée</h3>
+<p data-i18n="t133">
             J’ai choisi de ne pas modifier largement cette partie
             sans comprendre entièrement son fonctionnement.
 
             Cette démarche prudente permettait d’éviter d’introduire
             une régression dans une application manipulant des données sensibles.
           </p>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- BILAN -->
-
-  <section class="section section-alt">
-
-    <div class="container narrow">
-
-      <div class="section-heading">
-
-        <h2>
+</div>
+</div>
+</div>
+</section>
+<!-- BILAN -->
+<section class="section section-alt">
+<div class="container narrow">
+<div class="section-heading">
+<h2 data-i18n="t134">
           Bilan du stage
         </h2>
-
-        <p class="section-subtitle">
+<p class="section-subtitle" data-i18n="t135">
           Une expérience professionnelle qui m’a permis de progresser
           techniquement et de découvrir le rôle essentiel de
           l’informatique dans un environnement hospitalier.
         </p>
-
-      </div>
-
-
-      <div class="project-info-grid">
-
-        <div class="info-card">
-
-          <h3>Compétences techniques</h3>
-
-          <ul>
-            <li>Analyse d’une application existante</li>
-            <li>Développement backend avec Spring Boot</li>
-            <li>Utilisation de PostgreSQL</li>
-            <li>Authentification LDAP et Active Directory</li>
-            <li>Débogage et analyse des logs</li>
-            <li>Tests fonctionnels et validation des données</li>
-          </ul>
-
-        </div>
-
-
-        <div class="info-card">
-
-          <h3>Compétences professionnelles</h3>
-
-          <ul>
-            <li>Autonomie</li>
-            <li>Rigueur</li>
-            <li>Communication avec une équipe technique</li>
-            <li>Compréhension d’un besoin métier</li>
-            <li>Présentation et justification de mes choix</li>
-            <li>Prise en compte des risques de régression</li>
-          </ul>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
+</div>
+<div class="project-info-grid">
+<div class="info-card">
+<h3 data-i18n="t136">Compétences techniques</h3>
+<ul>
+<li data-i18n="t137">Analyse d’une application existante</li>
+<li data-i18n="t138">Développement backend avec Spring Boot</li>
+<li data-i18n="t139">Utilisation de PostgreSQL</li>
+<li data-i18n="t140">Authentification LDAP et Active Directory</li>
+<li data-i18n="t141">Débogage et analyse des logs</li>
+<li data-i18n="t142">Tests fonctionnels et validation des données</li>
+</ul>
+</div>
+<div class="info-card">
+<h3 data-i18n="t143">Compétences professionnelles</h3>
+<ul>
+<li data-i18n="t144">Autonomie</li>
+<li data-i18n="t145">Rigueur</li>
+<li data-i18n="t146">Communication avec une équipe technique</li>
+<li data-i18n="t147">Compréhension d’un besoin métier</li>
+<li data-i18n="t148">Présentation et justification de mes choix</li>
+<li data-i18n="t149">Prise en compte des risques de régression</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
 </main>
-
-
 <!-- FOOTER -->
-
 <footer class="site-footer">
-
-  <div class="container footer-container">
-
-    <p>
+<div class="container footer-container">
+<p>
       © 2026 Thileepan Edvin — Portfolio
     </p>
-
-  </div>
-
+</div>
 </footer>
+<script src="script.js"></script><script>
+(() => {
+  const translations = {"t1": {"fr": "Stage AP-HP — Hôpital Avicenne | Thileepan Edvin", "en": "AP-HP Internship — Avicenne Hospital | Thileepan Edvin"}, "t2": {"fr": "← Retour", "en": "← Back"}, "t3": {"fr": "Stage de deuxième année — BUT Informatique", "en": "Second-year internship — Computer Science BUT"}, "t4": {"fr": "Stage AP-HP — Hôpital Avicenne", "en": "AP-HP Internship — Avicenne Hospital"}, "t5": {"fr": "Analyse et amélioration d’un prototype d’application web destiné au pilotage d’une Unité de Diagnostic Rapide. Mon travail a porté sur l’audit fonctionnel, l’analyse du backend, l’intégration LDAP / Active Directory et la correction de plusieurs problèmes liés aux dossiers patients et aux utilisateurs.", "en": "Analysis and improvement of a prototype web application designed to manage a Rapid Diagnostic Unit. My work focused on functional auditing, backend analysis, LDAP / Active Directory integration, and fixing several issues related to patient records and users."}, "t6": {"fr": "Retour aux projets", "en": "Back to projects"}, "t7": {"fr": "Contexte du stage", "en": "Internship Context"}, "t8": {"fr": "Stage réalisé du 20 avril au 12 juin 2026 au sein de l’Hôpital Avicenne, établissement rattaché à l’AP-HP.", "en": "Internship completed from April 20 to June 12, 2026 at Avicenne Hospital, an AP-HP hospital."}, "t9": {"fr": "Structure d’accueil", "en": "Host Organisation"}, "t10": {"fr": "L’AP-HP regroupe plusieurs établissements hospitaliers en Île-de-France. Mon stage s’est déroulé à l’Hôpital Avicenne, dans un environnement où les outils informatiques doivent être fiables, sécurisés et adaptés aux besoins médicaux.", "en": "AP-HP brings together several hospitals in the Île-de-France region. My internship took place at Avicenne Hospital, in an environment where IT tools must be reliable, secure and suited to medical needs."}, "t11": {"fr": "Besoin métier", "en": "Business Need"}, "t12": {"fr": "Le projet répondait à un besoin de l’Unité de Diagnostic Rapide de Jean-Verdier : remplacer progressivement un fichier partagé par une application permettant de centraliser les données patients et de suivre l’activité du service.", "en": "The project addressed a need of the Jean-Verdier Rapid Diagnostic Unit: gradually replacing a shared file with an application that centralises patient data and tracks the unit's activity."}, "t13": {"fr": "Page de connexion du prototype de pilotage UDR", "en": "Login page of the UDR management prototype"}, "t14": {"fr": "Objectifs de ma mission", "en": "Objectives of My Assignment"}, "t15": {"fr": "Comprendre le prototype existant, identifier ses limites et contribuer à sa fiabilisation dans un environnement hospitalier.", "en": "Understand the existing prototype, identify its limitations and help improve its reliability in a hospital environment."}, "t16": {"fr": "Analyser l’existant", "en": "Analyse the Existing System"}, "t17": {"fr": "Découvrir le fonctionnement général du POC", "en": "Understand the overall operation of the POC"}, "t18": {"fr": "Tester les principales fonctionnalités", "en": "Test the main features"}, "t19": {"fr": "Identifier les bugs visibles côté utilisateur", "en": "Identify user-facing bugs"}, "t20": {"fr": "Comprendre l’architecture du backend", "en": "Understand the backend architecture"}, "t21": {"fr": "Améliorer l’application", "en": "Improve the Application"}, "t22": {"fr": "Renforcer la validation des données", "en": "Strengthen data validation"}, "t23": {"fr": "Améliorer la cohérence des dossiers patients", "en": "Improve patient record consistency"}, "t24": {"fr": "Sécuriser certaines actions administratives", "en": "Secure certain administrative actions"}, "t25": {"fr": "Intégrer l’authentification Active Directory", "en": "Integrate Active Directory authentication"}, "t26": {"fr": "Mission 1", "en": "Assignment 1"}, "t27": {"fr": "Audit fonctionnel du prototype", "en": "Functional Audit of the Prototype"}, "t28": {"fr": "La première étape a consisté à tester l’application comme un utilisateur afin d’identifier les anomalies, les incohérences et les fonctionnalités à améliorer.", "en": "The first step was to test the application as a user in order to identify bugs, inconsistencies and features that needed improvement."}, "t29": {"fr": "Modules testés", "en": "Modules Tested"}, "t30": {"fr": "Création et modification des dossiers patients", "en": "Creation and modification of patient records"}, "t31": {"fr": "Gestion des utilisateurs", "en": "User management"}, "t32": {"fr": "Statistiques et graphiques", "en": "Statistics and charts"}, "t33": {"fr": "Import et export CSV", "en": "CSV import and export"}, "t34": {"fr": "Journal d’audit", "en": "Audit log"}, "t35": {"fr": "Commentaires et activité HDJ", "en": "Comments and day-hospital activity"}, "t36": {"fr": "Problèmes observés", "en": "Issues Identified"}, "t37": {"fr": "Valeurs incohérentes acceptées dans les formulaires", "en": "Inconsistent values accepted in forms"}, "t38": {"fr": "Dates saisies dans un ordre illogique", "en": "Dates entered in an illogical order"}, "t39": {"fr": "Messages d’erreur parfois insuffisants", "en": "Error messages sometimes insufficient"}, "t40": {"fr": "Imports CSV bloqués ou incomplets", "en": "Blocked or incomplete CSV imports"}, "t41": {"fr": "Données pouvant fausser les statistiques", "en": "Data that could distort statistics"}, "t42": {"fr": "Tableau de bord principal du prototype", "en": "Main dashboard of the prototype"}, "t43": {"fr": "Exemple d’incohérence détectée dans un dossier patient", "en": "Example of an inconsistency detected in a patient record"}, "t44": {"fr": "Mission 2", "en": "Assignment 2"}, "t45": {"fr": "Analyse technique du backend", "en": "Technical Backend Analysis"}, "t46": {"fr": "Après l’audit fonctionnel, j’ai étudié le code source afin de relier les problèmes observés dans l’interface aux différentes couches du backend.", "en": "After the functional audit, I studied the source code to connect issues observed in the interface with the different backend layers."}, "t47": {"fr": "Architecture étudiée", "en": "Architecture Analysed"}, "t48": {"fr": "Contrôleurs Spring Boot", "en": "Spring Boot controllers"}, "t49": {"fr": "Services et logique métier", "en": "Services and business logic"}, "t50": {"fr": "DTO de création et de modification", "en": "Creation and update DTOs"}, "t51": {"fr": "Entités Java", "en": "Java entities"}, "t52": {"fr": "Repositories PostgreSQL", "en": "PostgreSQL repositories"}, "t53": {"fr": "Analyse réalisée", "en": "Analysis Performed"}, "t54": {"fr": "Recherche de l’origine des anomalies", "en": "Investigation of the root causes of issues"}, "t55": {"fr": "Étude du parcours complet des données", "en": "Analysis of the complete data flow"}, "t56": {"fr": "Analyse des validations existantes", "en": "Analysis of existing validations"}, "t57": {"fr": "Étude des champs dynamiques", "en": "Analysis of dynamic fields"}, "t58": {"fr": "Analyse de l’import et de l’export CSV", "en": "Analysis of CSV import and export"}, "t59": {"fr": "Préparation de pistes de correction", "en": "Preparation of possible fixes"}, "t60": {"fr": "Analyse des services, contrôleurs, DTO et repositories", "en": "Analysis of services, controllers, DTOs and repositories"}, "t61": {"fr": "Étude du fonctionnement et de la sécurité du backend", "en": "Analysis of backend operation and security"}, "t62": {"fr": "Environnement technique", "en": "Technical Environment"}, "t63": {"fr": "Mise en place d’un environnement local et d’une machine virtuelle Linux pour compiler, transférer et tester l’application.", "en": "Set up a local environment and a Linux virtual machine to compile, transfer and test the application."}, "t64": {"fr": "Technologies utilisées", "en": "Technologies Used"}, "t65": {"fr": "Java et Spring Boot", "en": "Java and Spring Boot"}, "t66": {"fr": "Git et GitHub", "en": "Git and GitHub"}, "t67": {"fr": "Machine virtuelle Linux", "en": "Linux virtual machine"}, "t68": {"fr": "Cycle de travail", "en": "Workflow"}, "t69": {"fr": "Analyse et modification du projet en local", "en": "Local project analysis and modification"}, "t70": {"fr": "Compilation avec Maven", "en": "Compilation with Maven"}, "t71": {"fr": "Génération du fichier JAR", "en": "JAR file generation"}, "t72": {"fr": "Transfert du fichier vers la machine virtuelle", "en": "File transfer to the virtual machine"}, "t73": {"fr": "Lancement avec la base PostgreSQL", "en": "Launch with the PostgreSQL database"}, "t74": {"fr": "Vérification du fonctionnement dans le navigateur", "en": "Verification of operation in the browser"}, "t75": {"fr": "Transfert du fichier JAR et lancement de l’application sur la VM", "en": "JAR file transfer and application launch on the VM"}, "t76": {"fr": "Mission 3", "en": "Assignment 3"}, "t77": {"fr": "Intégration LDAP / Active Directory", "en": "LDAP / Active Directory Integration"}, "t78": {"fr": "Adaptation du système d’authentification afin de permettre aux utilisateurs de se connecter avec leurs identifiants professionnels AP-HP.", "en": "Adaptation of the authentication system to allow users to sign in with their professional AP-HP credentials."}, "t79": {"fr": "Système hybride", "en": "Hybrid System"}, "t80": {"fr": "Active Directory pour l’authentification", "en": "Active Directory for authentication"}, "t81": {"fr": "Groupes AD pour déterminer les droits", "en": "AD groups to determine permissions"}, "t82": {"fr": "PostgreSQL pour les profils applicatifs", "en": "PostgreSQL for application profiles"}, "t83": {"fr": "Spring Security pour la gestion des accès", "en": "Spring Security for access management"}, "t84": {"fr": "Gestion des rôles", "en": "Role Management"}, "t85": {"fr": "Groupe administrateurs : rôle ADMINISTRATEUR", "en": "Administrators group: ADMINISTRATOR role"}, "t86": {"fr": "Groupe médecins : rôle MÉDECIN", "en": "Doctors group: DOCTOR role"}, "t87": {"fr": "Aucun groupe autorisé : accès refusé", "en": "No authorised group: access denied"}, "t88": {"fr": "Création automatique du profil lors de la première connexion", "en": "Automatic profile creation on first login"}, "t89": {"fr": "Configuration LDAP ajoutée au projet Spring Boot", "en": "LDAP configuration added to the Spring Boot project"}, "t90": {"fr": "Vérification des profils et des rôles dans PostgreSQL", "en": "Verification of profiles and roles in PostgreSQL"}, "t91": {"fr": "Mission 4", "en": "Assignment 4"}, "t92": {"fr": "Développement et correction du POC", "en": "POC Development and Fixes"}, "t93": {"fr": "Correction des anomalies prioritaires identifiées pendant les tests et validées avec mon maître de stage.", "en": "Fixing priority issues identified during testing and validated with my internship supervisor."}, "t94": {"fr": "Dossiers patients", "en": "Patient Records"}, "t95": {"fr": "Validation des noms et prénoms", "en": "First and last name validation"}, "t96": {"fr": "Contrôle du format de l’IPP", "en": "IPP format validation"}, "t97": {"fr": "Code postal limité à cinq chiffres", "en": "Postal code limited to five digits"}, "t98": {"fr": "Vérification des dates futures", "en": "Future-date validation"}, "t99": {"fr": "Contrôle de la cohérence chronologique", "en": "Chronological consistency checks"}, "t100": {"fr": "Renforcement du calcul du statut du dossier", "en": "Improvement of patient-record status calculation"}, "t101": {"fr": "Gestion des utilisateurs", "en": "User management"}, "t102": {"fr": "Validation des logins professionnels", "en": "Professional login validation"}, "t103": {"fr": "Prise en charge des adresses e-mail AP-HP", "en": "Support for AP-HP email addresses"}, "t104": {"fr": "Amélioration des messages d’erreur", "en": "Improvement of error messages"}, "t105": {"fr": "Suppression des faux messages de succès", "en": "Removal of false success messages"}, "t106": {"fr": "Protection contre l’auto-désactivation d’un administrateur", "en": "Protection against administrator self-deactivation"}, "t107": {"fr": "Rejet automatique des données patient incohérentes", "en": "Automatic rejection of inconsistent patient data"}, "t108": {"fr": "Amélioration de la validation et des messages utilisateur", "en": "Improved validation and user messages"}, "t109": {"fr": "Tests et validation", "en": "Testing and Validation"}, "t110": {"fr": "Chaque correction a été vérifiée avec plusieurs scénarios fonctionnels et des requêtes SQL de contrôle.", "en": "Each fix was verified using several functional scenarios and SQL validation queries."}, "t111": {"fr": "Tests fonctionnels", "en": "Functional Tests"}, "t112": {"fr": "Saisie volontaire de données incorrectes", "en": "Intentional entry of invalid data"}, "t113": {"fr": "Tests de dates médicales incompatibles", "en": "Tests with incompatible medical dates"}, "t114": {"fr": "Tests de différents formats de login", "en": "Tests of different login formats"}, "t115": {"fr": "Vérification des messages affichés", "en": "Verification of displayed messages"}, "t116": {"fr": "Contrôle des actions administratives sensibles", "en": "Validation of sensitive administrative actions"}, "t117": {"fr": "Vérifications techniques", "en": "Technical Checks"}, "t118": {"fr": "Compilation du projet avec Maven", "en": "Project compilation with Maven"}, "t119": {"fr": "Analyse des logs du backend", "en": "Backend log analysis"}, "t120": {"fr": "Inspection des requêtes HTTP avec le navigateur", "en": "Inspection of HTTP requests in the browser"}, "t121": {"fr": "Requêtes SQL dans PostgreSQL", "en": "SQL queries in PostgreSQL"}, "t122": {"fr": "Comparaison entre la base et l’interface", "en": "Comparison between the database and the interface"}, "t123": {"fr": "Une limite technique identifiée", "en": "An Identified Technical Limitation"}, "t124": {"fr": "Certains champs dynamiques, comme le sexe, le médecin traitant, le mode de contact ou le champ « adressé par », nécessitaient une analyse plus approfondie.", "en": "Some dynamic fields, such as sex, attending physician, contact method or the 'referred by' field, required deeper analysis."}, "t125": {"fr": "Chemin complet de la donnée", "en": "Complete Data Flow"}, "t126": {"fr": "Formulaire HTML", "en": "HTML form"}, "t127": {"fr": "Appel API", "en": "API call"}, "t128": {"fr": "Contrôleur backend", "en": "Backend controller"}, "t129": {"fr": "Service métier", "en": "Business service"}, "t130": {"fr": "Base PostgreSQL", "en": "PostgreSQL database"}, "t131": {"fr": "Affichage dans le dossier patient", "en": "Display in the patient record"}, "t132": {"fr": "Décision adoptée", "en": "Decision Taken"}, "t133": {"fr": "J’ai choisi de ne pas modifier largement cette partie sans comprendre entièrement son fonctionnement. Cette démarche prudente permettait d’éviter d’introduire une régression dans une application manipulant des données sensibles.", "en": "I chose not to make major changes to this part without fully understanding how it worked. This cautious approach helped avoid introducing a regression into an application handling sensitive data."}, "t134": {"fr": "Bilan du stage", "en": "Internship Summary"}, "t135": {"fr": "Une expérience professionnelle qui m’a permis de progresser techniquement et de découvrir le rôle essentiel de l’informatique dans un environnement hospitalier.", "en": "A professional experience that allowed me to improve my technical skills and discover the essential role of IT in a hospital environment."}, "t136": {"fr": "Compétences techniques", "en": "Technical Skills"}, "t137": {"fr": "Analyse d’une application existante", "en": "Analysis of an existing application"}, "t138": {"fr": "Développement backend avec Spring Boot", "en": "Backend development with Spring Boot"}, "t139": {"fr": "Utilisation de PostgreSQL", "en": "Use of PostgreSQL"}, "t140": {"fr": "Authentification LDAP et Active Directory", "en": "LDAP and Active Directory authentication"}, "t141": {"fr": "Débogage et analyse des logs", "en": "Debugging and log analysis"}, "t142": {"fr": "Tests fonctionnels et validation des données", "en": "Functional testing and data validation"}, "t143": {"fr": "Compétences professionnelles", "en": "Professional Skills"}, "t144": {"fr": "Autonomie", "en": "Independence"}, "t145": {"fr": "Rigueur", "en": "Rigour"}, "t146": {"fr": "Communication avec une équipe technique", "en": "Communication with a technical team"}, "t147": {"fr": "Compréhension d’un besoin métier", "en": "Understanding business requirements"}, "t148": {"fr": "Présentation et justification de mes choix", "en": "Presentation and justification of my choices"}, "t149": {"fr": "Prise en compte des risques de régression", "en": "Consideration of regression risks"}, "a150": {"fr": "Page de connexion de l'application UDR", "en": "UDR application login page"}, "a151": {"fr": "Page d'accueil de l'application UDR", "en": "UDR application home page"}, "a152": {"fr": "Exemple de données incohérentes dans un dossier patient", "en": "Example of inconsistent data in a patient record"}, "a153": {"fr": "Analyse du code backend dans IntelliJ IDEA", "en": "Backend code analysis in IntelliJ IDEA"}, "a154": {"fr": "Exemple de code commenté analysé pendant le stage", "en": "Example of commented code analysed during the internship"}, "a155": {"fr": "Transfert et lancement du projet sur une machine virtuelle", "en": "Project transfer and launch on a virtual machine"}, "a156": {"fr": "Configuration LDAP ajoutée dans l'application Spring Boot", "en": "LDAP configuration added to the Spring Boot application"}, "a157": {"fr": "Vérification des utilisateurs et des rôles dans PostgreSQL", "en": "Verification of users and roles in PostgreSQL"}, "a158": {"fr": "Contrôle ajouté lors de la création d'un patient", "en": "Validation added when creating a patient"}, "a159": {"fr": "Message d'erreur lors de la création d'un utilisateur", "en": "Error message when creating a user"}};
+  const toggle = document.getElementById('language-toggle');
+  const themeToggle = document.getElementById('theme-toggle');
+  const metaDescriptions = document.querySelectorAll('meta[name="description"]');
+  const pageMeta = {"fr_title": "Stage AP-HP — Hôpital Avicenne | Thileepan Edvin", "en_title": "AP-HP Internship — Avicenne Hospital | Thileepan Edvin", "fr_desc": "Présentation du stage de Thileepan Edvin à l'Hôpital Avicenne AP-HP : audit fonctionnel, analyse backend, intégration LDAP et amélioration d'une application web.", "en_desc": "Thileepan Edvin's internship at Avicenne AP-HP Hospital: functional audit, backend analysis, LDAP integration and web application improvements."};
 
+  function setLanguage(lang) {
+    document.documentElement.lang = lang;
 
-<script src="script.js"></script>
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const item = translations[el.dataset.i18n];
+      if (item) el.textContent = item[lang];
+    });
 
+    document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+      const item = translations[el.dataset.i18nAlt];
+      if (item) el.alt = item[lang];
+    });
+
+    document.title = lang === 'en' ? pageMeta.en_title : pageMeta.fr_title;
+    metaDescriptions.forEach((tag) => {
+      const value = lang === 'en' ? pageMeta.en_desc : pageMeta.fr_desc;
+      if (value) tag.setAttribute('content', value);
+    });
+
+    if (themeToggle) {
+      themeToggle.setAttribute(
+        'aria-label',
+        lang === 'en'
+          ? themeToggle.dataset.themeAriaEn
+          : themeToggle.dataset.themeAriaFr
+      );
+    }
+
+    if (toggle) {
+      toggle.textContent = lang === 'en' ? 'FR' : 'EN';
+      toggle.setAttribute(
+        'aria-label',
+        lang === 'en' ? 'Switch website to French' : 'Passer le site en anglais'
+      );
+    }
+
+    localStorage.setItem('portfolio-language', lang);
+  }
+
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const current = document.documentElement.lang === 'en' ? 'en' : 'fr';
+      setLanguage(current === 'fr' ? 'en' : 'fr');
+    });
+  }
+
+  const saved = localStorage.getItem('portfolio-language');
+  setLanguage(saved === 'en' ? 'en' : 'fr');
+})();
+</script>
 </body>
-
 </html>

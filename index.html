@@ -1,148 +1,135 @@
 <!DOCTYPE html>
+
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thileepan Edvin | Portfolio</title>
-  <meta name="description" content="Portfolio de Thileepan Edvin, étudiant en BUT Informatique. Projets Java, JavaFX, Web, SQL." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/png" href="assets/images/favicon.png">
-  <meta name="description" content="Portfolio de Thileepan Edvin - Développeur informatique. Projets Java, JavaFX, Web, bases de données et applications.">
-  <meta name="author" content="Thileepan Edvin">
-  <meta name="keywords" content="portfolio développeur, java, javafx, but informatique, développeur logiciel">
-  <meta property="og:title" content="Portfolio - Thileepan Edvin">
-  <meta property="og:image" content="https://edvin-dev.fr/assets/images/preview.png">
-  <meta property="og:url" content="https://edvin-dev.fr">
-</head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thileepan Edvin | Portfolio</title>
+<meta content="Portfolio de Thileepan Edvin, étudiant en BUT Informatique. Projets Java, JavaFX, Web, SQL." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet">
+<link href="assets/images/favicon.png" rel="icon" type="image/png"/>
+<meta content="Portfolio de Thileepan Edvin - Développeur informatique. Projets Java, JavaFX, Web, bases de données et applications." name="description"/>
+<meta content="Thileepan Edvin" name="author"/>
+<meta content="portfolio développeur, java, javafx, but informatique, développeur logiciel" name="keywords"/>
+<meta content="Portfolio - Thileepan Edvin" property="og:title"/>
+<meta content="https://edvin-dev.fr/assets/images/preview.png" property="og:image"/>
+<meta content="https://edvin-dev.fr" property="og:url"/>
+</link><style>
+.language-toggle {
+  font-family: inherit;
+  font-weight: 800;
+  letter-spacing: .04em;
+  min-width: 44px;
+  cursor: pointer;
+}
+</style></head>
 <body>
-  <header class="site-header">
-    <div class="container header-container">
-      <a href="index.html" class="logo">
-        <span class="logo-light">THILEEPAN</span>
-        <span class="logo-accent">EDVIN</span>
-      </a>
-
-      <nav class="main-nav">
-        <a href="#apropos">À propos</a>
-        <a href="#projets">Projets</a>
-        <a href="#competences">Compétences</a>
-        <a href="#formation">Formation</a>
-        <a href="#contact">Contact</a>
-
-        <div class="nav-links">
-            <a href="assets/cv/cv-edvin.pdf" class="nav-btn" download>
+<header class="site-header">
+<div class="container header-container">
+<a class="logo" href="index.html">
+<span class="logo-light">THILEEPAN</span>
+<span class="logo-accent">EDVIN</span>
+</a>
+<nav class="main-nav">
+<a data-i18n="t1" href="#apropos">À propos</a>
+<a data-i18n="t2" href="#projets">Projets</a>
+<a data-i18n="t3" href="#competences">Compétences</a>
+<a data-i18n="t4" href="#formation">Formation</a>
+<a href="#contact">Contact</a>
+<div class="nav-links">
+<a class="nav-btn" download="" href="assets/cv/cv-edvin.pdf">
             📄 CV
           </a>
-
-          <a href="assets/cv/lettre-edvin.pdf" class="nav-btn" download>
+<a class="nav-btn" data-i18n="t5" download="" href="assets/cv/lettre-edvin.pdf">
             📄 Lettre
           </a>
-
-          <a href="https://github.com/ThileepanEdvin" target="_blank" class="nav-btn">
+<a class="nav-btn" href="https://github.com/ThileepanEdvin" target="_blank">
             💻 GitHub
           </a>
-
-          <a href="https://www.linkedin.com/in/edvin-thileepan-858794393/" target="_blank" class="nav-btn">
+<a class="nav-btn" href="https://www.linkedin.com/in/edvin-thileepan-858794393/" target="_blank">
             🔗 LinkedIn
           </a>
-        </div>
-      </nav>
-
-      <button id="theme-toggle" class="theme-toggle" aria-label="Changer le thème">🌙</button>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <p class="hero-badge">Étudiant en 3e année de BUT Informatique</p>
-          <h1>Thileepan Edvin</h1>
-          <p class="hero-description">
-         Étudiant en 3ᵉ année de BUT Informatique à l’IUT de Montreuil (Université Paris 8), je recherche une alternance rémunérée d’une durée d’un an, à débuter dès maintenant et jusqu’en septembre 2027, dans le domaine de l’informatique, notamment en bases de données, développement backend et systèmes d’information.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#projets" class="btn btn-primary">Voir mes projets</a>
-            <a href="#contact" class="btn btn-secondary">Me contacter</a>
-          </div>
-
-          <div class="hero-infos">
-            <span>📍 Montreuil, France</span>
-            <span>🚗 Permis B</span>
-            <span>📅 Stage Avril à Juin</span>
-          </div>
-        </div>
-
-        <div class="hero-card">
-          <div class="hero-card-inner">
-            <p class="mini-title">Profil</p>
-            <h3>Développement logiciel</h3>
-            <p>
+</div>
+</nav>
+<button aria-label="Passer le site en anglais" class="theme-toggle language-toggle" id="language-toggle" type="button">EN</button><button aria-label="Changer le thème" class="theme-toggle" id="theme-toggle">🌙</button>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="container hero-grid">
+<div class="hero-text">
+<p class="hero-badge" data-i18n="t6">Étudiant en 3e année de BUT Informatique</p>
+<h1>Thileepan Edvin</h1>
+<p class="hero-description" data-i18n="t7">Étudiant en 3ᵉ année de BUT Informatique à l’IUT de Montreuil (Université Paris 8), je recherche une alternance rémunérée à débuter dès maintenant, avec une fin de contrat prévue début août 2027, dans le domaine de l’informatique, notamment en bases de données, développement backend et systèmes d’information. Jusqu’en mars, je suis disponible en entreprise les lundis et mardis ; à partir de mars, je serai disponible à temps plein, cinq jours par semaine.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" data-i18n="t8" href="#projets">Voir mes projets</a>
+<a class="btn btn-secondary" data-i18n="t9" href="#contact">Me contacter</a>
+</div>
+<div class="hero-infos">
+<span>📍 Montreuil, France</span>
+<span data-i18n="t10">🚗 Permis B</span>
+<span data-i18n="t11">📅 Lun. &amp; mar. jusqu’en mars · puis temps plein</span>
+</div>
+</div>
+<div class="hero-card">
+<div class="hero-card-inner">
+<p class="mini-title" data-i18n="t12">Profil</p>
+<h3 data-i18n="t13">Développement logiciel</h3>
+<p data-i18n="t14">
               Java, JavaFX, SQL, Web, architecture MVC, logique applicative
               et projets académiques concrets.
             </p>
-
-            <div class="hero-tags">
-              <span>Java</span>
-              <span>JavaFX</span>
-              <span>SQL</span>
-              <span>Web</span>
-              <span>MVC</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="apropos" class="section">
-      <div class="container narrow">
-        <div class="section-heading">
-          <p class="section-kicker">Présentation</p>
-          <h2>À propos</h2>
-        </div>
-
-        <div class="text-card">
-          <p>
+<div class="hero-tags">
+<span>Java</span>
+<span>JavaFX</span>
+<span>SQL</span>
+<span>Web</span>
+<span>MVC</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="apropos">
+<div class="container narrow">
+<div class="section-heading">
+<p class="section-kicker" data-i18n="t15">Présentation</p>
+<h2 data-i18n="t16">À propos</h2>
+</div>
+<div class="text-card">
+<p data-i18n="t17">
          Je suis étudiant en 3ᵉ année de BUT Informatique à l’IUT de Montreuil. Je m’intéresse particulièrement aux bases de données, au développement backend et aux systèmes d’information. Au cours de ma formation, j’ai travaillé sur plusieurs projets en Java, Python, SQL et développement web, ce qui m’a permis de développer mes compétences techniques et ma capacité à travailler en équipe.
           </p>
-          <p>
+<p data-i18n="t18">
             J’aime produire un travail clair, lisible et structuré, avec des applications simples à utiliser
             et un code organisé.
           </p>
-        </div>
-      </div>
-    </section>
-
-<section id="projets" class="section section-alt">
-  <div class="container">
-
-    <div class="section-heading">
-      <p class="section-kicker">Réalisations</p>
-      <h2>Projets sélectionnés</h2>
-      <p class="section-subtitle">
+</div>
+</div>
+</section>
+<section class="section section-alt" id="projets">
+<div class="container">
+<div class="section-heading">
+<p class="section-kicker" data-i18n="t19">Réalisations</p>
+<h2 data-i18n="t20">Projets sélectionnés</h2>
+<p class="section-subtitle" data-i18n="t21">
         Quelques projets concrets réalisés en Java, JavaFX, SQL et Web.
       </p>
-    </div>
-
-    <div class="projects-list">
-
-      <!-- NEMESIA -->
-      <a href="nemesia.html" class="project-row">
-        <img src="assets/images/Nemesia/a12.png" alt="Nemesia">
-
-        <div class="project-row-content">
-          <h3>NEMESIA — Jeu 2D JavaFX</h3>
-
-          <div class="tags">
-            <span>JavaFX</span>
-            <span>MVC</span>
-          </div>
-
-          <p>
+</div>
+<div class="projects-list">
+<!-- NEMESIA -->
+<a class="project-row" href="nemesia.html">
+<img alt="Nemesia" data-i18n-alt="a1" src="assets/images/Nemesia/a12.png"/>
+<div class="project-row-content">
+<h3 data-i18n="t22">NEMESIA — Jeu 2D JavaFX</h3>
+<div class="tags">
+<span>JavaFX</span>
+<span>MVC</span>
+</div>
+<p data-i18n="t23">
           Jeu 2D inspiré de Terraria développé en JavaFX : déplacement, saut,
           gestion de la gravité et des collisions.
 
@@ -150,47 +137,36 @@
           d’un système de dégâts et d’un inventaire interactif
           avec terrain matriciel.
           </p>
-
-          <span class="project-link">Voir le projet →</span>
-        </div>
-      </a>
-
-      <!-- JO -->
-      <a href="JO.html" class="project-row">
-        <img src="assets/images/JO/jo1.png" alt="JO">
-
-        <div class="project-row-content">
-          <h3>Site web collaboratif — Paris 2024</h3>
-
-          <div class="tags">
-            <span>HTML</span>
-            <span>CSS</span>
-          </div>
-
-          <p>
+<span class="project-link" data-i18n="t24">Voir le projet →</span>
+</div>
+</a>
+<!-- JO -->
+<a class="project-row" href="JO.html">
+<img alt="JO" data-i18n-alt="a2" src="assets/images/JO/jo1.png"/>
+<div class="project-row-content">
+<h3 data-i18n="t25">Site web collaboratif — Paris 2024</h3>
+<div class="tags">
+<span>HTML</span>
+<span>CSS</span>
+</div>
+<p data-i18n="t26">
             Site réalisé en équipe avec navigation multi-pages,
             contenus illustrés et cohérence visuelle.
           </p>
-
-          <span class="project-link">Voir le projet →</span>
-        </div>
-      </a>
-
-      <!-- BUVETTE -->      <!-- BUVETTE -->
-
-      <a href="buvette.html" class="project-row">
-        <img src="assets/images/Buvette/b1.png" alt="Buvette">
-
-        <div class="project-row-content">
-          <h3>Buvette 2.0 — Application Web</h3>
-
-          <div class="tags">
-            <span>PHP</span>
-            <span>MySQL</span>
-            <span>JS</span>
-          </div>
-
-          <p>
+<span class="project-link" data-i18n="t27">Voir le projet →</span>
+</div>
+</a>
+<!-- BUVETTE --> <!-- BUVETTE -->
+<a class="project-row" href="buvette.html">
+<img alt="Buvette" data-i18n-alt="a3" src="assets/images/Buvette/b1.png"/>
+<div class="project-row-content">
+<h3 data-i18n="t28">Buvette 2.0 — Application Web</h3>
+<div class="tags">
+<span>PHP</span>
+<span>MySQL</span>
+<span>JS</span>
+</div>
+<p data-i18n="t29">
           Application web de gestion de buvette développée en
           HTML, CSS, Bootstrap, PHP et MySQL.
 
@@ -198,30 +174,21 @@
           des stocks et interaction complète entre
           l’interface et la base de données.
           </p>
-
-          <span class="project-link">Voir le projet →</span>
-        </div>
-      </a>
-
-      <!-- STAGE AP-HP -->
-
-      <a href="stage.html" class="project-row">
-        <img
-          src="assets/images/Stage/stage1.png"
-          alt="Stage à l'Hôpital Avicenne AP-HP"
-        >
-
-        <div class="project-row-content">
-          <h3>Stage AP-HP — Application de pilotage UDR</h3>
-
-          <div class="tags">
-            <span>Java</span>
-            <span>Spring Boot</span>
-            <span>PostgreSQL</span>
-            <span>LDAP</span>
-          </div>
-
-          <p>
+<span class="project-link" data-i18n="t30">Voir le projet →</span>
+</div>
+</a>
+<!-- STAGE AP-HP -->
+<a class="project-row" href="stage.html">
+<img alt="Stage à l'Hôpital Avicenne AP-HP" data-i18n-alt="a4" src="assets/images/Stage/stage1.png"/>
+<div class="project-row-content">
+<h3 data-i18n="t31">Stage AP-HP — Application de pilotage UDR</h3>
+<div class="tags">
+<span>Java</span>
+<span>Spring Boot</span>
+<span>PostgreSQL</span>
+<span>LDAP</span>
+</div>
+<p data-i18n="t32">
             Analyse et amélioration d’un prototype d’application web
             destiné au pilotage d’une Unité de Diagnostic Rapide.
 
@@ -229,59 +196,48 @@
             validations et intégration d’une authentification
             LDAP / Active Directory dans un environnement hospitalier.
           </p>
-
-          <span class="project-link">Découvrir mon stage →</span>
-        </div>
-      </a>
-
-      <!-- VM -->
-      <div class="project-row">
-        <div class="project-row-content">
-          <h3>Machine virtuelle & services</h3>
-
-          <div class="tags">
-            <span>Linux</span>
-            <span>VirtualBox</span>
-          </div>
-
-          <p>
+<span class="project-link" data-i18n="t33">Découvrir mon stage →</span>
+</div>
+</a>
+<!-- VM -->
+<div class="project-row">
+<div class="project-row-content">
+<h3 data-i18n="t34">Machine virtuelle &amp; services</h3>
+<div class="tags">
+<span>Linux</span>
+<span>VirtualBox</span>
+</div>
+<p data-i18n="t35">
             Installation et configuration d’une VM Linux avec Apache,
             PHP et base de données.
           </p>
-        </div>
-      </div>
-
-      <!-- SQL -->
-      <div class="project-row">
-        <div class="project-row-content">
-          <h3>Base de données pour une entreprise</h3>
-
-          <div class="tags">
-            <span>PostgreSQL</span>
-            <span>SQL</span>
-          </div>
-
-          <p>
+</div>
+</div>
+<!-- SQL -->
+<div class="project-row">
+<div class="project-row-content">
+<h3 data-i18n="t36">Base de données pour une entreprise</h3>
+<div class="tags">
+<span>PostgreSQL</span>
+<span>SQL</span>
+</div>
+<p data-i18n="t37">
             Conception MCD / MLD, création des tables,
             insertions et requêtes SQL.
           </p>
-        </div>
-      </div>
-      <!-- BASE DE DONNÉES ET VISUALISATION -->
-
+</div>
+</div>
+<!-- BASE DE DONNÉES ET VISUALISATION -->
 <div class="project-row">
-  <div class="project-row-content">
-
-    <h3>Analyse de données sur la qualité de l’air</h3>
-
-    <div class="tags">
-      <span>PostgreSQL</span>
-      <span>SQL</span>
-      <span>Qlik</span>
-      <span>OLAP</span>
-    </div>
-
-    <p>
+<div class="project-row-content">
+<h3 data-i18n="t38">Analyse de données sur la qualité de l’air</h3>
+<div class="tags">
+<span>PostgreSQL</span>
+<span>SQL</span>
+<span>Qlik</span>
+<span>OLAP</span>
+</div>
+<p data-i18n="t39">
       Exploitation de données issues d’OpenAQ, World Cities et World Bank.
       Conception d’une base relationnelle et d’un modèle multidimensionnel
       en constellation, nettoyage et intégration des données, puis réalisation
@@ -289,110 +245,144 @@
       Création de visualisations interactives sous Qlik pour comparer
       la pollution entre différents pays et détecter des anomalies.
     </p>
-
-  </div>
 </div>
-
-    </div>
-
-  </div>
-
-<section id="competences" class="section">
-  <div class="container">
-
-    <div class="section-heading">
-      <p class="section-kicker">Savoir-faire</p>
-      <h2>Compétences techniques</h2>
-    </div>
-
-    <div class="skills-grid">
-
-      <div class="skill-card">
-        <h3>Langages</h3>
-        <p>Java, Python, SQL, HTML, CSS, JavaScript, PHP</p>
-      </div>
-
-      <div class="skill-card">
-        <h3>Bases de données</h3>
-        <p>PostgreSQL, MySQL, MongoDB, modélisation relationnelle et multidimensionnelle</p>
-      </div>
-
-      <div class="skill-card">
-        <h3>Outils et technologies</h3>
-        <p>Git, GitHub, IntelliJ IDEA, VS Code, Maven, JavaFX, Qlik, Linux, VirtualBox</p>
-      </div>
-
-      <div class="skill-card">
-        <h3>Concepts</h3>
-        <p>POO, MVC, API REST, UML, Merise, design patterns et architecture backend</p>
-      </div>
-
-    </div>
-
-  </div>
+</div>
+</div>
+</div>
+<section class="section" id="competences">
+<div class="container">
+<div class="section-heading">
+<p class="section-kicker" data-i18n="t40">Savoir-faire</p>
+<h2 data-i18n="t41">Compétences techniques</h2>
+</div>
+<div class="skills-grid">
+<div class="skill-card">
+<h3 data-i18n="t42">Langages</h3>
+<p>Java, Python, SQL, HTML, CSS, JavaScript, PHP</p>
+</div>
+<div class="skill-card">
+<h3 data-i18n="t43">Bases de données</h3>
+<p data-i18n="t44">PostgreSQL, MySQL, MongoDB, modélisation relationnelle et multidimensionnelle</p>
+</div>
+<div class="skill-card">
+<h3 data-i18n="t45">Outils et technologies</h3>
+<p>Git, GitHub, IntelliJ IDEA, VS Code, Maven, JavaFX, Qlik, Linux, VirtualBox</p>
+</div>
+<div class="skill-card">
+<h3 data-i18n="t46">Concepts</h3>
+<p data-i18n="t47">POO, MVC, API REST, UML, Merise, design patterns et architecture backend</p>
+</div>
+</div>
+</div>
 </section>
-
-    <section id="formation" class="section section-alt">
-      <div class="container narrow">
-        <div class="section-heading">
-          <p class="section-kicker">Parcours</p>
-          <h2>Formation</h2>
-        </div>
-
-        <div class="timeline">
-          <div class="timeline-item">
-            <span class="timeline-date">2024 — 2026</span>
-            <div>
-              <h3>IUT de Montreuil — Université Paris 8</h3>
-              <p>2e année de BUT Informatique</p>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <span class="timeline-date">2023 — 2024</span>
-            <div>
-              <h3>Lycée Condorcet — Montreuil</h3>
-              <p>Baccalauréat Général — Mathématiques, NSI, Physique-Chimie</p>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <span class="timeline-date">Langues</span>
-            <div>
-            <p>Tamoul : natif — Français : natif — Anglais : niveau B2</p>            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section contact-section">
-      <div class="container narrow">
-        <div class="section-heading center light">
-          <p class="section-kicker">Échange</p>
-          <h2>Contact</h2>
-          <p class="section-subtitle">
+<section class="section section-alt" id="formation">
+<div class="container narrow">
+<div class="section-heading">
+<p class="section-kicker" data-i18n="t48">Parcours</p>
+<h2 data-i18n="t49">Formation</h2>
+</div>
+<div class="timeline">
+<div class="timeline-item">
+<span class="timeline-date">2024 — 2026</span>
+<div>
+<h3>IUT de Montreuil — Université Paris 8</h3>
+<p data-i18n="t50">2e année de BUT Informatique</p>
+</div>
+</div>
+<div class="timeline-item">
+<span class="timeline-date">2023 — 2024</span>
+<div>
+<h3 data-i18n="t51">Lycée Condorcet — Montreuil</h3>
+<p data-i18n="t52">Baccalauréat Général — Mathématiques, NSI, Physique-Chimie</p>
+</div>
+</div>
+<div class="timeline-item">
+<span class="timeline-date" data-i18n="t53">Langues</span>
+<div>
+<p data-i18n="t54">Tamoul : natif — Français : natif — Anglais : niveau B2</p> </div>
+</div>
+</div>
+</div>
+</section>
+<section class="section contact-section" id="contact">
+<div class="container narrow">
+<div class="section-heading center light">
+<p class="section-kicker" data-i18n="t55">Échange</p>
+<h2>Contact</h2>
+<p class="section-subtitle" data-i18n="t56">
             Me contacter ? Voici les liens .   
           </p>
-        </div>
+</div>
+<div class="contact-card">
+<a class="contact-item" href="mailto:thileepanedvin@gmail.com">📩 thileepanedvin@gmail.com</a>
+<a class="contact-item" href="https://github.com/ThileepanEdvin" rel="noreferrer" target="_blank">💻 GitHub : ThileepanEdvin</a>
+<a class="contact-item" href="https://www.linkedin.com/in/edvin-thileepan-858794393/" rel="noreferrer" target="_blank">🔗 LinkedIn : edvin-thileepan</a>
+<div class="contact-item">📞 +33 (0) 6 46 44 20 63</div>
+</div>
+</div>
+</section>
+</section></main>
+<footer class="site-footer">
+<div class="container footer-container">
+<p data-i18n="t57">© 2026 Thileepan Edvin — Portfolio</p>
+</div>
+</footer>
+<script src="script.js"></script><script>
+(() => {
+  const translations = {"t1": {"fr": "À propos", "en": "About"}, "t2": {"fr": "Projets", "en": "Projects"}, "t3": {"fr": "Compétences", "en": "Skills"}, "t4": {"fr": "Formation", "en": "Education"}, "t5": {"fr": "📄 Lettre", "en": "📄 Cover Letter"}, "t6": {"fr": "Étudiant en 3e année de BUT Informatique", "en": "Third-year Computer Science student (BUT)"}, "t7": {"fr": "Étudiant en 3ᵉ année de BUT Informatique à l’IUT de Montreuil (Université Paris 8), je recherche une alternance rémunérée à débuter dès maintenant, avec une fin de contrat prévue début août 2027, dans le domaine de l’informatique, notamment en bases de données, développement backend et systèmes d’information. Jusqu’en mars, je suis disponible en entreprise les lundis et mardis ; à partir de mars, je serai disponible à temps plein, cinq jours par semaine.", "en": "I am a third-year Computer Science student at IUT de Montreuil (Université Paris 8), looking for a paid work-study position starting as soon as possible, with the contract ending in early August 2027, particularly in databases, backend development and information systems. Until March, I am available to work in the company on Mondays and Tuesdays; from March onward, I will be available full-time, five days per week."}, "t8": {"fr": "Voir mes projets", "en": "View my projects"}, "t9": {"fr": "Me contacter", "en": "Contact me"}, "t10": {"fr": "🚗 Permis B", "en": "🚗 Driving licence"}, "t11": {"fr": "📅 Lun. & mar. jusqu’en mars · puis temps plein", "en": "📅 Mon. & Tue. until March · then full-time"}, "t12": {"fr": "Profil", "en": "Profile"}, "t13": {"fr": "Développement logiciel", "en": "Software development"}, "t14": {"fr": "Java, JavaFX, SQL, Web, architecture MVC, logique applicative et projets académiques concrets.", "en": "Java, JavaFX, SQL, Web, MVC architecture, application logic and practical academic projects."}, "t15": {"fr": "Présentation", "en": "Introduction"}, "t16": {"fr": "À propos", "en": "About"}, "t17": {"fr": "Je suis étudiant en 3ᵉ année de BUT Informatique à l’IUT de Montreuil. Je m’intéresse particulièrement aux bases de données, au développement backend et aux systèmes d’information. Au cours de ma formation, j’ai travaillé sur plusieurs projets en Java, Python, SQL et développement web, ce qui m’a permis de développer mes compétences techniques et ma capacité à travailler en équipe.", "en": "I am a third-year Computer Science student at IUT de Montreuil. I am particularly interested in databases, backend development and information systems. During my studies, I have worked on several projects involving Java, Python, SQL and web development, which have helped me strengthen my technical skills and my ability to work as part of a team."}, "t18": {"fr": "J’aime produire un travail clair, lisible et structuré, avec des applications simples à utiliser et un code organisé.", "en": "I like producing clear, readable and structured work, with easy-to-use applications and well-organised code."}, "t19": {"fr": "Réalisations", "en": "Work"}, "t20": {"fr": "Projets sélectionnés", "en": "Selected projects"}, "t21": {"fr": "Quelques projets concrets réalisés en Java, JavaFX, SQL et Web.", "en": "A selection of practical projects developed with Java, JavaFX, SQL and Web technologies."}, "t22": {"fr": "NEMESIA — Jeu 2D JavaFX", "en": "NEMESIA — 2D JavaFX Game"}, "t23": {"fr": "Jeu 2D inspiré de Terraria développé en JavaFX : déplacement, saut, gestion de la gravité et des collisions. Implémentation d’un personnage jouable, de mobs ennemis, d’un système de dégâts et d’un inventaire interactif avec terrain matriciel.", "en": "A 2D game inspired by Terraria and developed with JavaFX, featuring movement, jumping, gravity and collision handling. Implementation of a playable character, enemy mobs, a damage system and an interactive inventory with a matrix-based terrain."}, "t24": {"fr": "Voir le projet →", "en": "View project →"}, "t25": {"fr": "Site web collaboratif — Paris 2024", "en": "Collaborative Website — Paris 2024"}, "t26": {"fr": "Site réalisé en équipe avec navigation multi-pages, contenus illustrés et cohérence visuelle.", "en": "Team-built website featuring multi-page navigation, illustrated content and a consistent visual identity."}, "t27": {"fr": "Voir le projet →", "en": "View project →"}, "t28": {"fr": "Buvette 2.0 — Application Web", "en": "Buvette 2.0 — Web Application"}, "t29": {"fr": "Application web de gestion de buvette développée en HTML, CSS, Bootstrap, PHP et MySQL. Gestion des comptes clients, des commandes, des stocks et interaction complète entre l’interface et la base de données.", "en": "Web application for managing a refreshment stand, developed with HTML, CSS, Bootstrap, PHP and MySQL. Management of customer accounts, orders and inventory, with full interaction between the user interface and the database."}, "t30": {"fr": "Voir le projet →", "en": "View project →"}, "t31": {"fr": "Stage AP-HP — Application de pilotage UDR", "en": "AP-HP Internship — UDR Management Application"}, "t32": {"fr": "Analyse et amélioration d’un prototype d’application web destiné au pilotage d’une Unité de Diagnostic Rapide. Audit fonctionnel, analyse du backend, correction des validations et intégration d’une authentification LDAP / Active Directory dans un environnement hospitalier.", "en": "Analysis and improvement of a prototype web application used to manage a Rapid Diagnostic Unit. Functional audit, backend analysis, validation fixes and integration of LDAP / Active Directory authentication in a hospital environment."}, "t33": {"fr": "Découvrir mon stage →", "en": "View my internship →"}, "t34": {"fr": "Machine virtuelle & services", "en": "Virtual Machine & Services"}, "t35": {"fr": "Installation et configuration d’une VM Linux avec Apache, PHP et base de données.", "en": "Installation and configuration of a Linux virtual machine with Apache, PHP and a database."}, "t36": {"fr": "Base de données pour une entreprise", "en": "Company Database"}, "t37": {"fr": "Conception MCD / MLD, création des tables, insertions et requêtes SQL.", "en": "Conceptual and logical data modelling, table creation, data insertion and SQL queries."}, "t38": {"fr": "Analyse de données sur la qualité de l’air", "en": "Air Quality Data Analysis"}, "t39": {"fr": "Exploitation de données issues d’OpenAQ, World Cities et World Bank. Conception d’une base relationnelle et d’un modèle multidimensionnel en constellation, nettoyage et intégration des données, puis réalisation de requêtes SQL avancées avec ROLLUP, CUBE et GROUPING SETS. Création de visualisations interactives sous Qlik pour comparer la pollution entre différents pays et détecter des anomalies.", "en": "Analysis of data from OpenAQ, World Cities and the World Bank. Design of a relational database and a multidimensional constellation schema, data cleaning and integration, followed by advanced SQL queries using ROLLUP, CUBE and GROUPING SETS. Creation of interactive Qlik visualisations to compare pollution levels across countries and detect anomalies."}, "t40": {"fr": "Savoir-faire", "en": "Expertise"}, "t41": {"fr": "Compétences techniques", "en": "Technical Skills"}, "t42": {"fr": "Langages", "en": "Languages"}, "t43": {"fr": "Bases de données", "en": "Databases"}, "t44": {"fr": "PostgreSQL, MySQL, MongoDB, modélisation relationnelle et multidimensionnelle", "en": "PostgreSQL, MySQL, MongoDB, relational and multidimensional modelling"}, "t45": {"fr": "Outils et technologies", "en": "Tools & Technologies"}, "t46": {"fr": "Concepts", "en": "Concepts"}, "t47": {"fr": "POO, MVC, API REST, UML, Merise, design patterns et architecture backend", "en": "OOP, MVC, REST APIs, UML, Merise, design patterns and backend architecture"}, "t48": {"fr": "Parcours", "en": "Background"}, "t49": {"fr": "Formation", "en": "Education"}, "t50": {"fr": "2e année de BUT Informatique", "en": "Second year of the Computer Science BUT"}, "t51": {"fr": "Lycée Condorcet — Montreuil", "en": "Lycée Condorcet — Montreuil"}, "t52": {"fr": "Baccalauréat Général — Mathématiques, NSI, Physique-Chimie", "en": "French General Baccalaureate — Mathematics, Computer Science, Physics and Chemistry"}, "t53": {"fr": "Langues", "en": "Languages"}, "t54": {"fr": "Tamoul : natif — Français : natif — Anglais : niveau B2", "en": "Tamil: native — French: native — English: B2 level"}, "t55": {"fr": "Échange", "en": "Get in touch"}, "t56": {"fr": "Me contacter ? Voici les liens .", "en": "Want to get in touch? Here are my contact links."}, "t57": {"fr": "© 2026 Thileepan Edvin — Portfolio", "en": "© 2026 Thileepan Edvin — Portfolio"}, "a1": {"fr": "Nemesia", "en": "Nemesia"}, "a2": {"fr": "JO", "en": "Paris 2024 collaborative website"}, "a3": {"fr": "Buvette", "en": "Buvette 2.0 web application"}, "a4": {"fr": "Stage à l'Hôpital Avicenne AP-HP", "en": "Internship at Avicenne AP-HP Hospital"}};
+  const toggle = document.getElementById('language-toggle');
+  const metaDescriptions = document.querySelectorAll('meta[name="description"]');
+  const metaKeywords = document.querySelector('meta[name="keywords"]');
 
-        <div class="contact-card">
-          <a href="mailto:thileepanedvin@gmail.com" class="contact-item">📩 thileepanedvin@gmail.com</a>
-          <a href="https://github.com/ThileepanEdvin" target="_blank" rel="noreferrer" class="contact-item">💻 GitHub : ThileepanEdvin</a>
-          <a href="https://www.linkedin.com/in/edvin-thileepan-858794393/" target="_blank" rel="noreferrer" class="contact-item">🔗 LinkedIn : edvin-thileepan</a>
-          <div class="contact-item">📞 +33 (0) 6 46 44 20 63</div>
-        </div>
-      </div>
-    </section>
-  </main>
+  const meta = {
+    fr: {
+      title: 'Thileepan Edvin | Portfolio',
+      description: 'Portfolio de Thileepan Edvin, étudiant en BUT Informatique. Projets Java, JavaFX, Web, SQL.',
+      keywords: 'portfolio développeur, java, javafx, but informatique, développeur logiciel'
+    },
+    en: {
+      title: 'Thileepan Edvin | Portfolio',
+      description: 'Portfolio of Thileepan Edvin, a Computer Science student. Java, JavaFX, Web and SQL projects.',
+      keywords: 'developer portfolio, java, javafx, computer science, software developer'
+    }
+  };
 
-  <footer class="site-footer">
-    <div class="container footer-container">
-      <p>© 2026 Thileepan Edvin — Portfolio</p>
-    </div>
-  </footer>
+  function setLanguage(lang) {
+    document.documentElement.lang = lang;
 
-  <script src="script.js"></script>
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const item = translations[el.dataset.i18n];
+      if (item) el.textContent = item[lang];
+    });
+
+    document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+      const item = translations[el.dataset.i18nAlt];
+      if (item) el.alt = item[lang];
+    });
+
+    document.title = meta[lang].title;
+    metaDescriptions.forEach((tag) => tag.setAttribute('content', meta[lang].description));
+    if (metaKeywords) metaKeywords.setAttribute('content', meta[lang].keywords);
+
+    if (lang === 'en') {
+      toggle.textContent = 'FR';
+      toggle.setAttribute('aria-label', 'Switch website to French');
+    } else {
+      toggle.textContent = 'EN';
+      toggle.setAttribute('aria-label', 'Passer le site en anglais');
+    }
+
+    localStorage.setItem('portfolio-language', lang);
+  }
+
+  toggle.addEventListener('click', () => {
+    const current = document.documentElement.lang === 'en' ? 'en' : 'fr';
+    setLanguage(current === 'fr' ? 'en' : 'fr');
+  });
+
+  const saved = localStorage.getItem('portfolio-language');
+  setLanguage(saved === 'en' ? 'en' : 'fr');
+})();
+</script>
 </body>
 </html>
-
-<!-- test -->
