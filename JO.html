@@ -1,48 +1,43 @@
 <!DOCTYPE html>
-
-<html lang="fr">
+<html lang="fr" data-page="jo">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title data-i18n="t1">Site collaboratif — Paris 2024 | Thileepan Edvin</title>
 <meta content="Projet de site web collaboratif sur les Jeux Olympiques : HTML, CSS, navigation multi-pages et travail en équipe." name="description"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="style.css" rel="stylesheet">
-</link><style>
-.language-toggle {
-  font-family: inherit;
-  font-weight: 800;
-  letter-spacing: .04em;
-  min-width: 44px;
-  cursor: pointer;
-}
-</style></head>
-<body>
+<link rel="icon" href="assets/images/favicon.png" type="image/png">
+<script>
+  try { document.documentElement.dataset.theme = localStorage.getItem("theme") === "light" ? "light" : "dark"; }
+  catch { document.documentElement.dataset.theme = "dark"; }
+</script>
+<script src="translations.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body class="project-page case-study">
+<a href="#contenu" data-i18n="skip" class="skip-link">Aller au contenu</a>
 <header class="site-header">
-<div class="container header-container">
-<a class="logo" href="index.html">
-<span class="logo-light">THILEEPAN</span>
-<span class="logo-accent">EDVIN</span>
-</a>
-<nav class="main-nav">
-<a data-i18n="t2" href="index.html#projets">← Retour</a>
-<a href="index.html#contact">Contact</a>
-</nav>
-<button aria-label="Passer le site en anglais" class="theme-toggle language-toggle" id="language-toggle" type="button">EN</button><button aria-label="Changer le thème" class="theme-toggle" data-theme-aria-en="Change theme" data-theme-aria-fr="Changer le thème" id="theme-toggle">🌙</button>
-</div>
+  <div class="container header-container">
+    <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">TE</span><span>Thileepan Edvin</span></a>
+    <nav class="main-nav" id="navigation" aria-label="Navigation principale" data-i18n-label="navPrimary">
+      <a href="index.html" data-i18n="navHome">Accueil</a>
+      <a href="index.html#projets" data-i18n="navPortfolio">Projets</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="control language-toggle" id="language-toggle" type="button" aria-label="Passer le site en anglais">EN</button>
+      <button class="control theme-toggle" id="theme-toggle" type="button" aria-label="Changer le thème"><span class="theme-icon" aria-hidden="true"></span></button>
+      <button class="control menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="navigation" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span></button>
+    </div>
+  </div>
 </header>
-<main>
+<main id="contenu" tabindex="-1">
 <section class="project-hero">
-<div class="container narrow">
-<p class="section-kicker" data-i18n="t3">Projet web collaboratif</p>
+<div class="container case-hero-grid">
+    <div>
+<p data-i18n="heroKicker" class="section-kicker">Projet en équipe · BUT Informatique</p>
 <h1 data-i18n="t4">Site web collaboratif — Paris 2024</h1>
-<p class="project-intro" data-i18n="t5">
-          Projet réalisé en équipe autour des Jeux Olympiques.  
-          L’objectif était de créer un site multi-pages en HTML/CSS avec une navigation claire,
-          un contenu illustré et une cohérence visuelle.
-        </p>
+<p data-i18n="heroIntro" class="project-intro">Nous avons créé un site HTML et CSS pour faire découvrir les Jeux olympiques de Paris 2024, leur impact sur la ville et les valeurs du sport.</p>
 <div class="tags big-tags">
 <span>HTML</span>
 <span>CSS</span>
@@ -52,109 +47,168 @@
 <a class="btn btn-primary" data-i18n="t7" href="https://thileepanedvin.github.io/Site-JO28/" rel="noreferrer" target="_blank">Voir le site en ligne</a>
 <a class="btn btn-secondary" data-i18n="t8" href="index.html#projets">Retour aux projets</a>
 </div>
-</div>
+    </div>
+    <figure class="case-cover"><img src="assets/images/JO/jo1.png" alt="Visuel du site collaboratif Paris 2024" data-i18n-alt="cover-jo" fetchpriority="high"></figure>
+  </div>
 </section>
-<section class="section">
-<div class="container narrow">
-<div class="project-gallery">
-<figure class="project-shot">
-<img alt="Accueil Paris 2024" data-i18n-alt="a22" src="assets/images/JO/accueil.png"/>
-<figcaption data-i18n="t9">Page d’accueil du site</figcaption>
-</figure>
-<figure class="project-shot">
-<img alt="Barre de navigation" data-i18n-alt="a23" src="assets/images/JO/accueil2.png"/>
-<figcaption data-i18n="t10">Page d’accueil — barre de navigation</figcaption>
-</figure>
-<figure class="project-shot">
-<img alt="Page photo JO" data-i18n-alt="a24" src="assets/images/JO/avis.png"/>
-<figcaption data-i18n="t11">Page photo — illustration de l’impact des JO</figcaption>
-</figure>
-</div>
-<div class="project-info-grid">
-<div class="info-card">
-<h3 data-i18n="t12">Ce que j’ai fait</h3>
-<ul>
-<li data-i18n="t13">Mise en page HTML/CSS</li>
-<li data-i18n="t14">Organisation des contenus</li>
-<li data-i18n="t15">Navigation entre les pages</li>
-<li data-i18n="t16">Intégration d’images et harmonisation visuelle</li>
-</ul>
-</div>
-<div class="info-card">
-<h3 data-i18n="t17">Ce que cela montre</h3>
-<ul>
-<li data-i18n="t18">Construction d’un site multi-pages</li>
-<li data-i18n="t19">Lisibilité et structure visuelle</li>
-<li data-i18n="t20">Capacité à travailler en équipe</li>
-<li data-i18n="t21">Présentation claire d’un sujet</li>
-</ul>
-</div>
-</div>
-</div>
+<nav class="case-contents" aria-label="Sommaire" data-i18n-label="navContents">
+  <div class="container">
+    <p><span data-i18n="navContents">Sommaire</span></p>
+    <a data-i18n="jump-contexte" href="#contexte">Contexte</a>
+    <a data-i18n="jump-recherche" href="#recherche">Recherche</a>
+    <a data-i18n="jump-equipe" href="#equipe">Équipe</a>
+    <a data-i18n="jump-details" href="#details">Contribution</a>
+    <a data-i18n="jump-galerie" href="#galerie">En images</a>
+    <a data-i18n="jump-bilan" href="#bilan">Bilan</a>
+  </div>
+</nav>
+<section class="section case-section" id="contexte">
+  <div class="container case-reading">
+    <div class="section-heading">
+      <h2 data-i18n="section-contexte">Informer sur Paris 2024</h2>
+    </div>
+    <div class="case-prose">
+      <p data-i18n="context-brief">Dans le cadre du BUT Informatique, nous devions réaliser en équipe un site consacré aux Jeux olympiques de Paris 2024. Nous voulions transmettre des informations de manière claire et accessible, avec une présentation visuelle qui aide à découvrir l’événement.</p>
+      <p data-i18n="context-awareness">Ce projet associait la réalisation d’un site à un travail de sensibilisation sur l’événement, la ville et le sport.</p>
+    </div>
+  </div>
 </section>
+<section class="section case-section section-alt" id="recherche">
+  <div class="container case-reading">
+    <div class="section-heading">
+      <h2 data-i18n="section-recherche">Du terrain aux contenus</h2>
+    </div>
+    <div class="case-prose">
+      <p data-i18n="research-field">Nous avons mené un travail de terrain à Paris pour mieux comprendre le contexte des Jeux et recueillir des éléments qui ont enrichi le site. Les photographies et leurs commentaires donnent une place à l’observation de la ville dans le projet.</p>
+      <p data-i18n="research-edit">Avant de développer les pages, nous avons défini les informations à transmettre, sélectionné les contenus et les illustrations, puis organisé les rubriques pour que des publics variés puissent les parcourir facilement.</p>
+    </div>
+  </div>
+</section>
+<section class="section case-section" id="equipe">
+  <div class="container case-reading">
+    <div class="section-heading">
+      <h2 data-i18n="section-equipe">Travailler sur des pages qui se répondent</h2>
+    </div>
+    <div class="case-prose">
+      <p data-i18n="team-ownership">Nous avons réparti les pages et les responsabilités. Chacun avançait avec une certaine autonomie, puis nous partagions nos réalisations pour harmoniser la navigation, la présentation et la structure des contenus.</p>
+      <p data-i18n="team-feedback">Ces échanges nous ont permis d’ajuster nos choix de mise en page et de faire en sorte que le passage d’une rubrique à l’autre reste clair pour le visiteur.</p>
+    </div>
+  </div>
+</section>
+<section class="section case-section section-alt" id="details">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-i18n="section-details">Ma contribution au site</h2>
+      <p data-i18n="intro-details" class="section-subtitle">J’ai participé à la mise en page, à l’organisation des contenus, à l’intégration des images, à la navigation et à l’harmonisation visuelle du site.</p>
+    </div>
+    <ul class="case-features" role="list">
+      <li class="info-card">
+        <h3 data-i18n="work-structure">Structurer en HTML</h3>
+        <p data-i18n="work-structure-detail">Répartir le contenu sur plusieurs pages et donner aux titres, aux textes et aux illustrations une place claire.</p>
+      </li>
+      <li class="info-card">
+        <h3 data-i18n="work-visual">Mettre en forme avec CSS</h3>
+        <p data-i18n="work-visual-detail">Appliquer une identité visuelle cohérente au fil des pages et intégrer les illustrations dans la mise en page.</p>
+      </li>
+      <li class="info-card">
+        <h3 data-i18n="work-navigation">Relier les rubriques</h3>
+        <p data-i18n="work-navigation-detail">Mettre en place des liens communs pour passer d’une rubrique à l’autre.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="section case-section" id="galerie">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-i18n="section-galerie">Parcourir le site en images</h2>
+    </div>
+    <div class="case-carousel case-image-carousel" data-carousel role="region" aria-label="Captures du site Paris 2024" data-i18n-label="site-region" tabindex="0">
+      <div class="case-slides">
+        <figure class="case-slide" data-slide>
+          <a class="case-shot" href="assets/images/JO/accueil2.png" target="_blank" rel="noopener" data-image-zoom>
+            <img src="assets/images/JO/accueil2.png" width="1317" height="962" loading="lazy" decoding="async" alt="Accueil et rubriques" data-i18n-alt="site-1-alt">
+          </a>
+          <figcaption class="case-caption">
+            <h3 data-i18n="site-1-title" data-slide-title>Accueil et rubriques</h3>
+            <p data-i18n="site-1-caption">La page d’accueil présente l’événement. Le menu commun donne accès aux différentes rubriques du site.</p>
+          </figcaption>
+        </figure>
+        <figure class="case-slide" data-slide hidden>
+          <a class="case-shot" href="assets/images/JO/accueil.png" target="_blank" rel="noopener" data-image-zoom>
+            <img src="assets/images/JO/accueil.png" width="792" height="793" loading="lazy" decoding="async" alt="Illustration de l’accueil" data-i18n-alt="site-2-alt">
+          </a>
+          <figcaption class="case-caption">
+            <h3 data-i18n="site-2-title" data-slide-title>Illustration de l’accueil</h3>
+            <p data-i18n="site-2-caption">L’illustration associe des repères parisiens et des disciplines sportives pour introduire l’univers des Jeux.</p>
+          </figcaption>
+        </figure>
+        <figure class="case-slide" data-slide hidden>
+          <a class="case-shot" href="assets/images/JO/avis.png" target="_blank" rel="noopener" data-image-zoom>
+            <img src="assets/images/JO/avis.png" width="1016" height="738" loading="lazy" decoding="async" alt="Photographies et impact dans la ville" data-i18n-alt="site-3-alt">
+          </a>
+          <figcaption class="case-caption">
+            <h3 data-i18n="site-3-title" data-slide-title>Photographies et impact dans la ville</h3>
+            <p data-i18n="site-3-caption">Des photographies accompagnées de commentaires donnent à voir l’impact des Jeux et la façon dont l’événement se manifeste dans la ville.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="case-carousel-controls">
+        <button class="cf-arrow" type="button" data-prev aria-label="Image précédente" data-i18n-label="site-prev">←</button>
+        <div class="case-carousel-position">
+          <span class="cf-counter" data-count aria-hidden="true">1 / 3</span>
+          <div class="cf-dots">
+            <button type="button" data-go="0" aria-current="true" aria-label="Image 1 · Accueil et rubriques" data-i18n-label="site-1-pick"></button>
+            <button type="button" data-go="1" aria-current="false" aria-label="Image 2 · Illustration de l’accueil" data-i18n-label="site-2-pick"></button>
+            <button type="button" data-go="2" aria-current="false" aria-label="Image 3 · Photographies et impact dans la ville" data-i18n-label="site-3-pick"></button>
+          </div>
+        </div>
+        <button class="cf-arrow" type="button" data-next aria-label="Image suivante" data-i18n-label="site-next">→</button>
+        <span class="case-visually-hidden" data-slide-status role="status"></span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section case-section section-alt" id="bilan">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-i18n="section-bilan">Mes premiers repères en développement web</h2>
+    </div>
+    <div class="case-prose">
+      <p data-i18n="takeaway-info">Ce projet m’a appris qu’un site se juge aussi sur la pertinence des informations, la façon dont elles sont organisées et la facilité avec laquelle le visiteur les trouve.</p>
+      <p data-i18n="takeaway-team">J’ai développé mes compétences en communication et en coordination en travaillant avec mon équipe sur une réalisation commune.</p>
+    </div>
+    <ul class="case-skills" role="list">
+      <li class="info-card">
+        <h3 data-i18n="skill-web">HTML, CSS et développement web</h3>
+        <p data-i18n="skill-web-detail">Construire et harmoniser un site composé de plusieurs pages.</p>
+      </li>
+      <li class="info-card">
+        <h3 data-i18n="skill-content">Recherche et synthèse</h3>
+        <p data-i18n="skill-content-detail">Sélectionner, résumer et organiser les informations et les illustrations.</p>
+      </li>
+      <li class="info-card">
+        <h3 data-i18n="skill-ux">Expérience utilisateur</h3>
+        <p data-i18n="skill-ux-detail">Faciliter la lecture et l’accès aux différentes rubriques.</p>
+      </li>
+      <li class="info-card">
+        <h3 data-i18n="skill-team">Communication et collaboration</h3>
+        <p data-i18n="skill-team-detail">Partager les avancées et coordonner les choix entre les pages.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+<nav class="project-pager" aria-label="Navigation des projets" data-i18n-label="navProjects">
+  <div class="container">
+    <a class="pager-link" href="nemesia.html"><small><span data-i18n="previous">← Projet précédent</span></small><span data-i18n="pager-nemesia">Nemesia</span></a>
+    <a class="pager-link" href="index.html#projets"><small aria-hidden="true">→</small><span data-i18n="pager-portfolio">Tous les projets</span></a>
+  </div>
+</nav>
 </main>
 <footer class="site-footer">
-<div class="container footer-container">
-<p>© 2026 Thileepan Edvin — Portfolio</p>
-</div>
+  <div class="container footer-container">
+    <p>© 2026 Thileepan Edvin — Portfolio</p>
+    <a href="index.html#projets" data-i18n="navPortfolio">Projets</a>
+  </div>
 </footer>
-<script src="script.js"></script><script>
-(() => {
-  const translations = {"t1": {"fr": "Site collaboratif — Paris 2024 | Thileepan Edvin", "en": "Collaborative Website — Paris 2024 | Thileepan Edvin"}, "t2": {"fr": "← Retour", "en": "← Back"}, "t3": {"fr": "Projet web collaboratif", "en": "Collaborative web project"}, "t4": {"fr": "Site web collaboratif — Paris 2024", "en": "Collaborative Website — Paris 2024"}, "t5": {"fr": "Projet réalisé en équipe autour des Jeux Olympiques. L’objectif était de créer un site multi-pages en HTML/CSS avec une navigation claire, un contenu illustré et une cohérence visuelle.", "en": "Team project focused on the Olympic Games. The goal was to create a multi-page HTML/CSS website with clear navigation, illustrated content and a consistent visual identity."}, "t6": {"fr": "Travail en équipe", "en": "Teamwork"}, "t7": {"fr": "Voir le site en ligne", "en": "View live website"}, "t8": {"fr": "Retour aux projets", "en": "Back to projects"}, "t9": {"fr": "Page d’accueil du site", "en": "Website home page"}, "t10": {"fr": "Page d’accueil — barre de navigation", "en": "Home page — navigation bar"}, "t11": {"fr": "Page photo — illustration de l’impact des JO", "en": "Photo page — illustration of the Olympics' impact"}, "t12": {"fr": "Ce que j’ai fait", "en": "What I Did"}, "t13": {"fr": "Mise en page HTML/CSS", "en": "HTML/CSS layout"}, "t14": {"fr": "Organisation des contenus", "en": "Content organisation"}, "t15": {"fr": "Navigation entre les pages", "en": "Navigation between pages"}, "t16": {"fr": "Intégration d’images et harmonisation visuelle", "en": "Image integration and visual consistency"}, "t17": {"fr": "Ce que cela montre", "en": "What It Demonstrates"}, "t18": {"fr": "Construction d’un site multi-pages", "en": "Building a multi-page website"}, "t19": {"fr": "Lisibilité et structure visuelle", "en": "Readability and visual structure"}, "t20": {"fr": "Capacité à travailler en équipe", "en": "Ability to work as part of a team"}, "t21": {"fr": "Présentation claire d’un sujet", "en": "Clear presentation of a topic"}, "a22": {"fr": "Accueil Paris 2024", "en": "Paris 2024 home page"}, "a23": {"fr": "Barre de navigation", "en": "Navigation bar"}, "a24": {"fr": "Page photo JO", "en": "Olympic Games photo page"}};
-  const toggle = document.getElementById('language-toggle');
-  const themeToggle = document.getElementById('theme-toggle');
-  const metaDescriptions = document.querySelectorAll('meta[name="description"]');
-  const pageMeta = {"fr_title": "Site collaboratif — Paris 2024 | Thileepan Edvin", "en_title": "Collaborative Website — Paris 2024 | Thileepan Edvin", "fr_desc": "Projet de site web collaboratif sur les Jeux Olympiques : HTML, CSS, navigation multi-pages et travail en équipe.", "en_desc": "Collaborative Olympic Games website project: HTML, CSS, multi-page navigation and teamwork."};
-
-  function setLanguage(lang) {
-    document.documentElement.lang = lang;
-
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const item = translations[el.dataset.i18n];
-      if (item) el.textContent = item[lang];
-    });
-
-    document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
-      const item = translations[el.dataset.i18nAlt];
-      if (item) el.alt = item[lang];
-    });
-
-    document.title = lang === 'en' ? pageMeta.en_title : pageMeta.fr_title;
-    metaDescriptions.forEach((tag) => {
-      const value = lang === 'en' ? pageMeta.en_desc : pageMeta.fr_desc;
-      if (value) tag.setAttribute('content', value);
-    });
-
-    if (themeToggle) {
-      themeToggle.setAttribute(
-        'aria-label',
-        lang === 'en'
-          ? themeToggle.dataset.themeAriaEn
-          : themeToggle.dataset.themeAriaFr
-      );
-    }
-
-    if (toggle) {
-      toggle.textContent = lang === 'en' ? 'FR' : 'EN';
-      toggle.setAttribute(
-        'aria-label',
-        lang === 'en' ? 'Switch website to French' : 'Passer le site en anglais'
-      );
-    }
-
-    localStorage.setItem('portfolio-language', lang);
-  }
-
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      const current = document.documentElement.lang === 'en' ? 'en' : 'fr';
-      setLanguage(current === 'fr' ? 'en' : 'fr');
-    });
-  }
-
-  const saved = localStorage.getItem('portfolio-language');
-  setLanguage(saved === 'en' ? 'en' : 'fr');
-})();
-</script>
 </body>
 </html>

@@ -1,162 +1,232 @@
 <!DOCTYPE html>
-
-<html lang="fr">
+<html lang="fr" data-page="nemesia">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title data-i18n="t1">NEMESIA — Projet | Thileepan Edvin</title>
 <meta content="Projet JavaFX NEMESIA : jeu 2D avec collisions, gravité, inventaire et architecture MVC." name="description"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="style.css" rel="stylesheet">
-</link><style>
-.language-toggle {
-  font-family: inherit;
-  font-weight: 800;
-  letter-spacing: .04em;
-  min-width: 44px;
-  cursor: pointer;
-}
-</style></head>
-<body>
+<link rel="icon" href="assets/images/favicon.png" type="image/png">
+<script>
+  try { document.documentElement.dataset.theme = localStorage.getItem("theme") === "light" ? "light" : "dark"; }
+  catch { document.documentElement.dataset.theme = "dark"; }
+</script>
+<script src="translations.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body class="project-page case-study">
+<a href="#contenu" data-i18n="skip" class="skip-link">Aller au contenu</a>
 <header class="site-header">
-<div class="container header-container">
-<a class="logo" href="index.html">
-<span class="logo-light">THILEEPAN</span>
-<span class="logo-accent">EDVIN</span>
-</a>
-<nav class="main-nav">
-<a data-i18n="t2" href="index.html#projets">← Retour</a>
-<a href="index.html#contact">Contact</a>
-</nav>
-<button aria-label="Passer le site en anglais" class="theme-toggle language-toggle" id="language-toggle" type="button">EN</button><button aria-label="Changer le thème" class="theme-toggle" data-theme-aria-en="Change theme" data-theme-aria-fr="Changer le thème" id="theme-toggle">🌙</button>
-</div>
+  <div class="container header-container">
+    <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">TE</span><span>Thileepan Edvin</span></a>
+    <nav class="main-nav" id="navigation" aria-label="Navigation principale" data-i18n-label="navPrimary">
+      <a href="index.html" data-i18n="navHome">Accueil</a>
+      <a href="index.html#projets" data-i18n="navPortfolio">Projets</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="control language-toggle" id="language-toggle" type="button" aria-label="Passer le site en anglais">EN</button>
+      <button class="control theme-toggle" id="theme-toggle" type="button" aria-label="Changer le thème"><span class="theme-icon" aria-hidden="true"></span></button>
+      <button class="control menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="navigation" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span></button>
+    </div>
+  </div>
 </header>
-<main>
+<main id="contenu" tabindex="-1">
 <section class="project-hero">
-<div class="container narrow">
-<p class="section-kicker" data-i18n="t3">Projet JavaFX</p>
+<div class="container case-hero-grid">
+    <div>
+<p data-i18n="heroKicker" class="section-kicker">Projet en équipe · BUT Informatique</p>
 <h1 data-i18n="t4">NEMESIA — Jeu 2D JavaFX</h1>
-<p class="project-intro" data-i18n="t5">
-          Projet de jeu 2D inspiré de Terraria intégrant déplacement, saut, gravité,
-          collisions, inventaire et terrain matriciel avec une architecture MVC claire.
-        </p>
+<p data-i18n="heroIntro" class="project-intro">Nous avons conçu un jeu 2D jouable en Java et JavaFX, avec exploration, combat, inventaire et fabrication d’objets.</p>
 <div class="tags big-tags">
 <span>Java</span>
 <span>JavaFX</span>
 <span>MVC</span>
-<span>Collisions</span>
+<span data-i18n="collisions">Collisions</span>
 <span data-i18n="t6">Inventaire</span>
 </div>
 <div class="hero-actions">
 <a class="btn btn-primary" data-i18n="t7" href="https://github.com/ThileepanEdvin" rel="noreferrer" target="_blank">Voir sur GitHub</a>
 <a class="btn btn-secondary" data-i18n="t8" href="index.html#projets">Retour aux projets</a>
 </div>
-</div>
+    </div>
+    <figure class="case-cover"><img src="assets/images/Nemesia/a12.png" alt="Visuel du jeu Nemesia" data-i18n-alt="cover-nemesia" fetchpriority="high"></figure>
+  </div>
 </section>
-<section class="section">
-<div class="container narrow">
-<div class="project-gallery">
-<figure class="project-shot">
-<img alt="Menu principal NEMESIA" data-i18n-alt="a23" src="assets/images/Nemesia/accueil_Nemesia.png"/>
-<figcaption data-i18n="t9">Menu principal — ambiance générale et interface</figcaption>
-</figure>
-<figure class="project-shot">
-<img alt="Gameplay NEMESIA" data-i18n-alt="a24" src="assets/images/Nemesia/Spawn.png"/>
-<figcaption data-i18n="t10">Gameplay — terrain, maison, HUD et inventaire</figcaption>
-</figure>
-<figure class="project-shot small-centered-shot">
-<img alt="Table de craft NEMESIA" data-i18n-alt="a25" src="assets/images/Nemesia/za1.png"/>
-<figcaption data-i18n="t11">Table de craft — échange de matériaux contre des armes</figcaption>
-</figure>
-</div>
-<div class="project-info-grid">
-<div class="info-card">
-<h3 data-i18n="t12">Fonctionnalités</h3>
-<ul>
-<li data-i18n="t13">Déplacement horizontal, saut et gravité</li>
-<li data-i18n="t14">Collisions avec le terrain</li>
-<li data-i18n="t15">Inventaire et sélection d’objets</li>
-<li data-i18n="t16">Terrain matriciel avec affichage dynamique</li>
-<li data-i18n="t17">Organisation MVC</li>
-</ul>
-</div>
-<div class="info-card">
-<h3 data-i18n="t18">Ce que cela montre</h3>
-<ul>
-<li data-i18n="t19">Maîtrise de Java et JavaFX</li>
-<li data-i18n="t20">Structuration propre du projet</li>
-<li data-i18n="t21">Gestion logique d’un jeu 2D</li>
-<li data-i18n="t22">Travail sur l’interface et l’interaction utilisateur</li>
-</ul>
-</div>
-</div>
-</div>
+<nav class="case-contents" aria-label="Sommaire" data-i18n-label="navContents">
+  <div class="container">
+    <p><span data-i18n="navContents">Sommaire</span></p>
+    <a data-i18n="jump-contexte" href="#contexte">Contexte</a>
+    <a data-i18n="jump-equipe" href="#equipe">Équipe</a>
+    <a data-i18n="jump-details" href="#details">Technique</a>
+    <a data-i18n="jump-galerie" href="#galerie">En images</a>
+    <a data-i18n="jump-bilan" href="#bilan">Bilan</a>
+  </div>
+</nav>
+<section class="section case-section" id="contexte">
+  <div class="container case-reading">
+    <div class="section-heading">
+      <h2 data-i18n="section-contexte">Concevoir un univers jouable</h2>
+    </div>
+    <div class="case-prose">
+      <p data-i18n="context-brief">Dans le cadre du BUT Informatique, nous avions pour mission de développer en équipe un jeu vidéo en deux dimensions inspiré du style de Terraria.</p>
+      <p data-i18n="context-goal">Nous étions libres d’imaginer l’histoire, l’univers, les personnages et les règles. Cette liberté nous a amenés à définir ensemble un jeu cohérent où l’on peut se déplacer, explorer, combattre et gérer son inventaire.</p>
+    </div>
+  </div>
 </section>
+<section class="section case-section section-alt" id="equipe">
+  <div class="container case-reading">
+    <div class="section-heading">
+      <h2 data-i18n="section-equipe">Se mettre d’accord sur le jeu</h2>
+    </div>
+    <div class="case-prose">
+      <p data-i18n="team-roles">Avant de coder, nous avons confronté nos idées pour définir une vision commune. Nous avons ensuite réparti les fonctionnalités selon les préférences et les compétences de chacun, en gardant des échanges réguliers pour assurer leur compatibilité.</p>
+      <p data-i18n="team-decisions">Nous prenions le temps d’écouter les propositions, de comprendre ce qui les motivait et d’en discuter les avantages et les limites. Quand un membre rencontrait un problème, nous cherchions une solution ensemble. Cette entraide nous a permis de garder une ambiance de travail saine et de prendre des décisions collectives.</p>
+    </div>
+  </div>
+</section>
+<section class="section case-section" id="details">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-i18n="section-details">Fonctionnalités et architecture</h2>
+    </div>
+    <ul class="case-features" role="list">
+      <li class="info-card">
+        <h3 data-i18n="feature-explore">Déplacement et exploration</h3>
+        <ul class="case-bullets">
+      <li data-i18n="feature-explore-1">Déplacement horizontal, saut et gestion de la gravité.</li>
+      <li data-i18n="feature-explore-2">Collisions avec le terrain.</li>
+      <li data-i18n="feature-explore-3">Terrain matriciel avec affichage dynamique.</li>
+    </ul>
+      </li>
+      <li class="info-card">
+        <h3 data-i18n="feature-play">Combat et inventaire</h3>
+        <ul class="case-bullets">
+      <li data-i18n="feature-play-1">Personnage jouable, ennemis et système de dégâts.</li>
+      <li data-i18n="feature-play-2">Inventaire interactif et sélection d’objets.</li>
+      <li data-i18n="feature-play-3">Fabrication d’armes à partir de matériaux.</li>
+    </ul>
+      </li>
+      <li class="info-card">
+        <h3 data-i18n="feature-screen">Interface du jeu</h3>
+        <ul class="case-bullets">
+      <li data-i18n="feature-screen-1">Affichage des informations de jeu et des objets disponibles.</li>
+      <li data-i18n="feature-screen-2">Menu principal pour accéder au jeu et aux autres rubriques.</li>
+    </ul>
+      </li>
+    </ul>
+    <div class="case-subsection">
+      <h3 data-i18n="mvc-heading">Organiser le code avec le MVC</h3>
+      <p data-i18n="mvc-intro">La programmation orientée objet permet de regrouper l’état et le comportement de chaque élément du jeu. L’architecture MVC sépare les données et les règles, la gestion des actions et l’affichage JavaFX. Cette séparation nous a donné des repères communs pour travailler en parallèle et relier nos fonctionnalités.</p>
+      <ul class="case-diagram" role="list">
+        <li class="info-card">
+          <h4 data-i18n="layer-model">Modèle</h4>
+          <p data-i18n="layer-model-detail">Représente le terrain, les personnages et les objets qui composent le jeu.</p>
+        </li>
+        <li class="info-card">
+          <h4 data-i18n="layer-controller">Contrôleur</h4>
+          <p data-i18n="layer-controller-detail">Relie les actions du joueur aux changements d’état du jeu.</p>
+        </li>
+        <li class="info-card">
+          <h4 data-i18n="layer-view">Vue JavaFX</h4>
+          <p data-i18n="layer-view-detail">Affiche le terrain, le menu et l’interface de jeu.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="section case-section section-alt" id="galerie">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-i18n="section-galerie">Découvrir le jeu en images</h2>
+    </div>
+    <div class="case-carousel case-image-carousel" data-carousel role="region" aria-label="Captures de NEMESIA" data-i18n-label="game-region" tabindex="0">
+      <div class="case-slides">
+        <figure class="case-slide" data-slide>
+          <a class="case-shot" href="assets/images/Nemesia/accueil_Nemesia.png" target="_blank" rel="noopener" data-image-zoom>
+            <img src="assets/images/Nemesia/accueil_Nemesia.png" width="761" height="756" loading="lazy" decoding="async" alt="Menu principal" data-i18n-alt="game-1-alt">
+          </a>
+          <figcaption class="case-caption">
+            <h3 data-i18n="game-1-title" data-slide-title>Menu principal</h3>
+            <p data-i18n="game-1-caption">Le menu introduit l’univers du jeu et donne accès à la partie, aux paramètres et à l’histoire.</p>
+          </figcaption>
+        </figure>
+        <figure class="case-slide" data-slide hidden>
+          <a class="case-shot" href="assets/images/Nemesia/Spawn.png" target="_blank" rel="noopener" data-image-zoom>
+            <img src="assets/images/Nemesia/Spawn.png" width="963" height="627" loading="lazy" decoding="async" alt="Terrain, personnage et inventaire" data-i18n-alt="game-2-alt">
+          </a>
+          <figcaption class="case-caption">
+            <h3 data-i18n="game-2-title" data-slide-title>Terrain, personnage et inventaire</h3>
+            <p data-i18n="game-2-caption">Dans la zone de départ, le personnage évolue sur un terrain matriciel. La barre de vie et les emplacements de l’inventaire restent visibles pendant l’exploration.</p>
+          </figcaption>
+        </figure>
+        <figure class="case-slide" data-slide hidden>
+          <a class="case-shot case-shot-detail" href="assets/images/Nemesia/za1.png" target="_blank" rel="noopener" data-image-zoom>
+            <img src="assets/images/Nemesia/za1.png" width="330" height="208" loading="lazy" decoding="async" alt="Fabriquer avec les matériaux" data-i18n-alt="game-3-alt">
+          </a>
+          <figcaption class="case-caption">
+            <h3 data-i18n="game-3-title" data-slide-title>Fabriquer avec les matériaux</h3>
+            <p data-i18n="game-3-caption">L’interface de craft indique les quantités de matériaux nécessaires. Le système permet de les utiliser pour fabriquer des armes.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="case-carousel-controls">
+        <button class="cf-arrow" type="button" data-prev aria-label="Image précédente" data-i18n-label="game-prev">←</button>
+        <div class="case-carousel-position">
+          <span class="cf-counter" data-count aria-hidden="true">1 / 3</span>
+          <div class="cf-dots">
+            <button type="button" data-go="0" aria-current="true" aria-label="Image 1 · Menu principal" data-i18n-label="game-1-pick"></button>
+            <button type="button" data-go="1" aria-current="false" aria-label="Image 2 · Terrain, personnage et inventaire" data-i18n-label="game-2-pick"></button>
+            <button type="button" data-go="2" aria-current="false" aria-label="Image 3 · Fabriquer avec les matériaux" data-i18n-label="game-3-pick"></button>
+          </div>
+        </div>
+        <button class="cf-arrow" type="button" data-next aria-label="Image suivante" data-i18n-label="game-next">→</button>
+        <span class="case-visually-hidden" data-slide-status role="status"></span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section case-section" id="bilan">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-i18n="section-bilan">Ce que j’ai appris</h2>
+    </div>
+    <div class="case-prose">
+      <p data-i18n="takeaway-logic">Ce projet m’a permis de développer ma créativité, ma logique algorithmique et mes compétences en programmation orientée objet. J’ai compris l’importance de la communication quand plusieurs développeurs réalisent des fonctionnalités qui doivent interagir.</p>
+      <p data-i18n="takeaway-team">J’ai appris à expliquer mes idées, à prendre en considération celles de mes camarades et à rechercher des solutions collectives face aux difficultés techniques.</p>
+    </div>
+    <ul class="case-skills" role="list">
+      <li class="info-card">
+        <h3 data-i18n="skill-java">Java, JavaFX et POO</h3>
+        <p data-i18n="skill-java-detail">Modéliser les éléments du jeu et construire une interface interactive.</p>
+      </li>
+      <li class="info-card">
+        <h3 data-i18n="skill-mvc">Architecture MVC</h3>
+        <p data-i18n="skill-mvc-detail">Organiser le code pour faciliter l’intégration des fonctionnalités.</p>
+      </li>
+      <li class="info-card">
+        <h3 data-i18n="skill-algorithm">Algorithmique et résolution de problèmes</h3>
+        <p data-i18n="skill-algorithm-detail">Traduire les règles de déplacement, de collision et de combat en logique de jeu.</p>
+      </li>
+      <li class="info-card">
+        <h3 data-i18n="skill-team">Créativité, communication et travail en équipe</h3>
+        <p data-i18n="skill-team-detail">Partager une vision du jeu et discuter des choix de conception.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+<nav class="project-pager" aria-label="Navigation des projets" data-i18n-label="navProjects">
+  <div class="container">
+    <a class="pager-link" href="buvette.html"><small><span data-i18n="previous">← Projet précédent</span></small><span data-i18n="pager-buvette">Buvette 2.0</span></a>
+    <a class="pager-link" href="JO.html"><small><span data-i18n="next">Projet suivant →</span></small><span data-i18n="pager-jo">Paris 2024</span></a>
+  </div>
+</nav>
 </main>
 <footer class="site-footer">
-<div class="container footer-container">
-<p>© 2026 Thileepan Edvin — Portfolio</p>
-</div>
+  <div class="container footer-container">
+    <p>© 2026 Thileepan Edvin — Portfolio</p>
+    <a href="index.html#projets" data-i18n="navPortfolio">Projets</a>
+  </div>
 </footer>
-<script src="script.js"></script><script>
-(() => {
-  const translations = {"t1": {"fr": "NEMESIA — Projet | Thileepan Edvin", "en": "NEMESIA — Project | Thileepan Edvin"}, "t2": {"fr": "← Retour", "en": "← Back"}, "t3": {"fr": "Projet JavaFX", "en": "JavaFX Project"}, "t4": {"fr": "NEMESIA — Jeu 2D JavaFX", "en": "NEMESIA — 2D JavaFX Game"}, "t5": {"fr": "Projet de jeu 2D inspiré de Terraria intégrant déplacement, saut, gravité, collisions, inventaire et terrain matriciel avec une architecture MVC claire.", "en": "2D game project inspired by Terraria, featuring movement, jumping, gravity, collisions, an inventory system and a matrix-based terrain with a clear MVC architecture."}, "t6": {"fr": "Inventaire", "en": "Inventory"}, "t7": {"fr": "Voir sur GitHub", "en": "View on GitHub"}, "t8": {"fr": "Retour aux projets", "en": "Back to projects"}, "t9": {"fr": "Menu principal — ambiance générale et interface", "en": "Main menu — overall atmosphere and interface"}, "t10": {"fr": "Gameplay — terrain, maison, HUD et inventaire", "en": "Gameplay — terrain, house, HUD and inventory"}, "t11": {"fr": "Table de craft — échange de matériaux contre des armes", "en": "Crafting table — exchanging materials for weapons"}, "t12": {"fr": "Fonctionnalités", "en": "Features"}, "t13": {"fr": "Déplacement horizontal, saut et gravité", "en": "Horizontal movement, jumping and gravity"}, "t14": {"fr": "Collisions avec le terrain", "en": "Terrain collisions"}, "t15": {"fr": "Inventaire et sélection d’objets", "en": "Inventory and item selection"}, "t16": {"fr": "Terrain matriciel avec affichage dynamique", "en": "Matrix-based terrain with dynamic rendering"}, "t17": {"fr": "Organisation MVC", "en": "MVC organisation"}, "t18": {"fr": "Ce que cela montre", "en": "What It Demonstrates"}, "t19": {"fr": "Maîtrise de Java et JavaFX", "en": "Java and JavaFX proficiency"}, "t20": {"fr": "Structuration propre du projet", "en": "Clean project structure"}, "t21": {"fr": "Gestion logique d’un jeu 2D", "en": "2D game logic management"}, "t22": {"fr": "Travail sur l’interface et l’interaction utilisateur", "en": "User interface and interaction design"}, "a23": {"fr": "Menu principal NEMESIA", "en": "NEMESIA main menu"}, "a24": {"fr": "Gameplay NEMESIA", "en": "NEMESIA gameplay"}, "a25": {"fr": "Table de craft NEMESIA", "en": "NEMESIA crafting table"}};
-  const toggle = document.getElementById('language-toggle');
-  const themeToggle = document.getElementById('theme-toggle');
-  const metaDescriptions = document.querySelectorAll('meta[name="description"]');
-  const pageMeta = {"fr_title": "NEMESIA — Projet | Thileepan Edvin", "en_title": "NEMESIA — Project | Thileepan Edvin", "fr_desc": "Projet JavaFX NEMESIA : jeu 2D avec collisions, gravité, inventaire et architecture MVC.", "en_desc": "NEMESIA JavaFX project: a 2D game with collisions, gravity, inventory and MVC architecture."};
-
-  function setLanguage(lang) {
-    document.documentElement.lang = lang;
-
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const item = translations[el.dataset.i18n];
-      if (item) el.textContent = item[lang];
-    });
-
-    document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
-      const item = translations[el.dataset.i18nAlt];
-      if (item) el.alt = item[lang];
-    });
-
-    document.title = lang === 'en' ? pageMeta.en_title : pageMeta.fr_title;
-    metaDescriptions.forEach((tag) => {
-      const value = lang === 'en' ? pageMeta.en_desc : pageMeta.fr_desc;
-      if (value) tag.setAttribute('content', value);
-    });
-
-    if (themeToggle) {
-      themeToggle.setAttribute(
-        'aria-label',
-        lang === 'en'
-          ? themeToggle.dataset.themeAriaEn
-          : themeToggle.dataset.themeAriaFr
-      );
-    }
-
-    if (toggle) {
-      toggle.textContent = lang === 'en' ? 'FR' : 'EN';
-      toggle.setAttribute(
-        'aria-label',
-        lang === 'en' ? 'Switch website to French' : 'Passer le site en anglais'
-      );
-    }
-
-    localStorage.setItem('portfolio-language', lang);
-  }
-
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      const current = document.documentElement.lang === 'en' ? 'en' : 'fr';
-      setLanguage(current === 'fr' ? 'en' : 'fr');
-    });
-  }
-
-  const saved = localStorage.getItem('portfolio-language');
-  setLanguage(saved === 'en' ? 'en' : 'fr');
-})();
-</script>
 </body>
 </html>

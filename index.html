@@ -1,120 +1,71 @@
 <!DOCTYPE html>
-
-<html lang="fr">
+<html lang="fr" data-page="home">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Thileepan Edvin | Portfolio</title>
 <meta content="Portfolio de Thileepan Edvin, étudiant en BUT Informatique. Projets Java, JavaFX, Web, SQL." name="description"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="style.css" rel="stylesheet"/>
 <link href="assets/images/favicon.png" rel="icon" type="image/png"/>
-<meta content="Portfolio de Thileepan Edvin - Développeur informatique. Projets Java, JavaFX, Web, bases de données et applications." name="description"/>
 <meta content="Thileepan Edvin" name="author"/>
 <meta content="portfolio développeur, java, javafx, but informatique, développeur logiciel" name="keywords"/>
 <meta content="Portfolio - Thileepan Edvin" property="og:title"/>
 <meta content="https://edvin-dev.fr/assets/images/preview.png" property="og:image"/>
 <meta content="https://edvin-dev.fr" property="og:url"/>
-<style>
-.language-toggle {
-  font-family: inherit;
-  font-weight: 800;
-  letter-spacing: .04em;
-  min-width: 44px;
-  cursor: pointer;
-}
-</style><style>
-.professional-skill-featured {
-  grid-column: 1 / -1;
-  max-width: 590px;
-  width: 100%;
-  justify-self: center;
-}
-</style></head>
-<body>
+<script>
+  try { document.documentElement.dataset.theme = localStorage.getItem("theme") === "light" ? "light" : "dark"; }
+  catch { document.documentElement.dataset.theme = "dark"; }
+</script>
+<script src="translations.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body class="home-page">
+<a href="#contenu" data-i18n="skip" class="skip-link">Aller au contenu</a>
 <header class="site-header">
-<div class="container header-container">
-<a class="logo" href="index.html">
-<span class="logo-light">THILEEPAN</span>
-<span class="logo-accent">EDVIN</span>
-</a>
-<nav class="main-nav">
-<a data-i18n="t1" href="#apropos">À propos</a>
-<a data-i18n="t2" href="#projets">Projets</a>
-<a data-i18n="t3" href="#competences">Compétences</a>
-<a data-i18n="t4" href="#formation">Formation</a>
-<a href="#contact">Contact</a>
-<div class="nav-links">
-<a class="nav-btn" download="" href="assets/cv/cv-edvin.pdf">
-            📄 CV
-          </a>
-<a class="nav-btn" data-i18n="t5" download="" href="assets/cv/lettre-edvin.pdf">
-            📄 Lettre
-          </a>
-<a class="nav-btn" href="https://github.com/ThileepanEdvin" target="_blank">
-            💻 GitHub
-          </a>
-<a class="nav-btn" href="https://www.linkedin.com/in/edvin-thileepan-858794393/" target="_blank">
-            🔗 LinkedIn
-          </a>
-</div>
-</nav>
-<button aria-label="Passer le site en anglais" class="theme-toggle language-toggle" id="language-toggle" type="button">EN</button><button aria-label="Changer le thème" class="theme-toggle" id="theme-toggle">🌙</button>
-</div>
+  <div class="container header-container">
+    <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">TE</span><span>Thileepan Edvin</span></a>
+    <nav class="main-nav" id="navigation" aria-label="Navigation principale" data-i18n-label="navPrimary">
+      <a href="#projets" data-i18n="navPortfolio">Projets</a>
+      <a href="#apropos" data-i18n="navAbout">À propos</a>
+      <a href="#competences" data-i18n="navSkills">Compétences</a>
+      <a href="#formation" data-i18n="navEducation">Formation</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-mobile-cv" href="assets/cv/cv-edvin.pdf" download>CV ↓</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-cv" href="assets/cv/cv-edvin.pdf" download>CV ↓</a>
+      <button class="control language-toggle" id="language-toggle" type="button" aria-label="Passer le site en anglais">EN</button>
+      <button class="control theme-toggle" id="theme-toggle" type="button" aria-label="Changer le thème"><span class="theme-icon" aria-hidden="true"></span></button>
+      <button class="control menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="navigation" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span></button>
+    </div>
+  </div>
 </header>
-<main>
+<main id="contenu" tabindex="-1">
 <section class="hero">
 <div class="container hero-grid">
 <div class="hero-text">
 <p class="hero-badge" data-i18n="t6">Étudiant en 3e année de BUT Informatique</p>
-<h1>Thileepan Edvin</h1>
-<p class="hero-description" data-i18n="t7">Étudiant en 3ᵉ année de BUT Informatique à l’IUT de Montreuil (Université Paris 8), je recherche une alternance rémunérée à débuter dès maintenant, avec une fin de contrat prévue début août 2027, dans le domaine de l’informatique, notamment en bases de données, développement backend et systèmes d’information. Jusqu’en mars, je suis disponible en entreprise les lundis et mardis ; à partir de mars, je serai disponible à temps plein, cinq jours par semaine.</p>
+<h1>Thileepan <span>Edvin</span></h1>
+<p class="hero-specialty"><span data-i18n="specialty">Data, backend et systèmes d’information</span></p>
+<p class="hero-description" data-i18n="availability">Je recherche une alternance rémunérée en informatique, à démarrer Septembre 2027.</p>
 <div class="hero-actions">
 <a class="btn btn-primary" data-i18n="t8" href="#projets">Voir mes projets</a>
 <a class="btn btn-secondary" data-i18n="t9" href="#contact">Me contacter</a>
 </div>
 <div class="hero-infos">
-<span>📍 Montreuil, France</span>
-<span data-i18n="t10">🚗 Permis B</span>
-<span data-i18n="t11">📅 Lun. &amp; mar. jusqu’en mars · puis temps plein</span>
+<span>Montreuil, France</span>
+<span data-i18n="t10">Permis B</span>
+<span data-i18n="t11">Lundi. &amp; Vendredi · puis temps plein</span>
 </div>
 </div>
-<div class="hero-card">
-<div class="hero-card-inner">
-<p class="mini-title" data-i18n="t12">Profil</p>
-<h3 data-i18n="t13">Développement logiciel</h3>
-<p data-i18n="t14">
-              Java, JavaFX, SQL, Web, architecture MVC, logique applicative
-              et projets académiques concrets.
-            </p>
-<div class="hero-tags">
-<span>Java</span>
-<span>JavaFX</span>
-<span>SQL</span>
-<span>Web</span>
-<span>MVC</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="section" id="apropos">
-<div class="container narrow">
-<div class="section-heading">
-<p class="section-kicker" data-i18n="t15">Présentation</p>
-<h2 data-i18n="t16">À propos</h2>
-</div>
-<div class="text-card">
-<p data-i18n="t17">
-         Je suis étudiant en 3ᵉ année de BUT Informatique à l’IUT de Montreuil. Je m’intéresse particulièrement aux bases de données, au développement backend et aux systèmes d’information. Au cours de ma formation, j’ai travaillé sur plusieurs projets en Java, Python, SQL et développement web, ce qui m’a permis de développer mes compétences techniques et ma capacité à travailler en équipe.
-          </p>
-<p data-i18n="t18">
-            J’aime produire un travail clair, lisible et structuré, avec des applications simples à utiliser
-            et un code organisé.
-          </p>
-</div>
+<a class="spotlight" href="climat-fitness.html">
+  <div class="spotlight-top"><span data-i18n="spotlight">À la une</span><span class="spotlight-year">2026</span></div>
+  <div class="spotlight-media" aria-hidden="true">
+    <img alt="" src="assets/images/ClimatFitness/01_Visiteur_et_inscription/01_Accueil_public.webp" width="375" height="768">
+    <img alt="" src="assets/images/ClimatFitness/04_Adherent_Gaia_et_famille/01_Accueil_adherent_Gaia.webp" width="351" height="737">
+  </div>
+  <div class="spotlight-bottom"><span><strong>Climat Fitness</strong><small>PostgreSQL · 53 tables</small></span><span class="spotlight-arrow" aria-hidden="true">↗</span></div>
+</a>
 </div>
 </section>
 <section class="section section-alt" id="projets">
@@ -127,92 +78,13 @@
       </p>
 </div>
 <div class="projects-list">
-<!-- NEMESIA -->
-<a class="project-row" href="nemesia.html">
-<img alt="Nemesia" data-i18n-alt="a1" src="assets/images/Nemesia/a12.png"/>
-<div class="project-row-content">
-<h3 data-i18n="t22">NEMESIA — Jeu 2D JavaFX</h3>
-<div class="tags">
-<span>JavaFX</span>
-<span>MVC</span>
-</div>
-<p data-i18n="t23">
-          Jeu 2D inspiré de Terraria développé en JavaFX : déplacement, saut,
-          gestion de la gravité et des collisions.
-
-          Implémentation d’un personnage jouable, de mobs ennemis,
-          d’un système de dégâts et d’un inventaire interactif
-          avec terrain matriciel.
-          </p>
-<span class="project-link" data-i18n="t24">Voir le projet →</span>
-</div>
-</a>
-<!-- JO -->
-<a class="project-row" href="JO.html">
-<img alt="JO" data-i18n-alt="a2" src="assets/images/JO/jo1.png"/>
-<div class="project-row-content">
-<h3 data-i18n="t25">Site web collaboratif — Paris 2024</h3>
-<div class="tags">
-<span>HTML</span>
-<span>CSS</span>
-</div>
-<p data-i18n="t26">
-            Site réalisé en équipe avec navigation multi-pages,
-            contenus illustrés et cohérence visuelle.
-          </p>
-<span class="project-link" data-i18n="t27">Voir le projet →</span>
-</div>
-</a>
-<!-- BUVETTE --> <!-- BUVETTE -->
-<a class="project-row" href="buvette.html">
-<img alt="Buvette" data-i18n-alt="a3" src="assets/images/Buvette/b1.png"/>
-<div class="project-row-content">
-<h3 data-i18n="t28">Buvette 2.0 — Application Web</h3>
-<div class="tags">
-<span>PHP</span>
-<span>MySQL</span>
-<span>JS</span>
-</div>
-<p data-i18n="t29">
-          Application web de gestion de buvette développée en
-          HTML, CSS, Bootstrap, PHP et MySQL.
-
-          Gestion des comptes clients, des commandes,
-          des stocks et interaction complète entre
-          l’interface et la base de données.
-          </p>
-<span class="project-link" data-i18n="t30">Voir le projet →</span>
-</div>
-</a>
-<!-- STAGE AP-HP -->
-<a class="project-row" href="stage.html">
-<img alt="Stage à l'Hôpital Avicenne AP-HP" data-i18n-alt="a4" src="assets/images/Stage/stage1.png"/>
-<div class="project-row-content">
-<h3 data-i18n="t31">Stage AP-HP — Application de pilotage UDR</h3>
-<div class="tags">
-<span>Java</span>
-<span>Spring Boot</span>
-<span>PostgreSQL</span>
-<span>LDAP</span>
-</div>
-<p data-i18n="t32">
-            Analyse et amélioration d’un prototype d’application web
-            destiné au pilotage d’une Unité de Diagnostic Rapide.
-
-            Audit fonctionnel, analyse du backend, correction des
-            validations et intégration d’une authentification
-            LDAP / Active Directory dans un environnement hospitalier.
-          </p>
-<span class="project-link" data-i18n="t33">Découvrir mon stage →</span>
-</div>
-</a>
-<!-- CLIMAT FITNESS -->
-<a class="project-row" href="climat-fitness.html">
-  <img alt="Climat Fitness - Application mobile pour une salle de sport écoresponsable"
+<a class="project-row project-feature" href="climat-fitness.html">
+  <img loading="lazy" decoding="async" alt="Climat Fitness - Application mobile pour une salle de sport écoresponsable"
        data-i18n-alt="a5"
        src="assets/images/ClimatFitness/Bannier_Accueil.png"/>
 
   <div class="project-row-content">
+<p class="project-category"><span data-i18n="category0">Projet en équipe</span></p>
     <h3 data-i18n="t58">Climat Fitness — Application mobile</h3>
 
     <div class="tags">
@@ -243,36 +115,160 @@
     </span>
   </div>
 </a>
-<!-- VM -->
-<div class="project-row">
+<a class="project-row project-feature" href="stage.html">
+<img loading="lazy" decoding="async" alt="Stage à l'Hôpital Avicenne AP-HP" data-i18n-alt="a4" src="assets/images/Stage/stage1.png"/>
 <div class="project-row-content">
-<h3 data-i18n="t34">Machine virtuelle &amp; services</h3>
+<p class="project-category"><span data-i18n="category1">Expérience professionnelle</span></p>
+<h3 data-i18n="t31">Stage AP-HP — Application de pilotage UDR</h3>
 <div class="tags">
-<span>Linux</span>
-<span>VirtualBox</span>
-</div>
-<p data-i18n="t35">
-            Installation et configuration d’une VM Linux avec Apache,
-            PHP et base de données.
-          </p>
-</div>
-</div>
-<!-- SQL -->
-<div class="project-row">
-<div class="project-row-content">
-<h3 data-i18n="t36">Base de données pour une entreprise</h3>
-<div class="tags">
+<span>Java</span>
+<span>Spring Boot</span>
 <span>PostgreSQL</span>
-<span>SQL</span>
+<span>LDAP</span>
 </div>
-<p data-i18n="t37">
-            Conception MCD / MLD, création des tables,
-            insertions et requêtes SQL.
+<p data-i18n="t32">
+            Analyse et amélioration d’un prototype d’application web
+            destiné au pilotage d’une Unité de Diagnostic Rapide.
+
+            Audit fonctionnel, analyse du backend, correction des
+            validations et intégration d’une authentification
+            LDAP / Active Directory dans un environnement hospitalier.
           </p>
+<span class="project-link" data-i18n="t33">Découvrir mon stage →</span>
 </div>
+</a>
+<a class="project-row" href="buvette.html">
+<img loading="lazy" decoding="async" alt="Buvette" data-i18n-alt="a3" src="assets/images/Buvette/b1.png"/>
+<div class="project-row-content">
+<p class="project-category"><span data-i18n="category2">Application web</span></p>
+<h3 data-i18n="t28">Buvette 2.0 — Application Web</h3>
+<div class="tags">
+<span>PHP</span>
+<span>MySQL</span>
+<span>JS</span>
 </div>
+<p data-i18n="t29">À partir d’un cas client pédagogique, nous avons conçu une application PHP et MySQL pour les comptes rechargeables, les commandes et les stocks, avec quatre profils utilisateurs.</p>
+<span class="project-link" data-i18n="t30">Voir le projet →</span>
+</div>
+</a>
+<a class="project-row" href="nemesia.html">
+<img loading="lazy" decoding="async" alt="Nemesia" data-i18n-alt="a1" src="assets/images/Nemesia/a12.png"/>
+<div class="project-row-content">
+<p class="project-category"><span data-i18n="category3">Jeu 2D</span></p>
+<h3 data-i18n="t22">NEMESIA — Jeu 2D JavaFX</h3>
+<div class="tags">
+<span>JavaFX</span>
+<span>MVC</span>
+</div>
+<p data-i18n="t23">Jeu 2D conçu en équipe avec JavaFX et une architecture MVC. Déplacement, combat, inventaire et craft ont mis en pratique la programmation orientée objet et l’algorithmique.</p>
+<span class="project-link" data-i18n="t24">Voir le projet →</span>
+</div>
+</a>
+<a class="project-row" href="JO.html">
+<img loading="lazy" decoding="async" alt="JO" data-i18n-alt="a2" src="assets/images/JO/jo1.png"/>
+<div class="project-row-content">
+<p class="project-category"><span data-i18n="category4">Site collaboratif</span></p>
+<h3 data-i18n="t25">Site web collaboratif — Paris 2024</h3>
+<div class="tags">
+<span>HTML</span>
+<span>CSS</span>
+</div>
+<p data-i18n="t26">Site HTML et CSS réalisé en équipe pour faire découvrir Paris 2024. Travail de terrain, contenus illustrés et navigation commune entre les rubriques.</p>
+<span class="project-link" data-i18n="t27">Voir le projet →</span>
+</div>
+</a>
+</div>
+<div class="projects-secondary">
+
+    <h3>
+        <span data-i18n="otherProjects">
+            Projets et expérimentations techniques
+        </span>
+    </h3>
+
+    <div class="projects-list">
+
+        <!-- ADMINISTRATION SYSTEME ET VIRTUALISATION -->
+
+        <article class="project-row">
+            <div class="project-row-content">
+
+                <h3 data-i18n="t34">
+                    Installation et déploiement d'un environnement serveur Linux
+                </h3>
+
+                <div class="tags">
+                    <span>Linux</span>
+                    <span>VirtualBox</span>
+                    <span>Apache</span>
+                    <span>PHP</span>
+                    <span>SQL</span>
+                </div>
+
+                <p data-i18n="t35">
+                    Mise en situation technique visant à préparer un
+                    environnement informatique capable d'héberger
+                    une application web et sa base de données.
+
+                    Installation et initialisation d'un poste Linux
+                    dans un environnement virtualisé, configuration
+                    du système et mise en place des services Apache,
+                    PHP et de gestion des données.
+
+                    L'objectif était de disposer d'un environnement
+                    opérationnel, en vérifiant le bon fonctionnement
+                    des services, leur communication et la cohérence
+                    de leur configuration.
+                </p>
+
+            </div>
+        </article>
+
+
+        <!-- CONCEPTION ET EXPLOITATION DE BASE DE DONNEES -->
+
+        <article class="project-row">
+            <div class="project-row-content">
+
+                <h3 data-i18n="t36">
+                    Conception et exploitation d'une base de données d'entreprise
+                </h3>
+
+                <div class="tags">
+                    <span>PostgreSQL</span>
+                    <span>SQL</span>
+                    <span>Merise</span>
+                    <span>MCD / MLD</span>
+                </div>
+
+                <p data-i18n="t37">
+                    Mise en situation professionnelle autour des
+                    besoins d'une entreprise fictive souhaitant
+                    centraliser et structurer ses informations
+                    afin de faciliter leur exploitation.
+
+                    Analyse des besoins métier, modélisation
+                    conceptuelle et logique des données, création
+                    et initialisation d'une base relationnelle
+                    sous PostgreSQL.
+
+                    Mise en place des relations et des contraintes
+                    d'intégrité, insertion de données fictives,
+                    réalisation de requêtes SQL et vérification
+                    de la cohérence des résultats.
+
+                    Cette démarche avait pour objectif de construire
+                    une base fiable, structurée et adaptée aux
+                    besoins de l'entreprise.
+                </p>
+
+            </div>
+        </article>
+
+
+        <!-- BASE DE DONNÉES ET VISUALISATION -->
 <!-- BASE DE DONNÉES ET VISUALISATION -->
-<div class="project-row">
+<article class="project-row">
 <div class="project-row-content">
 <h3 data-i18n="t38">Analyse de données sur la qualité de l’air</h3>
 <div class="tags">
@@ -290,38 +286,111 @@
       la pollution entre différents pays et détecter des anomalies.
     </p>
 </div>
+</article>
 </div>
 </div>
 </div>
+</section>
+<section class="section" id="apropos">
+<div class="container about-grid">
+<div>
+<div class="section-heading">
+<p class="section-kicker" data-i18n="t15">Présentation</p>
+<h2 data-i18n="t16">À propos</h2>
+</div>
+<div class="about-copy">
+<p data-i18n="t17">
+         Je suis étudiant en 3ᵉ année de BUT Informatique à l’IUT de Montreuil. Je m’intéresse particulièrement aux bases de données, au développement backend et aux systèmes d’information. Au cours de ma formation, j’ai travaillé sur plusieurs projets en Java, Python, SQL et développement web, ce qui m’a permis de développer mes compétences techniques et ma capacité à travailler en équipe.
+          </p>
+<p data-i18n="t18">
+            J’aime produire un travail clair, lisible et structuré, avec des applications simples à utiliser
+            et un code organisé.
+          </p>
+<p data-i18n="t7">Étudiant en 3ᵉ année de BUT Informatique à l’IUT de Montreuil (Université Paris 8), je recherche une alternance rémunérée à débuter dès maintenant, avec une fin de contrat prévue début août 2027, dans le domaine de l’informatique, notamment en bases de données, développement backend et systèmes d’information. Jusqu’en mars, je suis disponible en entreprise les lundis et mardis ; à partir de mars, je serai disponible à temps plein, cinq jours par semaine.</p>
+</div>
+</div>
+<aside class="text-card hero-card">
+<p class="mini-title" data-i18n="t12">Profil</p>
+<h3 data-i18n="t13">Développement logiciel</h3>
+<p data-i18n="t14">
+              Java, JavaFX, SQL, Web, architecture MVC, logique applicative
+              et projets académiques concrets.
+            </p>
+<div class="hero-tags">
+<span>Java</span>
+<span>JavaFX</span>
+<span>SQL</span>
+<span>Web</span>
+<span>MVC</span>
+</div>
+</aside>
+</div>
+</section>
 <section class="section" id="competences">
 <div class="container">
+
 <div class="section-heading">
+
 <p class="section-kicker" data-i18n="t40">Savoir-faire</p>
 <h2 data-i18n="t41">Compétences techniques</h2>
 </div>
 <div class="skills-grid">
+
 <div class="skill-card">
+
 <h3 data-i18n="t42">Langages</h3>
 <p>Java, Python, SQL, HTML, CSS, JavaScript, PHP</p>
 </div>
+
 <div class="skill-card">
+
 <h3 data-i18n="t43">Bases de données</h3>
 <p data-i18n="t44">PostgreSQL, MySQL, MongoDB, modélisation relationnelle et multidimensionnelle</p>
 </div>
+
 <div class="skill-card">
+
 <h3 data-i18n="t45">Outils et technologies</h3>
 <p>Git, GitHub, IntelliJ IDEA, VS Code, Maven, JavaFX, Qlik, Linux, VirtualBox</p>
 </div>
+
 <div class="skill-card">
+
 <h3 data-i18n="t46">Concepts</h3>
 <p data-i18n="t47">POO, MVC, API REST, UML, Merise, design patterns et architecture backend</p>
 </div>
-</div><div class="professional-skills-block" style="margin-top: 52px;"><div class="section-heading"><p class="section-kicker" data-pro-i18n="soft_kicker">Savoir-être &amp; savoir-faire</p><h2 data-pro-i18n="soft_title">Compétences professionnelles</h2><p class="section-subtitle" data-pro-i18n="soft_subtitle">Compétences mobilisées dans les projets, le travail en équipe et la conduite d’un projet informatique.</p></div><div class="skills-grid"><div class="skill-card"><h3 data-pro-i18n="communication_title">Communication &amp; travail en équipe</h3><p data-pro-i18n="communication_text">Communiquer clairement, écouter les besoins, partager les informations et travailler efficacement au sein d’une équipe informatique.</p></div><div class="skill-card"><h3 data-pro-i18n="project_title">Conduite de projet</h3><p data-pro-i18n="project_text">Identifier les besoins, partir des exigences, organiser les étapes du projet et aller jusqu’à la réalisation d’une application complète.</p></div><div class="skill-card"><h3 data-pro-i18n="si_title">Systèmes d’information</h3><p data-pro-i18n="si_text">Participer à la conception et à la mise en œuvre d’un système d’information en tenant compte des besoins métiers et des contraintes techniques.</p></div><div class="skill-card"><h3 data-pro-i18n="role_title">Positionnement dans une équipe</h3><p data-pro-i18n="role_text">Situer son rôle et ses missions au sein d’une équipe informatique, collaborer avec les différents profils et contribuer aux objectifs communs.</p></div><div class="skill-card"><h3 data-pro-i18n="db_title">Optimisation des données</h3><p data-pro-i18n="db_text">Concevoir, structurer et optimiser une base de données afin d’améliorer la cohérence, les performances et l’exploitation des données.</p></div><div class="skill-card"><h3 data-pro-i18n="analysis_title">Analyse &amp; compréhension des besoins</h3><p data-pro-i18n="analysis_text">Analyser une demande, reformuler les besoins, identifier les contraintes et proposer une solution technique adaptée.</p></div><div class="skill-card professional-skill-featured"><h3 data-pro-i18n="oral_title">Expression orale &amp; présentation</h3><p data-pro-i18n="oral_text">Prendre la parole avec aisance, présenter clairement un projet, expliquer ses choix techniques, convaincre un interlocuteur et adapter son discours selon le public.</p></div></div></div>
+</div><div class="professional-skills-block">
+<div class="section-heading">
+<p class="section-kicker" data-i18n="soft_kicker">Savoir-être &amp; savoir-faire</p><h2 data-i18n="soft_title">Compétences professionnelles</h2>
+<p class="section-subtitle" data-i18n="soft_subtitle">Compétences mobilisées dans les projets, le travail en équipe et la conduite d’un projet informatique.</p></div><div class="skills-grid">
+<div class="skill-card">
+<h3 data-i18n="communication_title">Communication &amp; travail en équipe</h3>
+<p data-i18n="communication_text">Communiquer clairement, écouter les besoins, partager les informations et travailler efficacement au sein d’une équipe informatique.</p></div>
+<div class="skill-card">
+<h3 data-i18n="project_title">Conduite de projet</h3>
+<p data-i18n="project_text">Identifier les besoins, partir des exigences, organiser les étapes du projet et aller jusqu’à la réalisation d’une application complète.</p></div>
+<div class="skill-card">
+<h3 data-i18n="si_title">Systèmes d’information</h3>
+<p data-i18n="si_text">Participer à la conception et à la mise en œuvre d’un système d’information en tenant compte des besoins métiers et des contraintes techniques.</p></div>
+<div class="skill-card">
+<h3 data-i18n="role_title">Positionnement dans une équipe</h3>
+<p data-i18n="role_text">Situer son rôle et ses missions au sein d’une équipe informatique, collaborer avec les différents profils et contribuer aux objectifs communs.</p></div>
+<div class="skill-card">
+<h3 data-i18n="db_title">Optimisation des données</h3>
+<p data-i18n="db_text">Concevoir, structurer et optimiser une base de données afin d’améliorer la cohérence, les performances et l’exploitation des données.</p></div>
+<div class="skill-card">
+<h3 data-i18n="analysis_title">Analyse &amp; compréhension des besoins</h3>
+<p data-i18n="analysis_text">Analyser une demande, reformuler les besoins, identifier les contraintes et proposer une solution technique adaptée.</p></div>
+<div class="skill-card professional-skill-featured">
+<h3 data-i18n="oral_title">Expression orale &amp; présentation</h3>
+<p data-i18n="oral_text">Prendre la parole avec aisance, présenter clairement un projet, expliquer ses choix techniques, convaincre un interlocuteur et adapter son discours selon le public.</p></div></div></div>
 </div>
 </section>
 <section class="section section-alt" id="formation">
 <div class="container narrow">
+
 <div class="section-heading">
+
 <p class="section-kicker" data-i18n="t48">Parcours</p>
 <h2 data-i18n="t49">Formation</h2>
 </div>
@@ -348,9 +417,10 @@
 </div>
 </div>
 </section>
+
 <section class="section contact-section" id="contact">
-<div class="container narrow">
-<div class="section-heading center light">
+<div class="container contact-grid">
+<div class="section-heading">
 <p class="section-kicker" data-i18n="t55">Échange</p>
 <h2>Contact</h2>
 <p class="section-subtitle" data-i18n="t56">
@@ -358,99 +428,19 @@
           </p>
 </div>
 <div class="contact-card">
-<a class="contact-item" href="mailto:thileepanedvin@gmail.com">📩 thileepanedvin@gmail.com</a>
-<a class="contact-item" href="https://github.com/ThileepanEdvin" rel="noreferrer" target="_blank">💻 GitHub : ThileepanEdvin</a>
-<a class="contact-item" href="https://www.linkedin.com/in/edvin-thileepan-858794393/" rel="noreferrer" target="_blank">🔗 LinkedIn : edvin-thileepan</a>
-<div class="contact-item">📞 +33 (0) 6 46 44 20 63</div>
-</div>
-</div>
-</section>
-</section></main>
+<a class="contact-item" href="mailto:thileepanedvin@gmail.com">thileepanedvin@gmail.com<span class="contact-arrow" aria-hidden="true">↗</span></a>
+<a class="contact-item" href="tel:+33646442063">+33 (0) 6 46 44 20 63<span class="contact-arrow" aria-hidden="true">↗</span></a>
+<a class="contact-item" href="https://github.com/ThileepanEdvin" rel="noopener noreferrer" target="_blank"><span>GitHub<br><small>ThileepanEdvin</small></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+<a class="contact-item" href="https://www.linkedin.com/in/edvin-thileepan-858794393/" rel="noopener noreferrer" target="_blank"><span>LinkedIn<br><small>edvin-thileepan</small></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+<a class="contact-item" href="assets/cv/cv-edvin.pdf" download>CV <span class="contact-arrow" aria-hidden="true">↓</span></a>
+<a class="contact-item" href="assets/cv/lettre-edvin.pdf" download><span data-i18n="t5">Lettre ↓</span></a>
+</div></div></section>
+</main>
 <footer class="site-footer">
-<div class="container footer-container">
-<p data-i18n="t57">© 2026 Thileepan Edvin — Portfolio</p>
-</div>
+  <div class="container footer-container">
+    <p>© 2026 Thileepan Edvin — Portfolio</p>
+    <a href="#contenu" data-i18n="top">Retour en haut ↑</a>
+  </div>
 </footer>
-<script src="script.js"></script><script>
-(() => {
-  const translations = {"t1": {"fr": "À propos", "en": "About"}, "t2": {"fr": "Projets", "en": "Projects"}, "t3": {"fr": "Compétences", "en": "Skills"}, "t4": {"fr": "Formation", "en": "Education"}, "t5": {"fr": "📄 Lettre", "en": "📄 Cover Letter"}, "t6": {"fr": "Étudiant en 3e année de BUT Informatique", "en": "Third-year Computer Science student (BUT)"}, "t7": {"fr": "Étudiant en 3ᵉ année de BUT Informatique à l’IUT de Montreuil (Université Paris 8), je recherche une alternance rémunérée à débuter dès maintenant, avec une fin de contrat prévue début août 2027, dans le domaine de l’informatique, notamment en bases de données, développement backend et systèmes d’information. Jusqu’en mars, je suis disponible en entreprise les lundis et mardis ; à partir de mars, je serai disponible à temps plein, cinq jours par semaine.", "en": "I am a third-year Computer Science student at IUT de Montreuil (Université Paris 8), looking for a paid work-study position starting as soon as possible, with the contract ending in early August 2027, particularly in databases, backend development and information systems. Until March, I am available to work in the company on Mondays and Tuesdays; from March onward, I will be available full-time, five days per week."}, "t8": {"fr": "Voir mes projets", "en": "View my projects"}, "t9": {"fr": "Me contacter", "en": "Contact me"}, "t10": {"fr": "🚗 Permis B", "en": "🚗 Driving licence"}, "t11": {"fr": "📅 Lun. & mar. jusqu’en mars · puis temps plein", "en": "📅 Mon. & Tue. until March · then full-time"}, "t12": {"fr": "Profil", "en": "Profile"}, "t13": {"fr": "Développement logiciel", "en": "Software development"}, "t14": {"fr": "Java, JavaFX, SQL, Web, architecture MVC, logique applicative et projets académiques concrets.", "en": "Java, JavaFX, SQL, Web, MVC architecture, application logic and practical academic projects."}, "t15": {"fr": "Présentation", "en": "Introduction"}, "t16": {"fr": "À propos", "en": "About"}, "t17": {"fr": "Je suis étudiant en 3ᵉ année de BUT Informatique à l’IUT de Montreuil. Je m’intéresse particulièrement aux bases de données, au développement backend et aux systèmes d’information. Au cours de ma formation, j’ai travaillé sur plusieurs projets en Java, Python, SQL et développement web, ce qui m’a permis de développer mes compétences techniques et ma capacité à travailler en équipe.", "en": "I am a third-year Computer Science student at IUT de Montreuil. I am particularly interested in databases, backend development and information systems. During my studies, I have worked on several projects involving Java, Python, SQL and web development, which have helped me strengthen my technical skills and my ability to work as part of a team."}, "t18": {"fr": "J’aime produire un travail clair, lisible et structuré, avec des applications simples à utiliser et un code organisé.", "en": "I like producing clear, readable and structured work, with easy-to-use applications and well-organised code."}, "t19": {"fr": "Réalisations", "en": "Work"}, "t20": {"fr": "Projets sélectionnés", "en": "Selected projects"}, "t21": {"fr": "Quelques projets concrets réalisés en Java, JavaFX, SQL et Web.", "en": "A selection of practical projects developed with Java, JavaFX, SQL and Web technologies."}, "t22": {"fr": "NEMESIA — Jeu 2D JavaFX", "en": "NEMESIA — 2D JavaFX Game"}, "t23": {"fr": "Jeu 2D inspiré de Terraria développé en JavaFX : déplacement, saut, gestion de la gravité et des collisions. Implémentation d’un personnage jouable, de mobs ennemis, d’un système de dégâts et d’un inventaire interactif avec terrain matriciel.", "en": "A 2D game inspired by Terraria and developed with JavaFX, featuring movement, jumping, gravity and collision handling. Implementation of a playable character, enemy mobs, a damage system and an interactive inventory with a matrix-based terrain."}, "t24": {"fr": "Voir le projet →", "en": "View project →"}, "t25": {"fr": "Site web collaboratif — Paris 2024", "en": "Collaborative Website — Paris 2024"}, "t26": {"fr": "Site réalisé en équipe avec navigation multi-pages, contenus illustrés et cohérence visuelle.", "en": "Team-built website featuring multi-page navigation, illustrated content and a consistent visual identity."}, "t27": {"fr": "Voir le projet →", "en": "View project →"}, "t28": {"fr": "Buvette 2.0 — Application Web", "en": "Buvette 2.0 — Web Application"}, "t29": {"fr": "Application web de gestion de buvette développée en HTML, CSS, Bootstrap, PHP et MySQL. Gestion des comptes clients, des commandes, des stocks et interaction complète entre l’interface et la base de données.", "en": "Web application for managing a refreshment stand, developed with HTML, CSS, Bootstrap, PHP and MySQL. Management of customer accounts, orders and inventory, with full interaction between the user interface and the database."}, "t30": {"fr": "Voir le projet →", "en": "View project →"}, "t31": {"fr": "Stage AP-HP — Application de pilotage UDR", "en": "AP-HP Internship — UDR Management Application"}, "t32": {"fr": "Analyse et amélioration d’un prototype d’application web destiné au pilotage d’une Unité de Diagnostic Rapide. Audit fonctionnel, analyse du backend, correction des validations et intégration d’une authentification LDAP / Active Directory dans un environnement hospitalier.", "en": "Analysis and improvement of a prototype web application used to manage a Rapid Diagnostic Unit. Functional audit, backend analysis, validation fixes and integration of LDAP / Active Directory authentication in a hospital environment."}, "t33": {"fr": "Découvrir mon stage →", "en": "View my internship →"}, "t34": {"fr": "Machine virtuelle & services", "en": "Virtual Machine & Services"}, "t35": {"fr": "Installation et configuration d’une VM Linux avec Apache, PHP et base de données.", "en": "Installation and configuration of a Linux virtual machine with Apache, PHP and a database."}, "t36": {"fr": "Base de données pour une entreprise", "en": "Company Database"}, "t37": {"fr": "Conception MCD / MLD, création des tables, insertions et requêtes SQL.", "en": "Conceptual and logical data modelling, table creation, data insertion and SQL queries."}, "t38": {"fr": "Analyse de données sur la qualité de l’air", "en": "Air Quality Data Analysis"}, "t39": {"fr": "Exploitation de données issues d’OpenAQ, World Cities et World Bank. Conception d’une base relationnelle et d’un modèle multidimensionnel en constellation, nettoyage et intégration des données, puis réalisation de requêtes SQL avancées avec ROLLUP, CUBE et GROUPING SETS. Création de visualisations interactives sous Qlik pour comparer la pollution entre différents pays et détecter des anomalies.", "en": "Analysis of data from OpenAQ, World Cities and the World Bank. Design of a relational database and a multidimensional constellation schema, data cleaning and integration, followed by advanced SQL queries using ROLLUP, CUBE and GROUPING SETS. Creation of interactive Qlik visualisations to compare pollution levels across countries and detect anomalies."}, "t40": {"fr": "Savoir-faire", "en": "Expertise"}, "t41": {"fr": "Compétences techniques", "en": "Technical Skills"}, "t42": {"fr": "Langages", "en": "Languages"}, "t43": {"fr": "Bases de données", "en": "Databases"}, "t44": {"fr": "PostgreSQL, MySQL, MongoDB, modélisation relationnelle et multidimensionnelle", "en": "PostgreSQL, MySQL, MongoDB, relational and multidimensional modelling"}, "t45": {"fr": "Outils et technologies", "en": "Tools & Technologies"}, "t46": {"fr": "Concepts", "en": "Concepts"}, "t47": {"fr": "POO, MVC, API REST, UML, Merise, design patterns et architecture backend", "en": "OOP, MVC, REST APIs, UML, Merise, design patterns and backend architecture"}, "t48": {"fr": "Parcours", "en": "Background"}, "t49": {"fr": "Formation", "en": "Education"}, "t50": {"fr": "2e année de BUT Informatique", "en": "Second year of the Computer Science BUT"}, "t51": {"fr": "Lycée Condorcet — Montreuil", "en": "Lycée Condorcet — Montreuil"}, "t52": {"fr": "Baccalauréat Général — Mathématiques, NSI, Physique-Chimie", "en": "French General Baccalaureate — Mathematics, Computer Science, Physics and Chemistry"}, "t53": {"fr": "Langues", "en": "Languages"}, "t54": {"fr": "Tamoul : natif — Français : natif — Anglais : niveau B2", "en": "Tamil: native — French: native — English: B2 level"}, "t55": {"fr": "Échange", "en": "Get in touch"}, "t56": {"fr": "Me contacter ? Voici les liens .", "en": "Want to get in touch? Here are my contact links."}, "t57": {"fr": "© 2026 Thileepan Edvin — Portfolio", "en": "© 2026 Thileepan Edvin — Portfolio"}, "a1": {"fr": "Nemesia", "en": "Nemesia"}, "a2": {"fr": "JO", "en": "Paris 2024 collaborative website"}, "a3": {"fr": "Buvette", "en": "Buvette 2.0 web application"}, "a4": {"fr": "Stage à l'Hôpital Avicenne AP-HP", "en": "Internship at Avicenne AP-HP Hospital"}};
-  const toggle = document.getElementById('language-toggle');
-  const metaDescriptions = document.querySelectorAll('meta[name="description"]');
-  const metaKeywords = document.querySelector('meta[name="keywords"]');
-
-  const meta = {
-    fr: {
-      title: 'Thileepan Edvin | Portfolio',
-      description: 'Portfolio de Thileepan Edvin, étudiant en BUT Informatique. Projets Java, JavaFX, Web, SQL.',
-      keywords: 'portfolio développeur, java, javafx, but informatique, développeur logiciel'
-    },
-    en: {
-      title: 'Thileepan Edvin | Portfolio',
-      description: 'Portfolio of Thileepan Edvin, a Computer Science student. Java, JavaFX, Web and SQL projects.',
-      keywords: 'developer portfolio, java, javafx, computer science, software developer'
-    }
-  };
-
-  function setLanguage(lang) {
-    document.documentElement.lang = lang;
-
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const item = translations[el.dataset.i18n];
-      if (item) el.textContent = item[lang];
-    });
-
-    document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
-      const item = translations[el.dataset.i18nAlt];
-      if (item) el.alt = item[lang];
-    });
-
-    document.title = meta[lang].title;
-    metaDescriptions.forEach((tag) => tag.setAttribute('content', meta[lang].description));
-    if (metaKeywords) metaKeywords.setAttribute('content', meta[lang].keywords);
-
-    if (lang === 'en') {
-      toggle.textContent = 'FR';
-      toggle.setAttribute('aria-label', 'Switch website to French');
-    } else {
-      toggle.textContent = 'EN';
-      toggle.setAttribute('aria-label', 'Passer le site en anglais');
-    }
-
-    localStorage.setItem('portfolio-language', lang);
-  }
-
-  toggle.addEventListener('click', () => {
-    const current = document.documentElement.lang === 'en' ? 'en' : 'fr';
-    setLanguage(current === 'fr' ? 'en' : 'fr');
-  });
-
-  const saved = localStorage.getItem('portfolio-language');
-  setLanguage(saved === 'en' ? 'en' : 'fr');
-})();
-</script>
-<script>
-(() => {
-  const proTranslations = {"soft_kicker": {"fr": "Savoir-être & savoir-faire", "en": "Professional skills"}, "soft_title": {"fr": "Compétences professionnelles", "en": "Professional & Interpersonal Skills"}, "soft_subtitle": {"fr": "Compétences mobilisées dans les projets, le travail en équipe et la conduite d’un projet informatique.", "en": "Skills used in projects, teamwork and the management of IT projects."}, "communication_title": {"fr": "Communication & travail en équipe", "en": "Communication & Teamwork"}, "communication_text": {"fr": "Communiquer clairement, écouter les besoins, partager les informations et travailler efficacement au sein d’une équipe informatique.", "en": "Communicate clearly, understand needs, share information and work effectively within an IT team."}, "project_title": {"fr": "Conduite de projet", "en": "Project Management"}, "project_text": {"fr": "Identifier les besoins, partir des exigences, organiser les étapes du projet et aller jusqu’à la réalisation d’une application complète.", "en": "Identify needs, work from requirements, organise project stages and take a project through to the delivery of a complete application."}, "si_title": {"fr": "Systèmes d’information", "en": "Information Systems"}, "si_text": {"fr": "Participer à la conception et à la mise en œuvre d’un système d’information en tenant compte des besoins métiers et des contraintes techniques.", "en": "Contribute to the design and implementation of an information system while considering business needs and technical constraints."}, "role_title": {"fr": "Positionnement dans une équipe", "en": "Role Within a Team"}, "role_text": {"fr": "Situer son rôle et ses missions au sein d’une équipe informatique, collaborer avec les différents profils et contribuer aux objectifs communs.", "en": "Understand your role and responsibilities within an IT team, collaborate with different profiles and contribute to shared objectives."}, "db_title": {"fr": "Optimisation des données", "en": "Data & Database Optimisation"}, "db_text": {"fr": "Concevoir, structurer et optimiser une base de données afin d’améliorer la cohérence, les performances et l’exploitation des données.", "en": "Design, structure and optimise databases to improve data consistency, performance and usability."}, "analysis_title": {"fr": "Analyse & compréhension des besoins", "en": "Requirements Analysis"}, "analysis_text": {"fr": "Analyser une demande, reformuler les besoins, identifier les contraintes et proposer une solution technique adaptée.", "en": "Analyse a request, clarify requirements, identify constraints and propose an appropriate technical solution."}};
-  const languageToggle = document.getElementById('language-toggle');
-
-  function applyProfessionalTranslations() {
-    const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
-    document.querySelectorAll('[data-pro-i18n]').forEach((el) => {
-      const item = proTranslations[el.dataset.proI18n];
-      if (item) el.textContent = item[lang];
-    });
-  }
-
-  // Applique la langue déjà enregistrée au chargement
-  applyProfessionalTranslations();
-
-  // Le script principal change d'abord la langue,
-  // puis celui-ci met à jour la nouvelle rubrique.
-  if (languageToggle) {
-    languageToggle.addEventListener('click', () => {
-      setTimeout(applyProfessionalTranslations, 0);
-    });
-  }
-})();
-</script></body>
+</body>
 </html>
