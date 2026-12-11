@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Climat Fitness | Thileepan Edvin</title>
+  <meta name="description" content="Climat Fitness : application mobile écoresponsable, travail en équipe, analyse des besoins et démonstration des interfaces.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/images/favicon.png" type="image/png">
+  <style>
+/* Uniquement les galeries Climat Fitness : style.css reste intact. */
+.cf-gallery-shell { --cf-accent: #167bc3; margin-top: 24px; }
+.cf-profile-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.cf-profile-tabs button { font: inherit; font-size: .9rem; font-weight: 600; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+.cf-profile-tabs button[aria-pressed="true"] { background: var(--cf-accent); border-color: var(--cf-accent); color: #fff; }
+.cf-gallery-shell [hidden], .cf-carousel [hidden] { display: none !important; }
+.cf-profile-panel { margin: 0; }
+.cf-profile-panel h2 { margin: 0 0 10px; }
+.cf-profile-panel > p { margin: 0 0 22px; }
+.cf-carousel { --cf-accent: #167bc3; margin: 12px auto 0; max-width: 580px; }
+.cf-carousel-stage { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: start; gap: 20px; }
+.cf-slides { min-width: 0; }
+.cf-slide { margin: 0; text-align: center; }
+.cf-slide a { display: block; width: fit-content; max-width: 100%; margin: 0 auto; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,.24); cursor: zoom-in; }
+.cf-slide img { display: block; width: auto; height: clamp(280px, 52vh, 480px); max-width: 100%; object-fit: contain; background: #f0f3ee; }
+.cf-arrow { display: grid; place-items: center; width: 44px; height: 44px; margin-top: clamp(118px, calc(26vh - 22px), 218px); border: 1px solid currentColor; border-radius: 50%; color: inherit; background: transparent; cursor: pointer; font-size: 19px; transition: background .15s, color .15s; }
+.cf-arrow:hover { background: var(--cf-accent); color: #fff; border-color: var(--cf-accent); }
+.cf-caption { padding-top: 20px; min-height: 92px; }
+.cf-caption h3 { margin: 0 0 8px; font-size: 1.15rem; }
+.cf-caption p { font-size: .95rem; line-height: 1.6; margin: 0 auto; max-width: 540px; }
+.cf-carousel-footer { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 4px 0 8px; font-size: .8rem; }
+.cf-counter { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cf-dots { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px; }
+.cf-dots button { display: grid; place-items: center; width: 20px; height: 24px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.cf-dots button::before { content: ''; width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 999px; background: currentColor; opacity: .35; }
+.cf-dots button[aria-current="true"]::before { width: 14px; background: var(--cf-accent); border-color: var(--cf-accent); opacity: 1; }
+.cf-hint { opacity: .7; }
+.cf-carousel button:focus-visible, .cf-profile-tabs button:focus-visible { outline: 2px solid #e4b900; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .cf-carousel-stage { grid-template-columns: 36px minmax(0,1fr) 36px; gap: 6px; }
+  .cf-arrow { width: 36px; height: 36px; margin-top: clamp(105px, calc(21vh - 18px), 162px); }
+  .cf-slide img { height: clamp(245px, 42vh, 360px); }
+  .cf-caption { min-height: 0; padding: 15px 0 8px; }
+  .cf-profile-tabs { gap: 6px; }
+  .cf-profile-tabs button { font-size: .8rem; padding: 8px 11px; }
+}
+@media(prefers-reduced-motion: reduce) { .cf-arrow { transition: none; } }
+
+/* Carrousel fonctionnel BDD : isolé du style général du portfolio. */
+.cf-db-carousel { max-width: 860px; margin: 20px auto 0; }
+.cf-db-carousel .cf-carousel-stage { align-items: center; gap: 14px; }
+.cf-db-carousel .cf-arrow { margin-top: 0; }
+.cf-db-slide { text-align: left; min-height: 300px; padding: 26px; border: 1px solid rgba(127,145,164,.28); border-radius: 18px; }
+.cf-db-slide h3 { margin: 12px 0; font-size: clamp(1.25rem, 3vw, 1.65rem); }
+.cf-db-slide p { margin: 12px 0; line-height: 1.65; overflow-wrap: anywhere; }
+.cf-db-slide .cf-db-number { font-weight: 800; font-size: 1.8rem; color: var(--cf-accent); }
+.cf-db-slide .cf-db-example { border-left: 3px solid #26996b; padding-left: 14px; margin-top: 18px; }
+.cf-db-summary { margin: 24px auto; text-align: center; }
+.cf-db-summary a { display: block; }
+.cf-db-summary img { width: 100%; height: auto; display: block; border-radius: 15px; }
+.cf-db-summary figcaption { margin-top: 10px; font-size: .85rem; opacity: .8; }
+#bdd .text-card + .text-card, #bdd .skills-grid, #rgpd .skills-grid { margin-top: 24px; }
+#bdd .cf-db-intro { margin-top: 24px; }
+@media (max-width: 600px) {
+  .cf-db-carousel .cf-carousel-stage { gap: 5px; }
+  .cf-db-slide { padding: 14px; min-height: 0; }
+  .cf-db-carousel .cf-arrow { width: 32px; height: 32px; }
+  .cf-db-slide h3 { font-size: 1.15rem; }
+  .cf-db-slide .tags { flex-wrap: wrap; }
+}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-container">
+    <a class="logo" href="index.html"><span class="logo-light">THILEEPAN</span> <span class="logo-accent">EDVIN</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Accueil</a><a href="#contexte">Contexte</a><a href="#organisation">Organisation</a><a href="#contribution">Mon rôle</a><a href="#bdd">BDD</a><a href="#interfaces">Interfaces</a><a href="#scenario">Démonstration</a><a href="index.html#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Changer le thème">🌙</button>
+  </div>
+</header>
+<main>
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <p class="section-kicker">Projet universitaire — BUT Informatique 3</p>
+      <h1>Climat Fitness</h1>
+      <p class="section-subtitle">Conception et développement d’une application mobile pour une salle de sport écoresponsable.</p>
+    </div>
+    <img src="assets/images/ClimatFitness/Bannier_Accueil.png" alt="Bannière illustrant le concept Climat Fitness" width="100%">
+    <div class="hero-tags"><span>PostgreSQL</span><span>Python</span><span>Flask</span><span>SQLAlchemy</span><span>Neon</span><span>React Native</span><span>Expo</span><span>Figma</span><span>GitHub</span><span>Jira</span></div>
+    <div class="hero-actions"><a class="btn btn-primary" href="#interfaces">Découvrir l’application</a><a class="btn btn-secondary" href="index.html#projets">Retour aux projets</a></div>
+  </div>
+</section>
+<section class="section section-alt">
+  <div class="container skills-grid">
+    <div class="skill-card"><h3>6 étudiants</h3><p>Une équipe aux compétences complémentaires.</p></div>
+    <div class="skill-card"><h3>2 pôles</h3><p>Bases de données et développement applicatif.</p></div>
+    <div class="skill-card"><h3>53 tables</h3><p>Une base de données relationnelle complète.</p></div>
+    <div class="skill-card"><h3>Sept. — Déc. 2026</h3><p>De l’analyse des besoins à la présentation finale.</p></div>
+  </div>
+</section>
+<section class="section" id="contexte">
+  <div class="container narrow">
+    <div class="section-heading"><p class="section-kicker">01 — Comprendre le besoin</p><h2>Contexte et enjeux du projet</h2></div>
+    <div class="text-card">
+      <p>Dans le cadre de notre troisième année de BUT Informatique à l’IUT de Montreuil, nous avons travaillé en équipe sur Climat Fitness, un projet porté par Yoann Beaunol visant à développer une salle de sport écoresponsable.</p>
+      <p>Le concept repose sur une volonté d’associer activité physique, bien-être et sensibilisation environnementale. L’un des objectifs est notamment de valoriser l’énergie produite grâce à l’utilisation de certains équipements sportifs.</p>
+      <p>Notre mission consistait à concevoir une application mobile iOS et Android destinée à accompagner les futurs adhérents dans leur expérience au sein du club, tout en proposant aux équipes de la salle des outils adaptés à leurs besoins de gestion.</p>
+      <p>Au-delà du développement informatique, ce projet nous demandait de comprendre les enjeux d’une activité réelle, d’identifier les différentes catégories d’utilisateurs et de traduire les attentes du porteur du projet en fonctionnalités cohérentes.</p>
+    </div>
+  </div>
+</section>
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-heading"><p class="section-kicker">Les objectifs de l’application</p><h2>Répondre à des besoins concrets</h2></div>
+    <div class="skills-grid">
+      <div class="skill-card"><h3>Gestion des adhérents</h3><p>Inscription, authentification, comptes, abonnements et avantages associés aux différentes formules.</p></div>
+      <div class="skill-card"><h3>Réservation des activités</h3><p>Planning, réservation des cours, places disponibles et restrictions selon les abonnements.</p></div>
+      <div class="skill-card"><h3>Accompagnement sportif</h3><p>Suivi des adhérents par les coachs, organisation des séances et échanges par messagerie.</p></div>
+      <div class="skill-card"><h3>Gestion administrative</h3><p>Traitement des inscriptions, changements de formule, justificatifs et gels d’abonnement.</p></div>
+      <div class="skill-card"><h3>Accès sécurisé</h3><p>QR Code dynamique et vérification des droits d’accès au club.</p></div>
+      <div class="skill-card"><h3>Impact environnemental</h3><p>Présentation des données énergétiques transmises à l’application afin de sensibiliser les adhérents.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="organisation">
+  <div class="container">
+    <div class="section-heading"><p class="section-kicker">02 — Collaboration</p><h2>Une organisation autour de deux pôles</h2><p class="section-subtitle">Une équipe de six étudiants réunie autour d’un objectif commun.</p></div>
+    <div class="skills-grid">
+      <div class="skill-card"><h3>Pôle bases de données</h3><div class="tags"><span>3 étudiants</span><span>PostgreSQL</span><span>Modélisation</span></div><p>Notre pôle était chargé d’analyser les besoins métier, de concevoir la structure de la base de données et de garantir la cohérence des informations exploitées par l’application.</p><p>Nous devions également anticiper les évolutions du projet et accompagner les développeurs dans l’intégration de nos différentes versions.</p></div>
+      <div class="skill-card"><h3>Pôle développement</h3><div class="tags"><span>3 étudiants</span><span>Frontend</span><span>Backend</span></div><p>Le pôle développement était chargé de réaliser les interfaces mobiles, le backend, les API et l’intégration des fonctionnalités.</p><p>Son travail consistait à transformer les besoins identifiés et les données structurées en une application utilisable par les différents profils.</p></div>
+    </div>
+    <div class="text-card"><h3>Une communication régulière entre les deux pôles</h3><p>La réussite du projet dépendait directement de notre capacité à travailler ensemble. Une base de données mal adaptée pouvait ralentir le développement, tandis qu’une fonctionnalité insuffisamment définie pouvait entraîner des modifications importantes de notre modèle.</p><p>Nous échangions chaque semaine sur l’avancement des tâches, les difficultés rencontrées et les besoins de chacun. Toutes les deux semaines, nous réalisions un point plus global afin de maintenir une vision commune et de réajuster nos priorités.</p><p>Jira nous permettait de suivre les tâches, tandis que GitHub facilitait la collaboration autour du code et des différentes versions du projet.</p></div>
+  </div>
+</section>
+<!-- Chronologie volontairement remplacée par une synthèse courte. -->
+<section class="section section-alt" id="demarche">
+  <div class="container narrow">
+    <div class="section-heading"><p class="section-kicker">03 — Notre démarche</p><h2>Du besoin à la réalisation</h2></div>
+    <div class="text-card">
+      <p>Nous avons commencé par analyser le cahier des charges, échanger avec le porteur du projet et prendre des notes pour construire une compréhension commune des besoins. Les maquettes Figma, réalisées en équipe, ont ensuite été présentées et ajustées à partir de ses retours favorables.</p>
+      <p>Le travail s’est poursuivi par des échanges réguliers entre les deux pôles, la clarification des règles métier, les livraisons intermédiaires et les tests. Après la présentation de l’alpha, nous avons intégré les derniers ajustements avant la démonstration finale du 8 décembre.</p>
+    </div>
+  </div>
+</section>
+<section class="section" id="contribution">
+  <div class="container narrow">
+    <div class="section-heading"><p class="section-kicker">04 — Mon implication personnelle</p><h2>Prendre des initiatives et accompagner mon équipe</h2></div>
+    <div class="text-card"><h3>Structurer notre démarche</h3><p>Au sein du pôle bases de données, j’ai naturellement pris les devants dans l’organisation de notre travail. Face à un projet comportant de nombreuses fonctionnalités et des exigences évolutives, je souhaitais que nous conservions une direction claire.</p><p>J’ai contribué à structurer les différentes étapes de notre travail, à identifier les priorités et à maintenir une bonne communication avec le pôle développement. Une attention particulière était portée à la prise de notes, à la conservation des décisions et à la compréhension commune des besoins avant d’engager des modifications techniques.</p></div>
+    <div class="text-card"><h3>Un leadership fondé sur l’écoute</h3><p>Pour moi, prendre les devants ne signifie pas imposer mes décisions aux autres membres de l’équipe. J’accorde une réelle importance à l’écoute, à la communication et à la compréhension des différents points de vue.</p><p>Lorsqu’une solution était proposée, nous prenions le temps d’en discuter, d’identifier ses avantages et ses inconvénients, puis de retenir l’approche la plus adaptée aux besoins du projet. Mon objectif était que chacun puisse exprimer ses idées, participer aux décisions et comprendre les conséquences de nos choix.</p></div>
+    <div class="text-card"><h3>Assumer les opérations les plus sensibles</h3><p>J’ai également choisi, de ma propre initiative, de prendre en charge certaines opérations présentant davantage de risques techniques, notamment les migrations de bases de données, les tests d’intégrité et les modifications de structures déjà utilisées par les développeurs.</p><p>Avant chaque intervention importante, je cherchais à anticiper les difficultés et à mettre en place une stratégie permettant de préserver le travail de mes camarades. Cette expérience m’a appris à prendre des responsabilités, à mesurer les risques et à privilégier des solutions réfléchies.</p></div>
+  </div>
+</section>
+<section class="section section-alt" id="bdd">
+  <div class="container">
+    <div class="section-heading">
+      <p class="section-kicker">05 — Architecture et données</p>
+      <h2>Une base de données pensée pour les usages du club</h2>
+      <p class="section-subtitle">PostgreSQL · Modélisation relationnelle · Neon · Tests d’intégrité</p>
+    </div>
+    <div class="text-card">
+      <p>Avec mon pôle, nous avons conçu une base relationnelle évolutive, organisée autour des besoins réels du club. Nous avons séparé les informations selon leur rôle pour limiter les répétitions, préserver la cohérence des données et faciliter le développement de l’application.</p>
+      <div class="skills-grid">
+        <div class="skill-card"><h3>53 tables</h3><p>8 domaines fonctionnels.</p></div>
+        <div class="skill-card"><h3>428 colonnes</h3><p>Structure finale du modèle.</p></div>
+        <div class="skill-card"><h3>83 clés étrangères</h3><p>Relations et intégrité référentielle.</p></div>
+      </div>
+      <h3 class="cf-db-intro">Explorer les 8 domaines fonctionnels</h3>
+      <p>Parcourez les grandes briques de la BDD et découvrez leur utilité dans l’application, sans exposer le schéma SQL complet.</p>
+      <div class="cf-carousel cf-db-carousel" data-carousel role="region" aria-label="Domaines fonctionnels de la base de données" tabindex="0">
+        <div class="cf-carousel-stage">
+          <button class="cf-arrow" type="button" data-prev aria-label="Domaine précédent">&#10094;</button>
+          <div class="cf-slides">
+          <article class="cf-slide cf-db-slide">
+            <div class="cf-db-number">7 tables</div>
+            <h3>Identité et comptes</h3>
+            <div class="tags"><span>Personne</span><span>Compte</span><span>Rôles</span><span>Famille</span></div>
+            <p>Une identité peut être associée à un compte et à des rôles. Nous distinguons les adhérents, les coachs, le personnel et les administrateurs, ainsi que les liens de responsabilité légale.</p>
+            <p class="cf-db-example"><strong>Exemple concret :</strong> Un parent peut consulter les enfants rattachés à son compte, sans leur créer nécessairement un accès personnel.</p>
+          </article>
+          <article class="cf-slide cf-db-slide" hidden>
+            <div class="cf-db-number">13 tables</div>
+            <h3>Offres et abonnements</h3>
+            <div class="tags"><span>Offres</span><span>Tarifs</span><span>Souscriptions</span><span>Avantages</span></div>
+            <p>Nous séparons le catalogue commercial des abonnements réellement souscrits. Les versions d’offres, les tarifs, les promotions et les bénéficiaires sont ainsi identifiés distinctement.</p>
+            <p class="cf-db-example"><strong>Exemple concret :</strong> Une formule peut évoluer sans réécrire les conditions déjà enregistrées pour un adhérent. Le modèle prévoit des périodes de 28 jours.</p>
+          </article>
+          <article class="cf-slide cf-db-slide" hidden>
+            <div class="cf-db-number">7 tables</div>
+            <h3>Cours et réservations</h3>
+            <div class="tags"><span>Activités</span><span>Séances</span><span>Réservations</span><span>Crédits</span></div>
+            <p>Les séances associent une activité, un créneau, une salle et un coach. Les réservations sont reliées aux participants et les règles sont paramétrées selon les offres.</p>
+            <p class="cf-db-example"><strong>Exemple concret :</strong> Le backend contrôle les droits, la capacité et les quotas hebdomadaires : 6, 14 ou 21 réservations selon la formule retenue.</p>
+          </article>
+          <article class="cf-slide cf-db-slide" hidden>
+            <div class="cf-db-number">2 tables</div>
+            <h3>Accès à la salle</h3>
+            <div class="tags"><span>Jetons temporaires</span><span>Historique des passages</span></div>
+            <p>Le modèle distingue le jeton d’accès temporaire et le résultat d’un contrôle à l’entrée du club.</p>
+            <p class="cf-db-example"><strong>Exemple concret :</strong> Le QR code peut être renouvelé ; les droits d’accès doivent être vérifiés par le service applicatif. Le lecteur physique reste hors de la validation présentée.</p>
+          </article>
+          <article class="cf-slide cf-db-slide" hidden>
+            <div class="cf-db-number">5 tables</div>
+            <h3>Coaching et suivi</h3>
+            <div class="tags"><span>Coachs</span><span>Suivis</span><span>Messages</span><span>Objectifs</span></div>
+            <p>Un suivi relie un coach à un adhérent. Les messages sont rattachés à ce suivi et à leur expéditeur. Le modèle prévoit également des objectifs et activités personnelles.</p>
+            <p class="cf-db-example"><strong>Exemple concret :</strong> Un coach et un adhérent peuvent retrouver leurs échanges dans une conversation autorisée.</p>
+          </article>
+          <article class="cf-slide cf-db-slide" hidden>
+            <div class="cf-db-number">5 tables</div>
+            <h3>Contenus et événements</h3>
+            <div class="tags"><span>Articles</span><span>Recettes</span><span>Vidéos</span><span>Événements</span></div>
+            <p>Les informations communes aux contenus sont séparées des détails propres aux recettes et aux vidéos. Les événements et leurs inscriptions disposent de structures dédiées.</p>
+            <p class="cf-db-example"><strong>Exemple concret :</strong> Les équipes habilitées peuvent préparer et publier des contenus ou organiser des événements pour les adhérents.</p>
+          </article>
+          <article class="cf-slide cf-db-slide" hidden>
+            <div class="cf-db-number">6 tables</div>
+            <h3>Énergie et vie du club</h3>
+            <div class="tags"><span>Mesures</span><span>CO₂</span><span>Machines</span><span>Horaires</span></div>
+            <p>La base prévoit le stockage des mesures énergétiques, des facteurs de conversion, des machines et des horaires du club.</p>
+            <p class="cf-db-example"><strong>Exemple concret :</strong> Une mesure transmise par la salle peut servir à informer les adhérents sur l’énergie produite, sans piloter directement les équipements.</p>
+          </article>
+          <article class="cf-slide cf-db-slide" hidden>
+            <div class="cf-db-number">8 tables</div>
+            <h3>Justificatifs, notifications et audit</h3>
+            <div class="tags"><span>Gels</span><span>Documents privés</span><span>Notifications</span><span>Traçabilité</span></div>
+            <p>Nous séparons les métadonnées des justificatifs de leur contenu chiffré, et conservons les informations nécessaires au traitement des demandes et à la traçabilité.</p>
+            <p class="cf-db-example"><strong>Exemple concret :</strong> Une demande de gel peut être examinée par un administrateur. Le fichier doit être chiffré par l’application avant son stockage.</p>
+          </article>
+          </div>
+          <button class="cf-arrow" type="button" data-next aria-label="Domaine suivant">&#10095;</button>
+        </div>
+        <div class="cf-carousel-footer">
+          <span class="cf-counter" data-count aria-live="polite">1 / 8</span>
+          <div class="cf-dots" data-dots aria-label="Choisir un domaine"><button type="button" data-go="0" aria-label="Domaine 1 : Identité et comptes" aria-current="true"></button><button type="button" data-go="1" aria-label="Domaine 2 : Offres et abonnements" aria-current="false"></button><button type="button" data-go="2" aria-label="Domaine 3 : Cours et réservations" aria-current="false"></button><button type="button" data-go="3" aria-label="Domaine 4 : Accès à la salle" aria-current="false"></button><button type="button" data-go="4" aria-label="Domaine 5 : Coaching et suivi" aria-current="false"></button><button type="button" data-go="5" aria-label="Domaine 6 : Contenus et événements" aria-current="false"></button><button type="button" data-go="6" aria-label="Domaine 7 : Énergie et vie du club" aria-current="false"></button><button type="button" data-go="7" aria-label="Domaine 8 : Justificatifs, notifications et audit" aria-current="false"></button></div>
+        </div>
+      </div>
+      <p><strong>BDD et backend :</strong> les clés et contraintes SQL garantissent l’intégrité structurelle. Le backend complète ces garanties en vérifiant les autorisations, les quotas, les délais de réservation et les autres règles dépendant du contexte utilisateur.</p>
+    </div>
+    <div class="text-card">
+      <h3>Évolution du modèle et stratégie de migration sur Neon</h3>
+      <p>La base utilisée par les développeurs a évolué de 44 à 52, puis à 53 tables. J’ai volontairement pris en charge les migrations PostgreSQL, afin d’intégrer les nouvelles exigences sans perturber le travail du pôle DEV.</p>
+      <figure class="cf-db-summary">
+        <a href="assets/images/ClimatFitness/Synthese_Neon.png" target="_blank" rel="noopener" aria-label="Agrandir la synthèse de la base de données">
+          <img src="assets/images/ClimatFitness/Synthese_Neon.png" alt="Synthèse illustrative : V3 à 44 tables, V4 à 52 tables, V4 Finale à 53 tables ; migrations sur branches isolées Neon et validation PostgreSQL." loading="lazy" width="1648" height="928">
+        </a>
+        <figcaption>Synthèse illustrative de l’architecture et de la stratégie de migration sur Neon.</figcaption>
+      </figure>
+      <p>Ma démarche : tester les scripts en local, contrôler l’état de la base, créer une branche dédiée, appliquer la migration, comparer les données et transmettre la version validée aux développeurs. L’ancienne V4 a été conservée comme solution de repli, sans modifier la branche de production lors de la dernière migration.</p>
+      <div class="skills-grid">
+        <div class="skill-card"><h3>87 assertions SQL</h3><p>Réussies lors des tests locaux de la V4.</p></div>
+        <div class="skill-card"><h3>9 contrôles ciblés</h3><p>Réussis pour les dernières évolutions.</p></div>
+        <div class="skill-card"><h3>559 lignes conservées</h3><p>Vérifiées lors de la migration finale du 7 décembre.</p></div>
+        <div class="skill-card"><h3>Installation à neuf</h3><p>Script final validé sur PostgreSQL vide.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="rgpd">
+  <div class="container">
+    <div class="section-heading"><p class="section-kicker">06 — Sécurité et confidentialité</p><h2>Protection des données et prise en compte du RGPD</h2></div>
+    <div class="text-card">
+      <p>Dès la conception, nous avons pris en compte la confidentialité des données personnelles et la séparation des responsabilités entre utilisateurs. Notre modèle prévoit des mécanismes de sécurité et de traçabilité, complétés par les contrôles du backend.</p>
+      <div class="skills-grid">
+        <div class="skill-card"><h3>Identité et droits d’accès</h3><p>Rôles distincts, mots de passe hachés, gestion des sessions et opérations réservées aux profils habilités.</p></div>
+        <div class="skill-card"><h3>Consentements</h3><p>Conservation des choix de communication et des préférences de notification.</p></div>
+        <div class="skill-card"><h3>Justificatifs sensibles</h3><p>Stockage séparé des métadonnées et du contenu chiffré, sans conserver la clé de chiffrement dans la base.</p></div>
+        <div class="skill-card"><h3>Traçabilité</h3><p>Historique des réservations, décisions administratives, journal d’audit et contrôles d’accès par jeton temporaire.</p></div>
+      </div>
+      <p><strong>Limites :</strong> ces choix contribuent à la protection des données mais ne constituent pas une certification de conformité au RGPD. Les fonctionnalités d’export et de suppression des données personnelles restent indisponibles dans la version de démonstration.</p>
+    </div>
+  </div>
+</section>
+<section class="section section-alt" id="interfaces">
+  <div class="container">
+    <div class="section-heading"><p class="section-kicker">07 — Réalisation applicative</p><h2>Une application adaptée à plusieurs profils</h2><p class="section-subtitle">Explorez les interfaces de notre version de démonstration en sélectionnant un profil, puis en parcourant les captures.</p></div>
+    <div class="text-card cf-gallery-shell" data-profile-gallery>
+      <div class="cf-profile-tabs" role="group" aria-label="Choisir un profil utilisateur">
+        <button type="button" data-profile="0" aria-controls="cf-panel-0" aria-pressed="true">Visiteur</button>
+        <button type="button" data-profile="1" aria-controls="cf-panel-1" aria-pressed="false">Adhérent</button>
+        <button type="button" data-profile="2" aria-controls="cf-panel-2" aria-pressed="false">Famille · Baby Gym</button>
+        <button type="button" data-profile="3" aria-controls="cf-panel-3" aria-pressed="false">Coach</button>
+        <button type="button" data-profile="4" aria-controls="cf-panel-4" aria-pressed="false">Administrateur</button>
+        <button type="button" data-profile="5" aria-controls="cf-panel-5" aria-pressed="false">Personnel</button>
+        <button type="button" data-profile="6" aria-controls="cf-panel-6" aria-pressed="false">Compte et sécurité</button>
+      </div>
+      <article class="cf-profile-panel" id="cf-panel-0" data-profile-panel="0">
+        <h2>Espace visiteur et inscription</h2>
+        <p>L’espace visiteur permet de découvrir le concept Climat Fitness, les activités proposées et les informations générales du club avant de s’engager. Il donne également accès aux parcours de création de compte et de préinscription.</p>
+<div class="cf-carousel" data-carousel role="region" aria-label="Espace visiteur et inscription" tabindex="0">
+  <div class="cf-carousel-stage">
+    <button class="cf-arrow" type="button" data-prev aria-label="Capture précédente">&#10094;</button>
+    <div class="cf-slides">
+      <figure class="cf-slide">
+        <a href="assets/images/ClimatFitness/01_Visiteur_et_inscription/01_Accueil_public.webp" target="_blank" rel="noopener" aria-label="Agrandir : Accueil public">
+          <img src="assets/images/ClimatFitness/01_Visiteur_et_inscription/01_Accueil_public.webp" alt="Accueil public" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Accueil public</h3>
+          <p>Découvrir le club et accéder aux parcours de préinscription ou de connexion.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/01_Visiteur_et_inscription/02_Decouvrir_le_club.webp" target="_blank" rel="noopener" aria-label="Agrandir : Découverte du club">
+          <img src="assets/images/ClimatFitness/01_Visiteur_et_inscription/02_Decouvrir_le_club.webp" alt="Découverte du club" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Découverte du club</h3>
+          <p>Consulter les horaires, les activités, les coachs et les engagements du club.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/01_Visiteur_et_inscription/03_Profil_visiteur_et_preinscription.webp" target="_blank" rel="noopener" aria-label="Agrandir : Profil visiteur">
+          <img src="assets/images/ClimatFitness/01_Visiteur_et_inscription/03_Profil_visiteur_et_preinscription.webp" alt="Profil visiteur" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Profil visiteur</h3>
+          <p>Accéder aux informations publiques et commencer une préinscription.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/01_Visiteur_et_inscription/04_Creation_compte_et_validite_mot_de_passe.webp" target="_blank" rel="noopener" aria-label="Agrandir : Création de compte">
+          <img src="assets/images/ClimatFitness/01_Visiteur_et_inscription/04_Creation_compte_et_validite_mot_de_passe.webp" alt="Création de compte" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Création de compte</h3>
+          <p>Le formulaire indique les critères de validité du mot de passe.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <button class="cf-arrow" type="button" data-next aria-label="Capture suivante">&#10095;</button>
+  </div>
+  <div class="cf-carousel-footer">
+    <span class="cf-counter" data-count aria-live="polite">1 / 4</span>
+    <div class="cf-dots" data-dots aria-label="Choisir une capture">
+      <button type="button" data-go="0" aria-label="Capture 1" aria-current="true"></button>
+      <button type="button" data-go="1" aria-label="Capture 2" aria-current="false"></button>
+      <button type="button" data-go="2" aria-label="Capture 3" aria-current="false"></button>
+      <button type="button" data-go="3" aria-label="Capture 4" aria-current="false"></button>
+    </div>
+    <span class="cf-hint">Cliquer pour agrandir</span>
+  </div>
+</div>
+      </article>
+      <article class="cf-profile-panel" id="cf-panel-1" data-profile-panel="1" hidden>
+        <h2>Espace adhérent</h2>
+        <p>L’interface adhérent centralise les fonctionnalités utiles à la vie quotidienne du club : accès sécurisé, abonnement, avantages, réservation des activités et consultation des événements. Les droits et avantages varient selon la formule. Les captures présentent un abonnement Gaïa.</p>
+<div class="cf-carousel" data-carousel role="region" aria-label="Espace adhérent" tabindex="0">
+  <div class="cf-carousel-stage">
+    <button class="cf-arrow" type="button" data-prev aria-label="Capture précédente">&#10094;</button>
+    <div class="cf-slides">
+      <figure class="cf-slide">
+        <a href="assets/images/ClimatFitness/04_Adherent_Gaia_et_famille/01_Accueil_adherent_Gaia.webp" target="_blank" rel="noopener" aria-label="Agrandir : Accueil personnalisé">
+          <img src="assets/images/ClimatFitness/04_Adherent_Gaia_et_famille/01_Accueil_adherent_Gaia.webp" alt="Accueil personnalisé" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Accueil personnalisé</h3>
+          <p>Le membre retrouve son pass, les cours disponibles et les prochains événements.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/04_Adherent_Gaia_et_famille/02_Pass_QR_code_dynamique.webp" target="_blank" rel="noopener" aria-label="Agrandir : Pass QR Code dynamique">
+          <img src="assets/images/ClimatFitness/04_Adherent_Gaia_et_famille/02_Pass_QR_code_dynamique.webp" alt="Pass QR Code dynamique" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Pass QR Code dynamique</h3>
+          <p>Le code temporaire est renouvelé automatiquement pour le contrôle d’accès.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/04_Adherent_Gaia_et_famille/03_Profil_abonnement_Gaia_et_avantages.webp" target="_blank" rel="noopener" aria-label="Agrandir : Abonnement et avantages">
+          <img src="assets/images/ClimatFitness/04_Adherent_Gaia_et_famille/03_Profil_abonnement_Gaia_et_avantages.webp" alt="Abonnement et avantages" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Abonnement et avantages</h3>
+          <p>Consultation de la formule active, de la durée d’engagement et des avantages.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/04_Adherent_Gaia_et_famille/04_Planning_des_cours_par_jour.webp" target="_blank" rel="noopener" aria-label="Agrandir : Planning des activités">
+          <img src="assets/images/ClimatFitness/04_Adherent_Gaia_et_famille/04_Planning_des_cours_par_jour.webp" alt="Planning des activités" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Planning des activités</h3>
+          <p>Consulter les séances par date ou dans la vue générale.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/04_Adherent_Gaia_et_famille/05_Agenda_evenements_du_club.webp" target="_blank" rel="noopener" aria-label="Agrandir : Agenda des événements">
+          <img src="assets/images/ClimatFitness/04_Adherent_Gaia_et_famille/05_Agenda_evenements_du_club.webp" alt="Agenda des événements" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Agenda des événements</h3>
+          <p>Découvrir les prochains événements du club.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/04_Adherent_Gaia_et_famille/08_Historique_des_reservations.webp" target="_blank" rel="noopener" aria-label="Agrandir : Historique des réservations">
+          <img src="assets/images/ClimatFitness/04_Adherent_Gaia_et_famille/08_Historique_des_reservations.webp" alt="Historique des réservations" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Historique des réservations</h3>
+          <p>Retrouver les séances passées, à venir ou annulées.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <button class="cf-arrow" type="button" data-next aria-label="Capture suivante">&#10095;</button>
+  </div>
+  <div class="cf-carousel-footer">
+    <span class="cf-counter" data-count aria-live="polite">1 / 6</span>
+    <div class="cf-dots" data-dots aria-label="Choisir une capture">
+      <button type="button" data-go="0" aria-label="Capture 1" aria-current="true"></button>
+      <button type="button" data-go="1" aria-label="Capture 2" aria-current="false"></button>
+      <button type="button" data-go="2" aria-label="Capture 3" aria-current="false"></button>
+      <button type="button" data-go="3" aria-label="Capture 4" aria-current="false"></button>
+      <button type="button" data-go="4" aria-label="Capture 5" aria-current="false"></button>
+      <button type="button" data-go="5" aria-label="Capture 6" aria-current="false"></button>
+    </div>
+    <span class="cf-hint">Cliquer pour agrandir</span>
+  </div>
+</div>
+      </article>
+      <article class="cf-profile-panel" id="cf-panel-2" data-profile-panel="2" hidden>
+        <h2>Espace famille et Baby Gym</h2>
+        <p>L’application prend également en compte les besoins des familles. Un parent peut consulter les enfants déjà associés à son compte, accéder à leur fiche et retrouver leurs réservations Baby Gym.</p>
+<div class="cf-carousel" data-carousel role="region" aria-label="Espace famille et Baby Gym" tabindex="0">
+  <div class="cf-carousel-stage">
+    <button class="cf-arrow" type="button" data-prev aria-label="Capture précédente">&#10094;</button>
+    <div class="cf-slides">
+      <figure class="cf-slide">
+        <a href="assets/images/ClimatFitness/04_Adherent_Gaia_et_famille/06_Liste_des_enfants.webp" target="_blank" rel="noopener" aria-label="Agrandir : Mes enfants">
+          <img src="assets/images/ClimatFitness/04_Adherent_Gaia_et_famille/06_Liste_des_enfants.webp" alt="Mes enfants" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Mes enfants</h3>
+          <p>Liste des enfants associés au compte du parent.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/04_Adherent_Gaia_et_famille/07_Fiche_enfant_et_reservations_Baby_Gym.webp" target="_blank" rel="noopener" aria-label="Agrandir : Fiche enfant et Baby Gym">
+          <img src="assets/images/ClimatFitness/04_Adherent_Gaia_et_famille/07_Fiche_enfant_et_reservations_Baby_Gym.webp" alt="Fiche enfant et Baby Gym" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Fiche enfant et Baby Gym</h3>
+          <p>Consultation de la fiche de l’enfant et de ses réservations confirmées.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <button class="cf-arrow" type="button" data-next aria-label="Capture suivante">&#10095;</button>
+  </div>
+  <div class="cf-carousel-footer">
+    <span class="cf-counter" data-count aria-live="polite">1 / 2</span>
+    <div class="cf-dots" data-dots aria-label="Choisir une capture">
+      <button type="button" data-go="0" aria-label="Capture 1" aria-current="true"></button>
+      <button type="button" data-go="1" aria-label="Capture 2" aria-current="false"></button>
+    </div>
+    <span class="cf-hint">Cliquer pour agrandir</span>
+  </div>
+</div>
+      </article>
+      <article class="cf-profile-panel" id="cf-panel-3" data-profile-panel="3" hidden>
+        <h2>Espace coach</h2>
+        <p>Les coachs disposent d’un espace dédié à la gestion de leur planning, à la création des séances et au suivi des adhérents. Ils peuvent consulter leurs participants, transmettre des annonces concernant une séance et échanger individuellement avec les adhérents disposant d’un suivi actif.</p>
+<div class="cf-carousel" data-carousel role="region" aria-label="Espace coach" tabindex="0">
+  <div class="cf-carousel-stage">
+    <button class="cf-arrow" type="button" data-prev aria-label="Capture précédente">&#10094;</button>
+    <div class="cf-slides">
+      <figure class="cf-slide">
+        <a href="assets/images/ClimatFitness/05_Coach/01_Accueil_espace_coach.webp" target="_blank" rel="noopener" aria-label="Agrandir : Accueil coach">
+          <img src="assets/images/ClimatFitness/05_Coach/01_Accueil_espace_coach.webp" alt="Accueil coach" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Accueil coach</h3>
+          <p>Accès direct au planning et à la messagerie de suivi.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/05_Coach/02_Planning_des_seances_a_venir.webp" target="_blank" rel="noopener" aria-label="Agrandir : Planning des séances">
+          <img src="assets/images/ClimatFitness/05_Coach/02_Planning_des_seances_a_venir.webp" alt="Planning des séances" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Planning des séances</h3>
+          <p>Consulter les cours à venir et passés, les inscrits et les places restantes.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/05_Coach/03_Profil_coach.webp" target="_blank" rel="noopener" aria-label="Agrandir : Profil coach">
+          <img src="assets/images/ClimatFitness/05_Coach/03_Profil_coach.webp" alt="Profil coach" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Profil coach</h3>
+          <p>Accès aux fonctions associées au rôle de coach.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/05_Coach/04_Liste_des_conversations_de_suivi.webp" target="_blank" rel="noopener" aria-label="Agrandir : Liste des conversations">
+          <img src="assets/images/ClimatFitness/05_Coach/04_Liste_des_conversations_de_suivi.webp" alt="Liste des conversations" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Liste des conversations</h3>
+          <p>Retrouver les suivis actifs et les derniers messages.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/05_Coach/05_Conversation_privee_avec_adherent.webp" target="_blank" rel="noopener" aria-label="Agrandir : Conversation avec un adhérent">
+          <img src="assets/images/ClimatFitness/05_Coach/05_Conversation_privee_avec_adherent.webp" alt="Conversation avec un adhérent" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Conversation avec un adhérent</h3>
+          <p>Échanger des messages dans le cadre d’un suivi actif.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <button class="cf-arrow" type="button" data-next aria-label="Capture suivante">&#10095;</button>
+  </div>
+  <div class="cf-carousel-footer">
+    <span class="cf-counter" data-count aria-live="polite">1 / 5</span>
+    <div class="cf-dots" data-dots aria-label="Choisir une capture">
+      <button type="button" data-go="0" aria-label="Capture 1" aria-current="true"></button>
+      <button type="button" data-go="1" aria-label="Capture 2" aria-current="false"></button>
+      <button type="button" data-go="2" aria-label="Capture 3" aria-current="false"></button>
+      <button type="button" data-go="3" aria-label="Capture 4" aria-current="false"></button>
+      <button type="button" data-go="4" aria-label="Capture 5" aria-current="false"></button>
+    </div>
+    <span class="cf-hint">Cliquer pour agrandir</span>
+  </div>
+</div>
+      </article>
+      <article class="cf-profile-panel" id="cf-panel-4" data-profile-panel="4" hidden>
+        <h2>Espace administrateur</h2>
+        <p>L’administrateur dispose d’une interface de pilotage regroupant les principales actions nécessaires au fonctionnement du club. Il peut traiter les demandes d’inscription, consulter leur historique, gérer les demandes de gel d’abonnement et intervenir sur les contenus, les événements et les données énergétiques.</p>
+<div class="cf-carousel" data-carousel role="region" aria-label="Espace administrateur" tabindex="0">
+  <div class="cf-carousel-stage">
+    <button class="cf-arrow" type="button" data-prev aria-label="Capture précédente">&#10094;</button>
+    <div class="cf-slides">
+      <figure class="cf-slide">
+        <a href="assets/images/ClimatFitness/02_Administrateur/01_Tableau_de_bord_pilotage.webp" target="_blank" rel="noopener" aria-label="Agrandir : Tableau de bord">
+          <img src="assets/images/ClimatFitness/02_Administrateur/01_Tableau_de_bord_pilotage.webp" alt="Tableau de bord" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Tableau de bord</h3>
+          <p>Vue d’ensemble des actions à traiter, des événements et de l’énergie.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/02_Administrateur/02_Demandes_en_attente.webp" target="_blank" rel="noopener" aria-label="Agrandir : Demandes en attente">
+          <img src="assets/images/ClimatFitness/02_Administrateur/02_Demandes_en_attente.webp" alt="Demandes en attente" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Demandes en attente</h3>
+          <p>Consulter les préinscriptions et changements de formule en attente.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/02_Administrateur/03_Historique_toutes_les_demandes.webp" target="_blank" rel="noopener" aria-label="Agrandir : Historique des décisions">
+          <img src="assets/images/ClimatFitness/02_Administrateur/03_Historique_toutes_les_demandes.webp" alt="Historique des décisions" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Historique des décisions</h3>
+          <p>Retrouver les demandes acceptées, refusées ou en attente.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/02_Administrateur/04_Detail_preinscription_refusee.webp" target="_blank" rel="noopener" aria-label="Agrandir : Détail d’une décision">
+          <img src="assets/images/ClimatFitness/02_Administrateur/04_Detail_preinscription_refusee.webp" alt="Détail d’une décision" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Détail d’une décision</h3>
+          <p>Consulter la formule demandée, la date et le motif d’un refus.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/02_Administrateur/05_Traitement_demande_gel_abonnement.webp" target="_blank" rel="noopener" aria-label="Agrandir : Gel d’abonnement">
+          <img src="assets/images/ClimatFitness/02_Administrateur/05_Traitement_demande_gel_abonnement.webp" alt="Gel d’abonnement" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Gel d’abonnement</h3>
+          <p>Traiter une demande de gel avec son justificatif.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/02_Administrateur/06_Saisie_mesure_energie.webp" target="_blank" rel="noopener" aria-label="Agrandir : Données énergétiques">
+          <img src="assets/images/ClimatFitness/02_Administrateur/06_Saisie_mesure_energie.webp" alt="Données énergétiques" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Données énergétiques</h3>
+          <p>Saisir une mesure journalière de production énergétique.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/02_Administrateur/07_Gestion_contenus_et_evenements.webp" target="_blank" rel="noopener" aria-label="Agrandir : Contenus et événements">
+          <img src="assets/images/ClimatFitness/02_Administrateur/07_Gestion_contenus_et_evenements.webp" alt="Contenus et événements" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Contenus et événements</h3>
+          <p>Accéder aux actualités, recettes, validations et événements.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <button class="cf-arrow" type="button" data-next aria-label="Capture suivante">&#10095;</button>
+  </div>
+  <div class="cf-carousel-footer">
+    <span class="cf-counter" data-count aria-live="polite">1 / 7</span>
+    <div class="cf-dots" data-dots aria-label="Choisir une capture">
+      <button type="button" data-go="0" aria-label="Capture 1" aria-current="true"></button>
+      <button type="button" data-go="1" aria-label="Capture 2" aria-current="false"></button>
+      <button type="button" data-go="2" aria-label="Capture 3" aria-current="false"></button>
+      <button type="button" data-go="3" aria-label="Capture 4" aria-current="false"></button>
+      <button type="button" data-go="4" aria-label="Capture 5" aria-current="false"></button>
+      <button type="button" data-go="5" aria-label="Capture 6" aria-current="false"></button>
+      <button type="button" data-go="6" aria-label="Capture 7" aria-current="false"></button>
+    </div>
+    <span class="cf-hint">Cliquer pour agrandir</span>
+  </div>
+</div>
+      </article>
+      <article class="cf-profile-panel" id="cf-panel-5" data-profile-panel="5" hidden>
+        <h2>Espace personnel et droits d’accès</h2>
+        <p>Le personnel dispose d’une interface proche de celle de l’administrateur pour les opérations courantes du club. Certaines décisions sensibles restent cependant réservées à l’administrateur, notamment la validation des demandes de gel d’abonnement.</p>
+<div class="cf-carousel" data-carousel role="region" aria-label="Espace personnel et droits d’accès" tabindex="0">
+  <div class="cf-carousel-stage">
+    <button class="cf-arrow" type="button" data-prev aria-label="Capture précédente">&#10094;</button>
+    <div class="cf-slides">
+      <figure class="cf-slide">
+        <a href="assets/images/ClimatFitness/02_Administrateur/08_Profil_administrateur.webp" target="_blank" rel="noopener" aria-label="Agrandir : Profil administrateur">
+          <img src="assets/images/ClimatFitness/02_Administrateur/08_Profil_administrateur.webp" alt="Profil administrateur" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Profil administrateur</h3>
+          <p>Le profil administratif donne accès au traitement des gels.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/03_Personnel/01_Profil_personnel_du_club.webp" target="_blank" rel="noopener" aria-label="Agrandir : Profil du personnel">
+          <img src="assets/images/ClimatFitness/03_Personnel/01_Profil_personnel_du_club.webp" alt="Profil du personnel" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Profil du personnel</h3>
+          <p>Le profil du personnel ne propose pas cette action de validation.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <button class="cf-arrow" type="button" data-next aria-label="Capture suivante">&#10095;</button>
+  </div>
+  <div class="cf-carousel-footer">
+    <span class="cf-counter" data-count aria-live="polite">1 / 2</span>
+    <div class="cf-dots" data-dots aria-label="Choisir une capture">
+      <button type="button" data-go="0" aria-label="Capture 1" aria-current="true"></button>
+      <button type="button" data-go="1" aria-label="Capture 2" aria-current="false"></button>
+    </div>
+    <span class="cf-hint">Cliquer pour agrandir</span>
+  </div>
+</div>
+      </article>
+      <article class="cf-profile-panel" id="cf-panel-6" data-profile-panel="6" hidden>
+        <h2>Gestion du compte et confidentialité</h2>
+        <p>L’application prévoit des espaces permettant de consulter les informations personnelles et de gérer les consentements et les sessions actives. Les fonctionnalités non disponibles dans la version de démonstration sont signalées dans l’interface.</p>
+<div class="cf-carousel" data-carousel role="region" aria-label="Gestion du compte et confidentialité" tabindex="0">
+  <div class="cf-carousel-stage">
+    <button class="cf-arrow" type="button" data-prev aria-label="Capture précédente">&#10094;</button>
+    <div class="cf-slides">
+      <figure class="cf-slide">
+        <a href="assets/images/ClimatFitness/02_Administrateur/09_Informations_personnelles.webp" target="_blank" rel="noopener" aria-label="Agrandir : Informations personnelles">
+          <img src="assets/images/ClimatFitness/02_Administrateur/09_Informations_personnelles.webp" alt="Informations personnelles" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Informations personnelles</h3>
+          <p>Consulter les informations du compte et accéder à leur modification.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/02_Administrateur/10_Securite_consentements_et_sessions.webp" target="_blank" rel="noopener" aria-label="Agrandir : Sécurité et confidentialité">
+          <img src="assets/images/ClimatFitness/02_Administrateur/10_Securite_consentements_et_sessions.webp" alt="Sécurité et confidentialité" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Sécurité et confidentialité</h3>
+          <p>Gérer les communications facultatives et les sessions actives.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/02_Administrateur/11_Aide_et_informations.webp" target="_blank" rel="noopener" aria-label="Agrandir : Aide et informations">
+          <img src="assets/images/ClimatFitness/02_Administrateur/11_Aide_et_informations.webp" alt="Aide et informations" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Aide et informations</h3>
+          <p>Retrouver les rubriques d’aide, de contact et d’informations légales.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <button class="cf-arrow" type="button" data-next aria-label="Capture suivante">&#10095;</button>
+  </div>
+  <div class="cf-carousel-footer">
+    <span class="cf-counter" data-count aria-live="polite">1 / 3</span>
+    <div class="cf-dots" data-dots aria-label="Choisir une capture">
+      <button type="button" data-go="0" aria-label="Capture 1" aria-current="true"></button>
+      <button type="button" data-go="1" aria-label="Capture 2" aria-current="false"></button>
+      <button type="button" data-go="2" aria-label="Capture 3" aria-current="false"></button>
+    </div>
+    <span class="cf-hint">Cliquer pour agrandir</span>
+  </div>
+</div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section" id="scenario">
+  <div class="container">
+    <div class="section-heading"><p class="section-kicker">08 — Démonstration fonctionnelle</p><h2>De la création d’un cours à sa réservation</h2><p class="section-subtitle">Un exemple concret illustrant les interactions entre le coach, l’adhérent et les données de l’application.</p></div>
+    <div class="text-card cf-gallery-shell">
+      <p>Ce scénario illustre la création d’une séance de mobilité collective par un coach, puis sa réservation par un adhérent. Il permet d’observer la transmission des informations entre les interfaces et la mise à jour des places disponibles.</p>
+<div class="cf-carousel" data-carousel role="region" aria-label="Scénario de création et de réservation d’un cours" tabindex="0">
+  <div class="cf-carousel-stage">
+    <button class="cf-arrow" type="button" data-prev aria-label="Capture précédente">&#10094;</button>
+    <div class="cf-slides">
+      <figure class="cf-slide">
+        <a href="assets/images/ClimatFitness/06_Scenario_creation_et_reservation_cours/01_Coach_creation_seance_et_choix_salle.webp" target="_blank" rel="noopener" aria-label="Agrandir : Coach · Création de la séance">
+          <img src="assets/images/ClimatFitness/06_Scenario_creation_et_reservation_cours/01_Coach_creation_seance_et_choix_salle.webp" alt="Coach · Création de la séance" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Coach · Création de la séance</h3>
+          <p>Le coach choisit une activité, un créneau, une salle disponible et une capacité de cinq participants.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/06_Scenario_creation_et_reservation_cours/02_Coach_seance_publiee_0_sur_5_inscrits.webp" target="_blank" rel="noopener" aria-label="Agrandir : Coach · Publication du cours">
+          <img src="assets/images/ClimatFitness/06_Scenario_creation_et_reservation_cours/02_Coach_seance_publiee_0_sur_5_inscrits.webp" alt="Coach · Publication du cours" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Coach · Publication du cours</h3>
+          <p>La séance est publiée : aucun inscrit, cinq places restantes.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/06_Scenario_creation_et_reservation_cours/03_Adherent_nouvelle_seance_visible_planning.webp" target="_blank" rel="noopener" aria-label="Agrandir : Adhérent · Consultation du planning">
+          <img src="assets/images/ClimatFitness/06_Scenario_creation_et_reservation_cours/03_Adherent_nouvelle_seance_visible_planning.webp" alt="Adhérent · Consultation du planning" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Adhérent · Consultation du planning</h3>
+          <p>Le nouveau cours apparaît dans le planning de l’adhérent.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/06_Scenario_creation_et_reservation_cours/04_Adherent_detail_seance_5_places_disponibles.webp" target="_blank" rel="noopener" aria-label="Agrandir : Adhérent · Choix de la séance">
+          <img src="assets/images/ClimatFitness/06_Scenario_creation_et_reservation_cours/04_Adherent_detail_seance_5_places_disponibles.webp" alt="Adhérent · Choix de la séance" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Adhérent · Choix de la séance</h3>
+          <p>L’adhérent consulte les horaires, la salle, le coach et les cinq places disponibles.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/06_Scenario_creation_et_reservation_cours/05_Adherent_reservation_confirmee_4_places_restantes.webp" target="_blank" rel="noopener" aria-label="Agrandir : Adhérent · Réservation confirmée">
+          <img src="assets/images/ClimatFitness/06_Scenario_creation_et_reservation_cours/05_Adherent_reservation_confirmee_4_places_restantes.webp" alt="Adhérent · Réservation confirmée" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Adhérent · Réservation confirmée</h3>
+          <p>La réservation est confirmée. Le nombre de places disponibles passe de cinq à quatre.</p>
+        </figcaption>
+      </figure>
+      <figure class="cf-slide" hidden>
+        <a href="assets/images/ClimatFitness/06_Scenario_creation_et_reservation_cours/06_Coach_participant_confirme_et_notification.webp" target="_blank" rel="noopener" aria-label="Agrandir : Coach · Mise à jour des participants">
+          <img src="assets/images/ClimatFitness/06_Scenario_creation_et_reservation_cours/06_Coach_participant_confirme_et_notification.webp" alt="Coach · Mise à jour des participants" loading="lazy" width="340" height="680">
+        </a>
+        <figcaption class="cf-caption" aria-live="polite">
+          <h3>Coach · Mise à jour des participants</h3>
+          <p>Le coach retrouve le participant confirmé et peut envoyer une notification aux inscrits sélectionnés.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <button class="cf-arrow" type="button" data-next aria-label="Capture suivante">&#10095;</button>
+  </div>
+  <div class="cf-carousel-footer">
+    <span class="cf-counter" data-count aria-live="polite">1 / 6</span>
+    <div class="cf-dots" data-dots aria-label="Choisir une capture">
+      <button type="button" data-go="0" aria-label="Capture 1" aria-current="true"></button>
+      <button type="button" data-go="1" aria-label="Capture 2" aria-current="false"></button>
+      <button type="button" data-go="2" aria-label="Capture 3" aria-current="false"></button>
+      <button type="button" data-go="3" aria-label="Capture 4" aria-current="false"></button>
+      <button type="button" data-go="4" aria-label="Capture 5" aria-current="false"></button>
+      <button type="button" data-go="5" aria-label="Capture 6" aria-current="false"></button>
+    </div>
+    <span class="cf-hint">Cliquer pour agrandir</span>
+  </div>
+</div>
+      <p><strong>Résultat :</strong> une séance de cinq places est créée et publiée. Après réservation, quatre places restent disponibles et le coach retrouve l’adhérent dans la liste des participants confirmés. Ce parcours illustre la cohérence entre les interfaces, le backend et la base de données dans notre environnement de démonstration.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="section section-alt" id="competences">
+  <div class="container">
+    <div class="section-heading"><p class="section-kicker">09 — Compétences mobilisées</p><h2>Un projet technique et humain</h2></div>
+    <div class="skills-grid">
+      <div class="skill-card"><h3>Analyse des besoins</h3><p>Comprendre une demande réelle, identifier les informations manquantes et transformer des attentes métier en exigences techniques.</p></div>
+      <div class="skill-card"><h3>Communication professionnelle</h3><p>Échanger avec un porteur de projet, formuler des questions pertinentes et présenter clairement notre avancement.</p></div>
+      <div class="skill-card"><h3>Conduite de projet</h3><p>Structurer les étapes de réalisation, suivre les priorités et adapter notre organisation face aux nouvelles exigences.</p></div>
+      <div class="skill-card"><h3>Leadership et travail en équipe</h3><p>Prendre des initiatives, écouter les propositions, accompagner mes collaborateurs et favoriser des décisions collectives.</p></div>
+      <div class="skill-card"><h3>Gestion des risques techniques</h3><p>Anticiper les conséquences d’une modification, réaliser des vérifications préalables et sécuriser les opérations sensibles.</p></div>
+      <div class="skill-card"><h3>Systèmes d’information</h3><p>Comprendre les interactions entre les utilisateurs, les processus métier, les données et les différents composants d’une application.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="bilan">
+  <div class="container narrow">
+    <div class="section-heading"><p class="section-kicker">10 — Retour d’expérience</p><h2>Ce que je retiens de ce projet</h2></div>
+    <div class="text-card"><p>Climat Fitness représente une expérience importante dans mon parcours universitaire, car ce projet m’a permis de participer à la conception d’un système d’information répondant à des besoins réels.</p><p>Au-delà des compétences techniques, j’ai particulièrement apprécié les échanges avec le porteur du projet, la réflexion collective et la coordination entre les différents membres de l’équipe.</p><p>J’ai compris qu’une réalisation informatique ne repose pas uniquement sur la qualité du code, mais également sur la compréhension des besoins, la communication, l’organisation et la capacité à anticiper les difficultés.</p><p>Cette expérience a renforcé mon intérêt pour les bases de données, le développement backend, les systèmes d’information et la conduite de projets informatiques.</p></div>
+    <div class="hero-actions"><a class="btn btn-primary" href="index.html#projets">Découvrir mes autres projets</a><a class="btn btn-secondary" href="index.html#contact">Me contacter</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer"><div class="container footer-container"><p>© 2026 Thileepan Edvin — Portfolio</p></div></footer>
+<script src="script.js"></script>
+<script>
+// Navigation autonome des galeries : aucune modification de script.js.
+(() => {
+  document.querySelectorAll('[data-carousel]').forEach(carousel => {
+    const slides = [...carousel.querySelectorAll('.cf-slide')];
+    const dots = [...carousel.querySelectorAll('[data-go]')];
+    const counter = carousel.querySelector('[data-count]');
+    let index = 0;
+    function show(i) {
+      index = (i + slides.length) % slides.length;
+      slides.forEach((slide, n) => { slide.hidden = n !== index; });
+      dots.forEach((dot, n) => dot.setAttribute('aria-current', String(n === index)));
+      counter.textContent = `${index + 1} / ${slides.length}`;
+    }
+    carousel.querySelector('[data-prev]').addEventListener('click', () => show(index - 1));
+    carousel.querySelector('[data-next]').addEventListener('click', () => show(index + 1));
+    dots.forEach((dot, n) => dot.addEventListener('click', () => show(n)));
+    carousel.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        show(index + (e.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+    show(0);
+  });
+  document.querySelectorAll('[data-profile-gallery]').forEach(gallery => {
+    const buttons = [...gallery.querySelectorAll('[data-profile]')];
+    const panels = [...gallery.querySelectorAll('[data-profile-panel]')];
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const selected = button.dataset.profile;
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      panels.forEach(panel => { panel.hidden = panel.dataset.profilePanel !== selected; });
+    }));
+  });
+})();
+</script>
+</body>
+</html>
