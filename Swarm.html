@@ -6,7 +6,7 @@
 <title>SWARM — Warehouse Intelligence | Thileepan Edvin</title>
 <meta name="description" content="Étude de cas SWARM : simulation d’entrepôt automatisé, gestion des stocks, navigation A*, benchmarks et pilotage avec Codex.">
 <link href="style.css" rel="stylesheet">
-<link rel="icon" href="assets/images/favicon.png" type="image/png">
+<link rel="icon" href="assets/images/favicon-64.png" type="image/png" sizes="64x64">
 <script>
   try { document.documentElement.dataset.theme = localStorage.getItem("theme") === "light" ? "light" : "dark"; }
   catch { document.documentElement.dataset.theme = "dark"; }
@@ -366,14 +366,14 @@
 </div>
 <div class="case-carousel case-image-carousel swarm-carousel" data-carousel role="region" aria-label="Cycle de commande en huit étapes" data-i18n-label="swarm_order_deck_region" tabindex="0">
 <div class="swarm-steps" role="group" aria-label="Étapes du parcours" data-i18n-label="swarm_order_deck_steps_region">
-<button type="button" data-go="0" aria-label="Capture 1 · Stock initial" data-i18n-label="swarm_order_deck_select_1" aria-current="true"><span aria-hidden="true">1</span><span data-i18n="swarm_order_deck_step_1">Stock initial</span></button>
-<button type="button" data-go="1" aria-label="Capture 2 · Commande" data-i18n-label="swarm_order_deck_select_2" aria-current="false"><span aria-hidden="true">2</span><span data-i18n="swarm_order_deck_step_2">Commande</span></button>
-<button type="button" data-go="2" aria-label="Capture 3 · Réservation" data-i18n-label="swarm_order_deck_select_3" aria-current="false"><span aria-hidden="true">3</span><span data-i18n="swarm_order_deck_step_3">Réservation</span></button>
-<button type="button" data-go="3" aria-label="Capture 4 · Trajet" data-i18n-label="swarm_order_deck_select_4" aria-current="false"><span aria-hidden="true">4</span><span data-i18n="swarm_order_deck_step_4">Trajet</span></button>
-<button type="button" data-go="4" aria-label="Capture 5 · Transport" data-i18n-label="swarm_order_deck_select_5" aria-current="false"><span aria-hidden="true">5</span><span data-i18n="swarm_order_deck_step_5">Transport</span></button>
-<button type="button" data-go="5" aria-label="Capture 6 · Déchargement" data-i18n-label="swarm_order_deck_select_6" aria-current="false"><span aria-hidden="true">6</span><span data-i18n="swarm_order_deck_step_6">Dépôt</span></button>
-<button type="button" data-go="6" aria-label="Capture 7 · Finalisation" data-i18n-label="swarm_order_deck_select_7" aria-current="false"><span aria-hidden="true">7</span><span data-i18n="swarm_order_deck_step_7">Finalisation</span></button>
-<button type="button" data-go="7" aria-label="Capture 8 · Stock final" data-i18n-label="swarm_order_deck_select_8" aria-current="false"><span aria-hidden="true">8</span><span data-i18n="swarm_order_deck_step_8">Stock final</span></button>
+<button type="button" data-go="0" aria-current="true"><span>1</span><span data-i18n="swarm_order_deck_step_1">Stock initial</span></button>
+<button type="button" data-go="1" aria-current="false"><span>2</span><span data-i18n="swarm_order_deck_step_2">Commande</span></button>
+<button type="button" data-go="2" aria-current="false"><span>3</span><span data-i18n="swarm_order_deck_step_3">Réservation</span></button>
+<button type="button" data-go="3" aria-current="false"><span>4</span><span data-i18n="swarm_order_deck_step_4">Trajet</span></button>
+<button type="button" data-go="4" aria-current="false"><span>5</span><span data-i18n="swarm_order_deck_step_5">Transport</span></button>
+<button type="button" data-go="5" aria-current="false"><span>6</span><span data-i18n="swarm_order_deck_step_6">Dépôt</span></button>
+<button type="button" data-go="6" aria-current="false"><span>7</span><span data-i18n="swarm_order_deck_step_7">Finalisation</span></button>
+<button type="button" data-go="7" aria-current="false"><span>8</span><span data-i18n="swarm_order_deck_step_8">Stock final</span></button>
 </div>
 <div class="case-slides">
 <figure class="case-slide" data-slide>

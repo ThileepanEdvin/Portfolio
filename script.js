@@ -63,7 +63,7 @@
 
   function updateSlideStatus(status) {
     const carousel = status.closest("[data-carousel]");
-    const title = carousel.querySelector("[data-slide]:not([hidden]) [data-slide-title]");
+    const title = carousel.querySelector(":is([data-slide], .cf-slide):not([hidden]) [data-slide-title]");
     const count = carousel.querySelector("[data-count]");
     status.textContent = count.textContent + " · " + title.textContent;
   }
@@ -131,6 +131,43 @@
   matchMedia("(max-width: 800px)").addEventListener("change", () => showMenu(false));
   root.setAttribute("data-menu-ready", "");
 
+  const sectionLinks = [...document.querySelectorAll(".main-nav a[href^='#'], .case-contents a[href^='#'], .swarm-local-index a[href^='#']")];
+  function updateSectionLinks() {
+    const section = document.getElementById(location.hash.slice(1));
+    const chapter = section?.closest(".swarm-chapter");
+    for (const link of sectionLinks) {
+      if (section && (link.hash === location.hash ||
+          (chapter && link.closest(".swarm-navigation") && link.hash === "#" + chapter.id))) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+  }
+  if (sectionLinks.length) {
+    window.addEventListener("hashchange", updateSectionLinks);
+    updateSectionLinks();
+  }
+
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const hero = document.querySelector(".hero, .project-hero");
+    if (hero) {
+      const ambience = new IntersectionObserver(([entry]) => {
+        hero.toggleAttribute("data-ambient-active", entry.isIntersecting);
+      });
+      ambience.observe(hero);
+    }
+    const reveals = new IntersectionObserver((entries, observer) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.classList.add("view-entered");
+        observer.unobserve(target);
+      }
+    }, { threshold: .12 });
+    document.querySelectorAll(".hero-text, .hero-feature, .case-hero-grid, .section-heading, .projects-list, .swarm-flow, .cf-metrics .skills-grid")
+      .forEach(element => reveals.observe(element));
+  }
+
   document.querySelectorAll("[data-profile-gallery]").forEach(gallery => {
     const buttons = [...gallery.querySelectorAll("[data-profile]")];
     const panels = gallery.querySelectorAll("[data-profile-panel]");
@@ -159,23 +196,27 @@
     const counter = carousel.querySelector("[data-count]");
     const status = carousel.querySelector("[data-slide-status]");
     let active = 0;
-    function show(index) {
+    function show(index, animate = false) {
+      const previous = active;
+      const direction = index < active ? "back" : "forward";
       active = (index + slides.length) % slides.length;
+      slides[previous].removeAttribute("data-slide-enter");
       slides.forEach((slide, i) => { slide.hidden = i !== active; });
+      if (animate && previous !== active) slides[active].dataset.slideEnter = direction;
       destinations.forEach(({ button, first, last }) => {
         button.setAttribute("aria-current", String(active >= first && active <= last));
       });
       counter.textContent = (active + 1) + " / " + slides.length;
       if (status) updateSlideStatus(status);
     }
-    carousel.querySelector("[data-prev]").addEventListener("click", () => show(active - 1));
-    carousel.querySelector("[data-next]").addEventListener("click", () => show(active + 1));
-    destinations.forEach(({ button, first }) => button.addEventListener("click", () => show(first)));
+    carousel.querySelector("[data-prev]").addEventListener("click", () => show(active - 1, true));
+    carousel.querySelector("[data-next]").addEventListener("click", () => show(active + 1, true));
+    destinations.forEach(({ button, first }) => button.addEventListener("click", () => show(first, true)));
     carousel.addEventListener("keydown", event => {
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
         if (slides[active].contains(document.activeElement)) carousel.focus({ preventScroll: true });
-        show(active + (event.key === "ArrowRight" ? 1 : -1));
+        show(active + (event.key === "ArrowRight" ? 1 : -1), true);
       }
     });
     show(0);
