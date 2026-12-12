@@ -1,0 +1,482 @@
+[
+  {
+    "file": "00_Selection_Principale/01_Image_principale_SWARM.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 242167,
+    "webpBytes": 142926,
+    "pixelSha256": "0ddf89e4ac718567f63334189a71db3a7491fa90f090d32859867d131d5df7ac"
+  },
+  {
+    "file": "01_Decouverte_Generale/01_Accueil_guide_SWARM.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 187642,
+    "webpBytes": 114746,
+    "pixelSha256": "9cf66f53b41bb7aec7414ff70998a018ac420e854406938c02e609aa36fe22d6"
+  },
+  {
+    "file": "01_Decouverte_Generale/02_Entrepot_en_activite.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 196276,
+    "webpBytes": 111612,
+    "pixelSha256": "10436e020d37e959c4e891b262898417c4df17d923fe96a92186d8c4f0c8d196"
+  },
+  {
+    "file": "01_Decouverte_Generale/03_Inspecteur_robot_charge.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 211856,
+    "webpBytes": 124286,
+    "pixelSha256": "947dbb5c8dbc2d15b83abdaa1586fad4e194bc41b6f1473b0c72db11343629f1"
+  },
+  {
+    "file": "02_Stocks_Approvisionnement/01_Catalogue_produits.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 143372,
+    "webpBytes": 78104,
+    "pixelSha256": "c87725def4c944ae91c30981d4976739e0533daf8bcac6111f1019a1577dcdb5"
+  },
+  {
+    "file": "02_Stocks_Approvisionnement/02_Configuration_rayonnage.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 210417,
+    "webpBytes": 116114,
+    "pixelSha256": "51523b13ec00b48784666b9e52a2e42d6350aee5068649dfd71664b628118ef5"
+  },
+  {
+    "file": "02_Stocks_Approvisionnement/03_Apercu_approvisionnement_payant.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 207437,
+    "webpBytes": 114430,
+    "pixelSha256": "94259985fbb23d54243f7f8043b9e4ca3a4e3d8034c1a98122cb18155e8120eb"
+  },
+  {
+    "file": "02_Stocks_Approvisionnement/04_Placement_automatique_multi_rayons.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 204297,
+    "webpBytes": 112118,
+    "pixelSha256": "a83a98796db69eeaef0900569a7226bd0c5b49d779110cbedc20d6193202fe28"
+  },
+  {
+    "file": "02_Stocks_Approvisionnement/05_Apercu_gratuit_sandbox.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 201539,
+    "webpBytes": 110592,
+    "pixelSha256": "2a43e76e24c98113b003d53c19d7562ccc5df0001bb28cae1f3b255a8e81d619"
+  },
+  {
+    "file": "03_Cycle_De_Commande/01_Stock_initial_100_unites.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 210646,
+    "webpBytes": 116478,
+    "pixelSha256": "0d88be5252022f2c00196e0f6c4d71dac6efed7d7fa5119f1f5b5835599febb1"
+  },
+  {
+    "file": "03_Cycle_De_Commande/02_Commande_10_unites_en_attente.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 159837,
+    "webpBytes": 89756,
+    "pixelSha256": "6cf99a6e25970398ac5cff00daeec2b755ba5f9d1b3587fd747b4f5016914acf"
+  },
+  {
+    "file": "03_Cycle_De_Commande/03_Reservation_physique_disponible.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 210496,
+    "webpBytes": 116736,
+    "pixelSha256": "fc57eeecde6769313356c67683a234b87c7bea95f16061119b0cfdcd7873bdd5"
+  },
+  {
+    "file": "03_Cycle_De_Commande/04_Affectation_et_trajet_R001.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 208726,
+    "webpBytes": 119232,
+    "pixelSha256": "71c990c15a149ce56f7180e58f40607c48431033e3629d6b444c2880385a9bce"
+  },
+  {
+    "file": "03_Cycle_De_Commande/05_Colis_en_transport.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 205019,
+    "webpBytes": 117114,
+    "pixelSha256": "0419b71885c446d561d610edf4db5538777cb333a7e2addd05363d36178869cb"
+  },
+  {
+    "file": "03_Cycle_De_Commande/05b_Depot_dechargement_en_cours.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 203868,
+    "webpBytes": 116362,
+    "pixelSha256": "8b66cdf274d9f2da1aa379c201328fff1cd16a85fbe9936e419c18ee91b46d14"
+  },
+  {
+    "file": "03_Cycle_De_Commande/06_Commande_terminee_10_sur_10.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 158478,
+    "webpBytes": 89212,
+    "pixelSha256": "4830a4e2e5cfd5a991fc069dcb36029af87dfc77bac2679d8406891fb3f99cdc"
+  },
+  {
+    "file": "03_Cycle_De_Commande/07_Stock_final_90_et_mouvements.png",
+    "width": 1920,
+    "height": 1345,
+    "pngBytes": 235678,
+    "webpBytes": 130416,
+    "pixelSha256": "966fd52ae85e67fb09972e74d57fa4dafc1d226a0cb569bedb403c561484248e"
+  },
+  {
+    "file": "04_Gestion_Flotte/01_Flotte_cartographiee.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 184872,
+    "webpBytes": 98210,
+    "pixelSha256": "d04b85606381c3b2389b2af05e763eda8ce824156c19a531ef77df537a5ffd11"
+  },
+  {
+    "file": "04_Gestion_Flotte/02_Flotte_liste_et_actions.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 157155,
+    "webpBytes": 70814,
+    "pixelSha256": "891dcd819a625f04f01553e34b8d9d393a2d30b6ee00f5887f662acd99a9198f"
+  },
+  {
+    "file": "04_Gestion_Flotte/03_Selection_multiple_rayonnages.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 212631,
+    "webpBytes": 116768,
+    "pixelSha256": "baf2b7abd030edc7678571745f1e1d2981ba74f120cf0c4fab460c4bff0765dd"
+  },
+  {
+    "file": "04_Gestion_Flotte/04_Autorisation_produit_R001.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 206859,
+    "webpBytes": 114054,
+    "pixelSha256": "07ebc3d3c97ec7b1042d491cf9303a5b244cd023d861de7f5aaf190273ec6967"
+  },
+  {
+    "file": "04_Gestion_Flotte/05_R001_refuse_pour_Fanta.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 150873,
+    "webpBytes": 83990,
+    "pixelSha256": "99157d3d48734e1b8bbce668afa6e36aa77c18f32a3006a5b5d5e6047e1cc105"
+  },
+  {
+    "file": "04_Gestion_Flotte/06_Fanta_livre_par_robots_compatibles.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 157358,
+    "webpBytes": 88132,
+    "pixelSha256": "f968d5f8498d962d618ce45b72ae42ab978569ffe3c371e6449484b85fc8b66b"
+  },
+  {
+    "file": "05_Algorithmique_Navigation/01_Astar_trajet_avant_obstacle.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 222545,
+    "webpBytes": 125514,
+    "pixelSha256": "411467a4aadf82b44662753c13354d6fc20237b22bbc25205100f22d1eda8b66"
+  },
+  {
+    "file": "05_Algorithmique_Navigation/02_Astar_detour_apres_obstacle.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 211321,
+    "webpBytes": 121710,
+    "pixelSha256": "2ac92e51498f667b6a865d46df14f96a25b18c4c2104e41e6969d420cc51d179"
+  },
+  {
+    "file": "05_Algorithmique_Navigation/03_Poursuite_apres_recalcul.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 202939,
+    "webpBytes": 115944,
+    "pixelSha256": "a1ca6248bfb07c2f0eb9e11d5468a36ac56b5659aeabee250a4e918cca3d604c"
+  },
+  {
+    "file": "05_Algorithmique_Navigation/04_Station_recharge_en_service.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 120327,
+    "webpBytes": 65310,
+    "pixelSha256": "d3d0759578936129c6a6966453f61424dcd4d6fdfe464149ae4d7a9c042eaa79"
+  },
+  {
+    "file": "06_Lab_Incidents/01_Configurer_panne_avant_prelevement.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 202121,
+    "webpBytes": 114236,
+    "pixelSha256": "0922a3c0d8b1996e9c56d6537cff4263de461be3575cb60506b231d53c42fce0"
+  },
+  {
+    "file": "06_Lab_Incidents/02_Panne_sans_colis_reservation_liberee.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 203780,
+    "webpBytes": 115850,
+    "pixelSha256": "48ab8437bb46f46af20ec6cab59c6e3c5d1aee777b4a56d9247e811e6e1a7db5"
+  },
+  {
+    "file": "06_Lab_Incidents/03_Panne_resolue_apres_reparation.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 203010,
+    "webpBytes": 115286,
+    "pixelSha256": "7d15fa0d6863284bbf5d195539f303ae976272fbb145bcfbc37db6a37af72792"
+  },
+  {
+    "file": "06_Lab_Incidents/04_Immobilisation_avec_colis.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 206818,
+    "webpBytes": 116828,
+    "pixelSha256": "2aaaefca0295b803605f679dc3e6938f645602d3144fd23a0831d95ccee59458"
+  },
+  {
+    "file": "06_Lab_Incidents/05_Reparation_et_colis_conserve.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 207167,
+    "webpBytes": 116830,
+    "pixelSha256": "33aeb8bc8c708f9ed4017fe18c2bb4d43f4e99f25d5bc9918b0371245cb0851a"
+  },
+  {
+    "file": "06_Lab_Incidents/06_Batterie_critique_diagnostic.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 209127,
+    "webpBytes": 119876,
+    "pixelSha256": "0edfc433f3986a672a739b97d1b4c2d9b28f47f9ae34563f21a7b21c7da9421b"
+  },
+  {
+    "file": "07_Arena_Strategies/01_Conditions_et_strategies_Sprint_Priority.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 181016,
+    "webpBytes": 105006,
+    "pixelSha256": "081b08a0cea247d96a6223a57f74d5d5ae1dca4e33a5ab3458923a35337717f8"
+  },
+  {
+    "file": "07_Arena_Strategies/02_Duel_urgences_en_cours.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 195009,
+    "webpBytes": 114186,
+    "pixelSha256": "7d98ebe367200ee578e1850dc30bbe9041d383f2c5d71294bd16f482ac3e5c94"
+  },
+  {
+    "file": "07_Arena_Strategies/03_Rapport_urgences.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 164916,
+    "webpBytes": 74316,
+    "pixelSha256": "d3f54adf831c9f6bdd63ff4b565013ee3bc34d237d55c597bdf3bc9a54cb0371"
+  },
+  {
+    "file": "07_Arena_Strategies/04_Rapport_energie_Sprint_Eco.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 160417,
+    "webpBytes": 73642,
+    "pixelSha256": "4073a13004aa98e4c1fea3da2bacfa13dc561ee741bb1c1620379de6a7048660"
+  },
+  {
+    "file": "07_Arena_Strategies/05_Rapport_autonomie_Balance_Guardian.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 169576,
+    "webpBytes": 76058,
+    "pixelSha256": "8cfb22aab1001d4e4c0b430d96a9eb64ba71ef7d2fc3b78be9f4a96ad4721317"
+  },
+  {
+    "file": "07_Arena_Strategies/06_Rapport_equite_Sprint_Fairness.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 160412,
+    "webpBytes": 71734,
+    "pixelSha256": "6494bc5f552fe1dbab95e83e017063cc06fc918b9d0dd7d52d459670dc5312d8"
+  },
+  {
+    "file": "07_Arena_Strategies/07_Repartition_des_missions_par_robot.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 159492,
+    "webpBytes": 70742,
+    "pixelSha256": "103fb55aac03f2c4e20900592bd46993fd009b58684fe59074602bc1bb02a97f"
+  },
+  {
+    "file": "07_Arena_Strategies/08_Rapport_strategies_identiques.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 155398,
+    "webpBytes": 61530,
+    "pixelSha256": "d11c329fc62be4138f63342ecc9d7b144e04edcc6a8ce0768e4e061706282618"
+  },
+  {
+    "file": "08_Analytics_Data/01_Analytics_apres_charge_reelle.png",
+    "width": 1920,
+    "height": 1533,
+    "pngBytes": 131767,
+    "webpBytes": 71078,
+    "pixelSha256": "62ac2059f92c671515d147bd41609bfb12a57a60e608f9c3c5593b5a9bcd97c4"
+  },
+  {
+    "file": "08_Analytics_Data/02_Journal_evenements_operationnels.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 164126,
+    "webpBytes": 68280,
+    "pixelSha256": "b6f5beb3f808515d907d3042211b50a3794fc983ee883254205a148adeb5cf19"
+  },
+  {
+    "file": "09_Copilot/01_Recherche_stock_Copilot.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 225449,
+    "webpBytes": 124590,
+    "pixelSha256": "6a1099eeaa1ea36ae813c64576d796c9b7b58cca7df9901d0f838929a243d159"
+  },
+  {
+    "file": "09_Copilot/02_Apercu_commande_avant_confirmation.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 243044,
+    "webpBytes": 127094,
+    "pixelSha256": "abcec35b3269163fd6e69c6d0bbf04f1b921eaa767835b35884e2ced93612562"
+  },
+  {
+    "file": "09_Copilot/03_Commande_Copilot_confirmee.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 238234,
+    "webpBytes": 126268,
+    "pixelSha256": "528de8735941acce5b13da97e51bb30c675606fbbbedf8bccf0bef19708c37cb"
+  },
+  {
+    "file": "09_Copilot/04_Demande_ambigue_refusee.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 243881,
+    "webpBytes": 126396,
+    "pixelSha256": "eff5d10df116b00e6ce1259a52fdcb26a97bf95f93bdc6270bf8e6e95afbc4a8"
+  },
+  {
+    "file": "09_Copilot/05_Robots_disponibles_Copilot.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 255704,
+    "webpBytes": 135106,
+    "pixelSha256": "40aa23f18e862ffba51e006453a49aa1b447ac485ce81574f48a21a319324607"
+  },
+  {
+    "file": "10_Configuration_Environnement/01_Vue_immersive.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 185529,
+    "webpBytes": 130192,
+    "pixelSha256": "eaf86cc41d09437c8c458cbf19e9ef3a4885a14521067c8b67687162d8369ff3"
+  },
+  {
+    "file": "10_Configuration_Environnement/02_Editeur_amenagement_et_budget.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 190328,
+    "webpBytes": 110210,
+    "pixelSha256": "7c07ca6b42491685a1e92d9aba55c59c7efee36d814dfa5fc72edee86e462fc7"
+  },
+  {
+    "file": "10_Configuration_Environnement/03_Parametres_sauvegarde_et_scenarios.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 198454,
+    "webpBytes": 112448,
+    "pixelSha256": "6088a7db6e187541863a37d33577f8c2ab0717091a8deb4b24d9ca78f62621ec"
+  },
+  {
+    "file": "10_Configuration_Environnement/04_Mode_clair_carte_personnalisee.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 185867,
+    "webpBytes": 107572,
+    "pixelSha256": "ab9d4f28e02cbf50474343b6e496686e5643b22381c8851ec909f31f958f6bc2"
+  },
+  {
+    "file": "10_Configuration_Environnement/05_Sauvegarde_restauree_en_pause.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 198712,
+    "webpBytes": 108646,
+    "pixelSha256": "a6f7bee69a7d9e5b0e745d7f300ab448bfe06d606e5c831058f7aac9c8e41785"
+  },
+  {
+    "file": "11_Tests_Validation/01_Vitest_resultats_archives.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 97770,
+    "webpBytes": 31102,
+    "pixelSha256": "a731a73d35169acc6a3c238e3bcd9ffea20c269f8e973f39dbf5d19623f8e973"
+  },
+  {
+    "file": "11_Tests_Validation/02_Playwright_resultats_archives.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 174195,
+    "webpBytes": 47160,
+    "pixelSha256": "b90d69c680d02ce01366c0c37aab8a7b281b35d527c389aa8b059b6184e7a83a"
+  },
+  {
+    "file": "11_Tests_Validation/03_TypeScript_et_ESLint_archives.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 54287,
+    "webpBytes": 17452,
+    "pixelSha256": "6b1eccd12f581542c41a7a595c073332f78875fc50bbee06337d856963ea6f04"
+  },
+  {
+    "file": "11_Tests_Validation/04_Build_Vite_archive.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 89021,
+    "webpBytes": 28292,
+    "pixelSha256": "4c2077e949f9b511f804bbb994846c603e51f36aaab7037282c546d094ed6a26"
+  },
+  {
+    "file": "11_Tests_Validation/05_Architecture_fichiers_suivis.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 73448,
+    "webpBytes": 21410,
+    "pixelSha256": "c73bb6ecb66e8a865272361a29c48786f3a2e30229f6cab07c2f21671650ded5"
+  },
+  {
+    "file": "11_Tests_Validation/06_Historique_Git_versions.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 115821,
+    "webpBytes": 31664,
+    "pixelSha256": "511d37a4d54cd0d8038a0c6066f6e70467cfd237d7558ffc923c04f5c77acbba"
+  },
+  {
+    "file": "11_Tests_Validation/07_Benchmarks_Arena_archives.png",
+    "width": 1920,
+    "height": 1080,
+    "pngBytes": 110667,
+    "webpBytes": 30162,
+    "pixelSha256": "42a6b69225ff32b8873adbb4e1e01180157fff59cde1b620623da32c1f1b48f1"
+  }
+]

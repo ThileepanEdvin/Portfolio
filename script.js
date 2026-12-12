@@ -151,20 +151,26 @@
 
   document.querySelectorAll("[data-carousel]").forEach(carousel => {
     const slides = [...carousel.querySelectorAll(".cf-slide, [data-slide]")];
-    const dots = [...carousel.querySelectorAll("[data-go]")];
+    const destinations = [...carousel.querySelectorAll("[data-go]")].map(button => ({
+      button,
+      first: Number(button.dataset.go),
+      last: Number(button.dataset.goThrough ?? button.dataset.go)
+    }));
     const counter = carousel.querySelector("[data-count]");
     const status = carousel.querySelector("[data-slide-status]");
     let active = 0;
     function show(index) {
       active = (index + slides.length) % slides.length;
       slides.forEach((slide, i) => { slide.hidden = i !== active; });
-      dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === active)));
+      destinations.forEach(({ button, first, last }) => {
+        button.setAttribute("aria-current", String(active >= first && active <= last));
+      });
       counter.textContent = (active + 1) + " / " + slides.length;
       if (status) updateSlideStatus(status);
     }
     carousel.querySelector("[data-prev]").addEventListener("click", () => show(active - 1));
     carousel.querySelector("[data-next]").addEventListener("click", () => show(active + 1));
-    dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
+    destinations.forEach(({ button, first }) => button.addEventListener("click", () => show(first)));
     carousel.addEventListener("keydown", event => {
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();

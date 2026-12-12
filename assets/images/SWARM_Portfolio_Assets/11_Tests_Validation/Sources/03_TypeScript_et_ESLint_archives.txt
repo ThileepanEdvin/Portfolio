@@ -1,0 +1,11 @@
+TypeScript et ESLint
+Source : captures/tests/{typecheck,eslint}*.txt + métadonnées JSON
+Le journal d’échec de la première exécution ESLint reste consultable au dépôt. Ce visuel présente la relance réussie.
+
+> swarm-warehouse@1.4.0 typecheck
+> tsc --noEmit
+Code de retour archivé : 0
+
+> swarm-warehouse@1.4.0 lint
+> eslint .
+Code de retour archivé : 0

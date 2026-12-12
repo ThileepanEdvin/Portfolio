@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="fr" data-page="swarm">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SWARM — Warehouse Intelligence | Thileepan Edvin</title>
+<meta name="description" content="Étude de cas SWARM : simulation d’entrepôt automatisé, gestion des stocks, navigation A*, benchmarks et pilotage avec Codex.">
+<link href="style.css" rel="stylesheet">
+<link rel="icon" href="assets/images/favicon.png" type="image/png">
+<script>
+  try { document.documentElement.dataset.theme = localStorage.getItem("theme") === "light" ? "light" : "dark"; }
+  catch { document.documentElement.dataset.theme = "dark"; }
+</script>
+<script src="translations.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body class="project-page case-study swarm-page">
+<a href="#contenu" data-i18n="skip" class="skip-link">Aller au contenu</a>
+<header class="site-header">
+  <div class="container header-container">
+    <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">TE</span><span>Thileepan Edvin</span></a>
+    <nav class="main-nav" id="navigation" aria-label="Navigation principale" data-i18n-label="navPrimary">
+      <a href="index.html" data-i18n="navHome">Accueil</a>
+      <a href="index.html#projets" data-i18n="navPortfolio">Projets</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="control language-toggle" id="language-toggle" type="button" aria-label="Passer le site en anglais">EN</button>
+      <button class="control theme-toggle" id="theme-toggle" type="button" aria-label="Changer le thème"><span class="theme-icon" aria-hidden="true"></span></button>
+      <button class="control menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="navigation" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+<main id="contenu" tabindex="-1">
+<section class="project-hero swarm-hero"><div class="container case-hero-grid"><div>
+<p data-i18n="swarm_kicker" class="section-kicker">Projet pédagogique · BUT Informatique</p>
+<h1>SWARM <span>— Warehouse Intelligence</span></h1>
+<p data-i18n="swarm_subtitle" class="swarm-hero-subtitle">Simulation d’un entrepôt automatisé, optimisation algorithmique et analyse des performances.</p>
+<p data-i18n="swarm_intro" class="project-intro">SWARM simule les stocks, les commandes et une flotte de robots autonomes. Le prototype permet d’observer comment les règles métier et les stratégies d’affectation influencent les performances logistiques.</p>
+<div class="tags big-tags">
+<span>React</span>
+<span>TypeScript</span>
+<span>SVG</span>
+<span>Vite</span>
+<span>A*</span>
+<span>JSON</span>
+<span>localStorage</span>
+<span>Vitest</span>
+<span>Playwright</span>
+</div>
+<p data-i18n="swarm_development_tool" class="swarm-development-tool">Assistance au développement · Codex</p>
+<div class="hero-actions">
+<a data-i18n="swarm_repo" href="https://github.com/ThileepanEdvin/SWARM-Warehouse-Intelligence" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Voir le dépôt GitHub</a>
+<a data-i18n="swarm_projects" href="index.html#projets" class="btn btn-secondary">Retour aux projets</a>
+</div></div>
+<figure class="case-cover swarm-hero-image"><a href="assets/images/SWARM_Portfolio_Assets/00_Selection_Principale/01_Image_principale_SWARM.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/00_Selection_Principale/01_Image_principale_SWARM.webp" width="1920" height="1080" alt="Entrepôt SWARM en activité avec le trajet et l’inspecteur du robot chargé R001" data-i18n-alt="swarm_hero_alt" fetchpriority="high">
+</a>
+<figcaption data-i18n="swarm_hero_caption">Un robot chargé, son trajet et son inspecteur</figcaption>
+</figure>
+</div></section>
+<div class="container swarm-hero-metrics">
+<dl class="swarm-stats">
+<div>
+<dt data-i18n="swarm_key_1">Robots</dt>
+<dd class="swarm-stat-value"><strong>24</strong></dd>
+<dd class="swarm-stat-context" data-i18n="swarm_key_1_context">Configuration maximale testée</dd></div>
+<div>
+<dt data-i18n="swarm_key_2">Cellules</dt>
+<dd class="swarm-stat-value"><strong>384</strong></dd>
+<dd class="swarm-stat-context" data-i18n="swarm_key_2_context">Grille de 24 × 16</dd></div>
+<div>
+<dt data-i18n="swarm_key_3">Stratégies</dt>
+<dd class="swarm-stat-value"><strong>6</strong></dd>
+<dd class="swarm-stat-context" data-i18n="swarm_key_3_context">Comparables dans Arena</dd></div>
+<div>
+<dt data-i18n="swarm_key_4">Types d’incidents</dt>
+<dd class="swarm-stat-value"><strong>10</strong></dd>
+<dd class="swarm-stat-context" data-i18n="swarm_key_4_context">Simulables dans Lab</dd></div>
+<div>
+<dt data-i18n="swarm_key_5">Tests automatisés réussis</dt>
+<dd class="swarm-stat-value"><strong>143</strong></dd>
+<dd class="swarm-stat-context" data-i18n="swarm_key_5_context">Exécutions archivées</dd></div>
+</dl>
+</div>
+<nav class="case-contents swarm-navigation" id="swarm-sommaire" aria-label="Sommaire de SWARM" data-i18n-label="swarm_nav"><div class="container">
+<a data-i18n="swarm_presentation_jump" href="#presentation">Présentation et démarche</a>
+<a data-i18n="swarm_architecture_jump" href="#architecture">Architecture et données</a>
+<a data-i18n="swarm_operations_jump" href="#operations">Gestion opérationnelle</a>
+<a data-i18n="swarm_experimentation_jump" href="#experimentation">Algorithmique et expérimentation</a>
+<a data-i18n="swarm_validation_jump" href="#validation">Validation et bilan</a>
+</div></nav>
+<section class="swarm-chapter" id="presentation" aria-labelledby="swarm-heading-presentation">
+<header class="swarm-chapter-heading"><div class="container">
+<h2 data-i18n="swarm_presentation_chapter" id="swarm-heading-presentation">Présentation et démarche</h2>
+<a data-i18n="swarm_back_contents" href="#swarm-sommaire" class="swarm-back">Sommaire ↑</a>
+</div></header>
+<section class="section case-section" id="contexte">
+<div class="container">
+<div class="section-heading">
+<h3 data-i18n="swarm_contexte">Coordonner un entrepôt automatisé</h3>
+</div>
+<div class="case-prose">
+<p data-i18n="swarm_context_1">Dans le cadre du BUT Informatique, j’ai choisi d’explorer la coordination des marchandises, commandes, rayonnages, robots, bornes de recharge et zones de livraison. L’affectation d’un robot combine aussi autonomie, autorisations, circulation, disponibilité du stock et priorité des commandes.</p>
+<p data-i18n="swarm_context_2">J’ai conçu SWARM comme un prototype pédagogique inspiré de contraintes logistiques réelles. Il combine simulateur, jeu de gestion et laboratoire algorithmique, avec des données synthétiques.</p>
+</div>
+<p data-i18n="swarm_question" class="swarm-callout">Comment coordonner une flotte autonome sous des contraintes de stock, d’énergie, de circulation et de priorité, puis mesurer l’effet des stratégies de décision ?</p>
+<h4 data-i18n="swarm_objectifs">Objectifs du prototype</h4>
+<ul class="swarm-list-columns">
+<li data-i18n="swarm_objective_1">Simuler un entrepôt et ses contraintes opérationnelles.</li>
+<li data-i18n="swarm_objective_2">Préserver la cohérence des stocks et des commandes.</li>
+<li data-i18n="swarm_objective_3">Calculer les itinéraires et observer les déplacements.</li>
+<li data-i18n="swarm_objective_4">Simuler des incidents et des situations dégradées.</li>
+<li data-i18n="swarm_objective_5">Comparer les règles d’affectation dans les mêmes conditions.</li>
+<li data-i18n="swarm_objective_6">Produire des indicateurs et permettre des expériences reproductibles.</li>
+</ul>
+</div></section>
+<section class="section case-section section-alt" id="demarche">
+<div class="container">
+<div class="section-heading">
+<h3 data-i18n="swarm_demarche">Conception fonctionnelle et pilotage avec Codex</h3>
+</div>
+<div class="case-prose">
+<p data-i18n="swarm_role_1">J’ai défini les objectifs, formalisé les exigences et établi les règles métier. Au fil des versions, j’ai évalué les résultats, identifié des limites et précisé les comportements attendus.</p>
+<p data-i18n="swarm_role_2">J’ai notamment demandé des déplacements plus lisibles, une gestion de stock plus complète, la séparation entre démonstration et partie normale et un moyen de comparer les stratégies à conditions identiques.</p>
+<p data-i18n="swarm_role_3">Codex a réalisé le développement technique, les corrections, l’automatisation des tests et la documentation à partir de mes exigences. J’ai assuré les arbitrages fonctionnels, le suivi des évolutions et le contrôle de leur qualité.</p>
+</div>
+<h4 data-i18n="swarm_versions" class="swarm-subheading">Cinq étapes de réalisation</h4>
+<ol class="swarm-cards swarm-timeline" role="list">
+<li class="info-card">
+<h5 data-i18n="swarm_release_1">1.0 · Socle initial</h5>
+<p data-i18n="swarm_release_1_text">Moteur, grille, robots, commandes, économie et premiers trajets.</p>
+</li>
+<li class="info-card">
+<h5 data-i18n="swarm_release_2">1.1 · Expérience utilisateur</h5>
+<p data-i18n="swarm_release_2_text">Trajets, décisions et événements plus lisibles, démonstrations guidées et comparaisons améliorées.</p>
+</li>
+<li class="info-card">
+<h5 data-i18n="swarm_release_3">1.2 · Gestion opérationnelle</h5>
+<p data-i18n="swarm_release_3_text">Catalogue, stocks, commandes, autorisations et outils de gestion. Enrichissement d’Arena et Lab.</p>
+</li>
+<li class="info-card">
+<h5 data-i18n="swarm_release_4">1.3 · Approche cartographique</h5>
+<p data-i18n="swarm_release_4_text">Sélection et actions sur la carte, interactions contextuelles et amélioration du Copilot.</p>
+</li>
+<li class="info-card">
+<h5 data-i18n="swarm_release_5">1.4 · Approvisionnement et Arena</h5>
+<p data-i18n="swarm_release_5_text">Partie normale séparée des démos, flux de stock, contraintes de capacité et six stratégies dans Arena.</p>
+</li>
+</ol>
+</div></section>
+</section>
+<section class="swarm-chapter" id="architecture" aria-labelledby="swarm-heading-architecture">
+<header class="swarm-chapter-heading"><div class="container">
+<h2 data-i18n="swarm_architecture_chapter" id="swarm-heading-architecture">Architecture et données</h2>
+<a data-i18n="swarm_back_contents" href="#swarm-sommaire" class="swarm-back">Sommaire ↑</a>
+</div></header>
+<section class="section case-section" id="architecture-technique">
+<div class="container">
+<div class="section-heading">
+<h3 data-i18n="swarm_architecture-technique">Un moteur TypeScript dans le navigateur</h3>
+</div>
+<div class="case-prose">
+<p data-i18n="swarm_architecture_context_1">Le moteur porte la logique métier et s’exécute dans le navigateur, indépendamment du rendu. Dans cette version, la carte, les services et le moteur font partie d’une même application locale.</p>
+</div>
+<ol class="swarm-cards swarm-flow swarm-flow-five" role="list">
+<li class="info-card">
+<h4 data-i18n="swarm_layer_1">Interface React / SVG</h4>
+<p data-i18n="swarm_layer_1_text">Carte manipulable, outils de supervision et mise en forme CSS.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_layer_2">Services métier</h4>
+<p data-i18n="swarm_layer_2_text">Commandes, approvisionnements, autorisations et validations.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_layer_3">Moteur TypeScript</h4>
+<p data-i18n="swarm_layer_3_text">États, trajets, affectations, batteries, coûts, incidents et indicateurs.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_layer_4">État et événements</h4>
+<p data-i18n="swarm_layer_4_text">Entités en mémoire, historique opérationnel et mesures.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_layer_5">Sauvegarde ↔ restauration</h4>
+<p data-i18n="swarm_layer_5_text">JSON versionné dans le localStorage du navigateur.</p>
+</li>
+</ol>
+<p data-i18n="swarm_architecture_tools" class="swarm-note">Arena et Lab utilisent le moteur pour expérimenter. Vite compile l’application, Vitest vérifie la logique et Playwright contrôle les parcours dans un navigateur.</p>
+</div></section>
+<section class="section case-section section-alt" id="modele">
+<div class="container">
+<div class="section-heading">
+<h3 data-i18n="swarm_modele">Des entités reliées par les règles métier</h3>
+</div>
+<div class="case-prose">
+<p data-i18n="swarm_model_context_1">Le modèle relie les produits aux emplacements, les commandes aux unités réservées ou livrées, et les missions aux robots. Les mouvements et événements gardent la trace de ces opérations et alimentent les indicateurs.</p>
+</div>
+<ul class="swarm-cards swarm-entities" role="list">
+<li class="info-card">
+<h4 data-i18n="swarm_entity_1">Produits</h4>
+<p data-i18n="swarm_entity_1_text">SKU, nom, prix, couleur et encombrement. Une référence peut être associée à un rayonnage.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_entity_2">Rayonnages</h4>
+<p data-i18n="swarm_entity_2_text">Identifiant, emplacement, produit, stock, capacité et autorisations.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_entity_3">Robots</h4>
+<p data-i18n="swarm_entity_3_text">Identifiant, position, batterie, état, mission, trajet, colis et restrictions.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_entity_4">Commandes</h4>
+<p data-i18n="swarm_entity_4_text">Produit, quantité, priorité, état, unités réservées ou livrées et valeur de vente.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_entity_5">Mouvements de stock</h4>
+<p data-i18n="swarm_entity_5_text">Quantité, emplacement, motif, temps simulé et références éventuelles à une commande ou à un robot.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_entity_6">Événements et indicateurs</h4>
+<p data-i18n="swarm_entity_6_text">Historique des opérations, décisions, performances, coûts et énergie simulée.</p>
+</li>
+</ul>
+<div class="swarm-relationship">
+<span data-i18n="swarm_relation_stock">Produit → rayonnage → mouvement</span>
+<span data-i18n="swarm_relation_delivery">Commande → réservation → robot → livraison</span>
+</div>
+<h4 data-i18n="swarm_integrite" class="swarm-subheading">Intégrité et opérations composées</h4>
+<div class="case-prose">
+<p data-i18n="swarm_integrity_1">Le moteur TypeScript contrôle les identifiants uniques, les références, les quantités, les capacités et les autorisations. Il vérifie la cohérence entre stock physique, réservé et disponible, protège les colis déjà prélevés et contrôle l’état restauré.</p>
+<p data-i18n="swarm_integrity_2">Les opérations composées sont validées localement avant l’application des modifications. Ces garanties relèvent du moteur et de ses structures en mémoire. La version actuelle utilise le navigateur comme seul environnement d’exécution et de persistance.</p>
+</div>
+</div></section>
+</section>
+<section class="swarm-chapter" id="operations" aria-labelledby="swarm-heading-operations">
+<header class="swarm-chapter-heading"><div class="container">
+<h2 data-i18n="swarm_operations_chapter" id="swarm-heading-operations">Gestion opérationnelle</h2>
+<a data-i18n="swarm_back_contents" href="#swarm-sommaire" class="swarm-back">Sommaire ↑</a>
+</div></header>
+<nav class="swarm-local-index" aria-label="Rubriques opérationnelles" data-i18n-label="swarm_operations_links">
+  <div class="container">
+    <a href="#decouverte" data-i18n="swarm_jump_discovery">Découverte</a>
+    <a href="#stocks" data-i18n="swarm_jump_stock">Stocks</a>
+    <a href="#commandes" data-i18n="swarm_jump_order">Cycle de commande</a>
+    <a href="#flotte" data-i18n="swarm_jump_fleet">Flotte</a>
+    <a href="#copilot">Copilot</a>
+    <a href="#configuration">Configuration</a>
+  </div>
+</nav>
+<section class="section case-section" id="decouverte">
+<div class="container">
+<div class="section-heading">
+<h3 data-i18n="swarm_decouverte">Découvrir le simulateur</h3>
+<p data-i18n="swarm_decouverte_lead" class="section-subtitle">La carte relie les décisions du moteur aux opérations visibles.</p>
+</div>
+<div class="case-carousel case-image-carousel swarm-carousel" data-carousel role="region" aria-label="Découverte de SWARM" data-i18n-label="swarm_discovery_region" tabindex="0">
+<div class="case-slides">
+<figure class="case-slide" data-slide>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/01_Decouverte_Generale/01_Accueil_guide_SWARM.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/01_Decouverte_Generale/01_Accueil_guide_SWARM.webp" width="1920" height="1080" alt="Fenêtre de bienvenue du simulateur SWARM" data-i18n-alt="swarm_discovery_1_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_discovery_1_title" data-slide-title>Accueil et prise en main</h4>
+<p data-i18n="swarm_discovery_1_caption">Le guide présente les fonctionnalités, les opérations et les scénarios à explorer.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/01_Decouverte_Generale/02_Entrepot_en_activite.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/01_Decouverte_Generale/02_Entrepot_en_activite.webp" width="1920" height="1080" alt="Carte de l’entrepôt et liste des robots en activité" data-i18n-alt="swarm_discovery_2_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_discovery_2_title" data-slide-title>Entrepôt en activité</h4>
+<p data-i18n="swarm_discovery_2_caption">Plusieurs robots travaillent sur une même carte, entre les rayonnages, les dépôts et les stations de recharge.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/01_Decouverte_Generale/03_Inspecteur_robot_charge.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/01_Decouverte_Generale/03_Inspecteur_robot_charge.webp" width="1920" height="1080" alt="Carte et panneau d’inspection d’un robot chargé" data-i18n-alt="swarm_discovery_3_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_discovery_3_title" data-slide-title>Inspecteur du robot</h4>
+<p data-i18n="swarm_discovery_3_caption">L’inspecteur rassemble l’état du robot, sa batterie, sa mission, son itinéraire et le colis transporté.</p>
+</figcaption></figure>
+</div><div class="case-carousel-controls">
+<button class="cf-arrow" type="button" data-prev aria-label="Capture précédente" data-i18n-label="swarm_previous_image">←</button>
+<div class="case-carousel-position"><span class="cf-counter" data-count aria-hidden="true">1 / 3</span>
+<div class="cf-dots" role="group" aria-label="Choisir une capture" data-i18n-label="swarm_image_choices">
+<button type="button" data-go="0" aria-label="Capture 1 · Accueil et prise en main" data-i18n-label="swarm_discovery_select_1" aria-current="true"></button>
+<button type="button" data-go="1" aria-label="Capture 2 · Entrepôt en activité" data-i18n-label="swarm_discovery_select_2" aria-current="false"></button>
+<button type="button" data-go="2" aria-label="Capture 3 · Inspecteur du robot" data-i18n-label="swarm_discovery_select_3" aria-current="false"></button>
+</div>
+</div><button class="cf-arrow" type="button" data-next aria-label="Capture suivante" data-i18n-label="swarm_next_image">→</button>
+<span data-i18n="swarm_enlarge_hint" class="swarm-zoom-hint">Sélectionner l’image pour l’agrandir</span>
+<span class="case-visually-hidden" data-slide-status role="status"></span></div></div>
+</div></section>
+<section class="section case-section section-alt" id="stocks">
+<div class="container">
+<div class="section-heading">
+<h3 data-i18n="swarm_stocks">Stocks et approvisionnement</h3>
+<p data-i18n="swarm_stocks_lead" class="section-subtitle">SWARM sépare la création des références, la configuration des emplacements et l’entrée de marchandises. L’approvisionnement respecte les capacités et prévoit le coût avant confirmation.</p>
+</div>
+<div class="case-carousel case-image-carousel swarm-carousel" data-carousel role="region" aria-label="Approvisionnement et stock" data-i18n-label="swarm_stock_deck_region" tabindex="0">
+<div class="case-slides">
+<figure class="case-slide" data-slide>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/02_Stocks_Approvisionnement/01_Catalogue_produits.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/02_Stocks_Approvisionnement/01_Catalogue_produits.webp" width="1920" height="1080" alt="Catalogue des produits" data-i18n-alt="swarm_stock_deck_1_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_stock_deck_1_title" data-slide-title>Catalogue des produits</h4>
+<p data-i18n="swarm_stock_deck_1_caption">Une référence est identifiée par un SKU, un nom, un prix et un encombrement. Le catalogue est distinct du stock physique.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/02_Stocks_Approvisionnement/02_Configuration_rayonnage.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/02_Stocks_Approvisionnement/02_Configuration_rayonnage.webp" width="1920" height="1080" alt="Configuration d’un rayonnage" data-i18n-alt="swarm_stock_deck_2_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_stock_deck_2_title" data-slide-title>Configuration d’un rayonnage</h4>
+<p data-i18n="swarm_stock_deck_2_caption">On peut associer une référence à un emplacement. L’ajout de marchandises passe par une opération d’approvisionnement.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/02_Stocks_Approvisionnement/03_Apercu_approvisionnement_payant.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/02_Stocks_Approvisionnement/03_Apercu_approvisionnement_payant.webp" width="1920" height="1080" alt="Aperçu d’un approvisionnement payant" data-i18n-alt="swarm_stock_deck_3_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_stock_deck_3_title" data-slide-title>Aperçu d’un approvisionnement payant</h4>
+<p data-i18n="swarm_stock_deck_3_caption">L’interface prévisualise un ajout de 100 unités pour 800 crédits simulés avant confirmation.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/02_Stocks_Approvisionnement/04_Placement_automatique_multi_rayons.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/02_Stocks_Approvisionnement/04_Placement_automatique_multi_rayons.webp" width="1920" height="1080" alt="Répartition automatique" data-i18n-alt="swarm_stock_deck_4_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_stock_deck_4_title" data-slide-title>Répartition automatique</h4>
+<p data-i18n="swarm_stock_deck_4_caption">Le moteur propose une répartition de 45 unités sur plusieurs rayonnages compatibles, en fonction de la capacité disponible.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/02_Stocks_Approvisionnement/05_Apercu_gratuit_sandbox.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/02_Stocks_Approvisionnement/05_Apercu_gratuit_sandbox.webp" width="1920" height="1080" alt="Approvisionnement en Sandbox" data-i18n-alt="swarm_stock_deck_5_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_stock_deck_5_title" data-slide-title>Approvisionnement en Sandbox</h4>
+<p data-i18n="swarm_stock_deck_5_caption">En Sandbox, le stock ajouté n’est pas débité du budget. Les équipements et les réparations restent payants.</p>
+</figcaption></figure>
+</div><div class="case-carousel-controls">
+<button class="cf-arrow" type="button" data-prev aria-label="Capture précédente" data-i18n-label="swarm_previous_image">←</button>
+<div class="case-carousel-position"><span class="cf-counter" data-count aria-hidden="true">1 / 5</span>
+<div class="cf-dots" role="group" aria-label="Choisir une capture" data-i18n-label="swarm_image_choices">
+<button type="button" data-go="0" aria-label="Capture 1 · Catalogue des produits" data-i18n-label="swarm_stock_deck_select_1" aria-current="true"></button>
+<button type="button" data-go="1" aria-label="Capture 2 · Configuration d’un rayonnage" data-i18n-label="swarm_stock_deck_select_2" aria-current="false"></button>
+<button type="button" data-go="2" aria-label="Capture 3 · Aperçu d’un approvisionnement payant" data-i18n-label="swarm_stock_deck_select_3" aria-current="false"></button>
+<button type="button" data-go="3" aria-label="Capture 4 · Répartition automatique" data-i18n-label="swarm_stock_deck_select_4" aria-current="false"></button>
+<button type="button" data-go="4" aria-label="Capture 5 · Approvisionnement en Sandbox" data-i18n-label="swarm_stock_deck_select_5" aria-current="false"></button>
+</div>
+</div><button class="cf-arrow" type="button" data-next aria-label="Capture suivante" data-i18n-label="swarm_next_image">→</button>
+<span data-i18n="swarm_enlarge_hint" class="swarm-zoom-hint">Sélectionner l’image pour l’agrandir</span>
+<span class="case-visually-hidden" data-slide-status role="status"></span></div></div>
+<aside class="swarm-evidence">
+<h4 data-i18n="swarm_allocation_title">Exemple vérifié · 45 unités de Fanta</h4>
+<p data-i18n="swarm_allocation_caption">L’aperçu indique 10 unités en A‑2, 30 en A‑3 et 5 en A‑4. Le coût total est de 360 crédits simulés.</p>
+<div class="swarm-allocation" aria-hidden="true"><span style="flex:10">A‑2 · 10</span><span style="flex:30">A‑3 · 30</span><span style="flex:5">A‑4 · 5</span></div>
+</aside>
+</div></section>
+<section class="section case-section" id="commandes">
+<div class="container">
+<div class="section-heading">
+<h3 data-i18n="swarm_commandes">Du stock à la livraison</h3>
+<p data-i18n="swarm_commandes_lead" class="section-subtitle">Une commande traverse plusieurs états. Le moteur doit maintenir la cohérence entre la réservation, le stock physique, le colis en transit, la quantité livrée et la recette.</p>
+</div>
+<div class="case-carousel case-image-carousel swarm-carousel" data-carousel role="region" aria-label="Cycle de commande en huit étapes" data-i18n-label="swarm_order_deck_region" tabindex="0">
+<div class="swarm-steps" role="group" aria-label="Étapes du parcours" data-i18n-label="swarm_order_deck_steps_region">
+<button type="button" data-go="0" aria-label="Capture 1 · Stock initial" data-i18n-label="swarm_order_deck_select_1" aria-current="true"><span aria-hidden="true">1</span><span data-i18n="swarm_order_deck_step_1">Stock initial</span></button>
+<button type="button" data-go="1" aria-label="Capture 2 · Commande" data-i18n-label="swarm_order_deck_select_2" aria-current="false"><span aria-hidden="true">2</span><span data-i18n="swarm_order_deck_step_2">Commande</span></button>
+<button type="button" data-go="2" aria-label="Capture 3 · Réservation" data-i18n-label="swarm_order_deck_select_3" aria-current="false"><span aria-hidden="true">3</span><span data-i18n="swarm_order_deck_step_3">Réservation</span></button>
+<button type="button" data-go="3" aria-label="Capture 4 · Trajet" data-i18n-label="swarm_order_deck_select_4" aria-current="false"><span aria-hidden="true">4</span><span data-i18n="swarm_order_deck_step_4">Trajet</span></button>
+<button type="button" data-go="4" aria-label="Capture 5 · Transport" data-i18n-label="swarm_order_deck_select_5" aria-current="false"><span aria-hidden="true">5</span><span data-i18n="swarm_order_deck_step_5">Transport</span></button>
+<button type="button" data-go="5" aria-label="Capture 6 · Déchargement" data-i18n-label="swarm_order_deck_select_6" aria-current="false"><span aria-hidden="true">6</span><span data-i18n="swarm_order_deck_step_6">Dépôt</span></button>
+<button type="button" data-go="6" aria-label="Capture 7 · Finalisation" data-i18n-label="swarm_order_deck_select_7" aria-current="false"><span aria-hidden="true">7</span><span data-i18n="swarm_order_deck_step_7">Finalisation</span></button>
+<button type="button" data-go="7" aria-label="Capture 8 · Stock final" data-i18n-label="swarm_order_deck_select_8" aria-current="false"><span aria-hidden="true">8</span><span data-i18n="swarm_order_deck_step_8">Stock final</span></button>
+</div>
+<div class="case-slides">
+<figure class="case-slide" data-slide>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/03_Cycle_De_Commande/01_Stock_initial_100_unites.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/03_Cycle_De_Commande/01_Stock_initial_100_unites.webp" width="1920" height="1080" alt="Stock initial · 100 unités" data-i18n-alt="swarm_order_deck_1_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_order_deck_1_title" data-slide-title>Stock initial · 100 unités</h4>
+<p data-i18n="swarm_order_deck_1_caption">Avant la commande, le rayonnage contient 100 unités disponibles.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/03_Cycle_De_Commande/02_Commande_10_unites_en_attente.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/03_Cycle_De_Commande/02_Commande_10_unites_en_attente.webp" width="1920" height="1080" alt="Création de la commande" data-i18n-alt="swarm_order_deck_2_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_order_deck_2_title" data-slide-title>Création de la commande</h4>
+<p data-i18n="swarm_order_deck_2_caption">La commande de 10 unités à 12 crédits l’unité est en attente. La recette sera comptabilisée à la fin de la livraison.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/03_Cycle_De_Commande/03_Reservation_physique_disponible.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/03_Cycle_De_Commande/03_Reservation_physique_disponible.webp" width="1920" height="1080" alt="Réservation des marchandises" data-i18n-alt="swarm_order_deck_3_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_order_deck_3_title" data-slide-title>Réservation des marchandises</h4>
+<p data-i18n="swarm_order_deck_3_caption">Le physique correspond aux unités en rayon. Le réservé est déjà attribué à une mission. Le disponible correspond au physique moins le réservé.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/03_Cycle_De_Commande/04_Affectation_et_trajet_R001.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/03_Cycle_De_Commande/04_Affectation_et_trajet_R001.webp" width="1920" height="1080" alt="Affectation et calcul du trajet" data-i18n-alt="swarm_order_deck_4_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_order_deck_4_title" data-slide-title>Affectation et calcul du trajet</h4>
+<p data-i18n="swarm_order_deck_4_caption">R001 reçoit une mission et calcule le trajet jusqu’au rayonnage.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/03_Cycle_De_Commande/05_Colis_en_transport.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/03_Cycle_De_Commande/05_Colis_en_transport.webp" width="1920" height="1080" alt="Prélèvement et transport" data-i18n-alt="swarm_order_deck_5_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_order_deck_5_title" data-slide-title>Prélèvement et transport</h4>
+<p data-i18n="swarm_order_deck_5_caption">Une unité quitte le stock physique et devient le colis du robot, toujours associé à la commande.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/03_Cycle_De_Commande/05b_Depot_dechargement_en_cours.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/03_Cycle_De_Commande/05b_Depot_dechargement_en_cours.webp" width="1920" height="1080" alt="Déchargement au dépôt" data-i18n-alt="swarm_order_deck_6_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_order_deck_6_title" data-slide-title>Déchargement au dépôt</h4>
+<p data-i18n="swarm_order_deck_6_caption">Le robot décharge au point de livraison. Le moteur actualise la progression de la commande.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/03_Cycle_De_Commande/06_Commande_terminee_10_sur_10.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/03_Cycle_De_Commande/06_Commande_terminee_10_sur_10.webp" width="1920" height="1080" alt="Commande terminée · 10 sur 10" data-i18n-alt="swarm_order_deck_7_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_order_deck_7_title" data-slide-title>Commande terminée · 10 sur 10</h4>
+<p data-i18n="swarm_order_deck_7_caption">La commande se termine après la livraison des dix unités. La recette est enregistrée une seule fois à la finalisation.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/03_Cycle_De_Commande/07_Stock_final_90_et_mouvements.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/03_Cycle_De_Commande/07_Stock_final_90_et_mouvements.webp" width="1920" height="1345" alt="Stock final et mouvements" data-i18n-alt="swarm_order_deck_8_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_order_deck_8_title" data-slide-title>Stock final et mouvements</h4>
+<p data-i18n="swarm_order_deck_8_caption">Le stock final est de 90 unités. Le suivi des mouvements garde la trace des prélèvements.</p>
+</figcaption></figure>
+</div><div class="case-carousel-controls">
+<button class="cf-arrow" type="button" data-prev aria-label="Capture précédente" data-i18n-label="swarm_previous_image">←</button>
+<div class="case-carousel-position"><span class="cf-counter" data-count aria-hidden="true">1 / 8</span>
+</div><button class="cf-arrow" type="button" data-next aria-label="Capture suivante" data-i18n-label="swarm_next_image">→</button>
+<span data-i18n="swarm_enlarge_hint" class="swarm-zoom-hint">Sélectionner l’image pour l’agrandir</span>
+<span class="case-visually-hidden" data-slide-status role="status"></span></div></div>
+<h4 data-i18n="swarm_order_results" class="swarm-subheading">Résultats du parcours documenté</h4>
+<dl class="swarm-stats">
+<div>
+<dt data-i18n="swarm_order_1">Unités au départ</dt>
+<dd class="swarm-stat-value"><strong>100</strong></dd></div>
+<div>
+<dt data-i18n="swarm_order_2">Unités commandées</dt>
+<dd class="swarm-stat-value"><strong>10</strong></dd></div>
+<div>
+<dt data-i18n="swarm_order_3">Unités livrées</dt>
+<dd class="swarm-stat-value"><strong>10/10</strong></dd></div>
+<div>
+<dt data-i18n="swarm_order_4">Unités restantes</dt>
+<dd class="swarm-stat-value"><strong>90</strong></dd></div>
+<div>
+<dt data-i18n="swarm_order_5">Crédits de recette simulée</dt>
+<dd class="swarm-stat-value"><strong>120</strong></dd></div>
+</dl>
+</div></section>
+<section class="section case-section section-alt" id="flotte">
+<div class="container">
+<div class="section-heading">
+<h3 data-i18n="swarm_flotte">Une flotte soumise à des autorisations</h3>
+<p data-i18n="swarm_flotte_lead" class="section-subtitle">Chaque robot peut recevoir des droits par produit et par emplacement. Le moteur tient compte de ces règles avant d’affecter une mission.</p>
+</div>
+<div class="case-carousel case-image-carousel swarm-carousel" data-carousel role="region" aria-label="Gestion et autorisations de la flotte" data-i18n-label="swarm_fleet_deck_region" tabindex="0">
+<div class="case-slides">
+<figure class="case-slide" data-slide>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/04_Gestion_Flotte/01_Flotte_cartographiee.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/04_Gestion_Flotte/01_Flotte_cartographiee.webp" width="1920" height="1080" alt="Flotte cartographiée" data-i18n-alt="swarm_fleet_deck_1_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_fleet_deck_1_title" data-slide-title>Flotte cartographiée</h4>
+<p data-i18n="swarm_fleet_deck_1_caption">La carte situe les robots auprès des rayonnages, des dépôts et des bornes.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/04_Gestion_Flotte/02_Flotte_liste_et_actions.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/04_Gestion_Flotte/02_Flotte_liste_et_actions.webp" width="1920" height="1080" alt="Liste et actions de gestion" data-i18n-alt="swarm_fleet_deck_2_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_fleet_deck_2_title" data-slide-title>Liste et actions de gestion</h4>
+<p data-i18n="swarm_fleet_deck_2_caption">La liste rassemble les batteries, états et missions, ainsi que les actions de gestion.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/04_Gestion_Flotte/03_Selection_multiple_rayonnages.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/04_Gestion_Flotte/03_Selection_multiple_rayonnages.webp" width="1920" height="1080" alt="Rayonnages autorisés" data-i18n-alt="swarm_fleet_deck_3_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_fleet_deck_3_title" data-slide-title>Rayonnages autorisés</h4>
+<p data-i18n="swarm_fleet_deck_3_caption">L’écran permet de sélectionner plusieurs rayonnages accessibles pour un robot.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/04_Gestion_Flotte/04_Autorisation_produit_R001.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/04_Gestion_Flotte/04_Autorisation_produit_R001.webp" width="1920" height="1080" alt="Autorisation de R001" data-i18n-alt="swarm_fleet_deck_4_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_fleet_deck_4_title" data-slide-title>Autorisation de R001</h4>
+<p data-i18n="swarm_fleet_deck_4_caption">R001 est configuré pour ne récupérer qu’une référence autorisée, ici Coca-Cola.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/04_Gestion_Flotte/05_R001_refuse_pour_Fanta.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/04_Gestion_Flotte/05_R001_refuse_pour_Fanta.webp" width="1920" height="1080" alt="Refus d’une mission incompatible" data-i18n-alt="swarm_fleet_deck_5_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_fleet_deck_5_title" data-slide-title>Refus d’une mission incompatible</h4>
+<p data-i18n="swarm_fleet_deck_5_caption">Une commande Fanta imposée à R001 est refusée car le produit est hors de son périmètre.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/04_Gestion_Flotte/06_Fanta_livre_par_robots_compatibles.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/04_Gestion_Flotte/06_Fanta_livre_par_robots_compatibles.webp" width="1920" height="1080" alt="Affectation compatible" data-i18n-alt="swarm_fleet_deck_6_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_fleet_deck_6_title" data-slide-title>Affectation compatible</h4>
+<p data-i18n="swarm_fleet_deck_6_caption">La commande Fanta est ensuite prise en charge par des robots autorisés.</p>
+</figcaption></figure>
+</div><div class="case-carousel-controls">
+<button class="cf-arrow" type="button" data-prev aria-label="Capture précédente" data-i18n-label="swarm_previous_image">←</button>
+<div class="case-carousel-position"><span class="cf-counter" data-count aria-hidden="true">1 / 6</span>
+<div class="cf-dots" role="group" aria-label="Choisir une capture" data-i18n-label="swarm_image_choices">
+<button type="button" data-go="0" aria-label="Capture 1 · Flotte cartographiée" data-i18n-label="swarm_fleet_deck_select_1" aria-current="true"></button>
+<button type="button" data-go="1" aria-label="Capture 2 · Liste et actions de gestion" data-i18n-label="swarm_fleet_deck_select_2" aria-current="false"></button>
+<button type="button" data-go="2" aria-label="Capture 3 · Rayonnages autorisés" data-i18n-label="swarm_fleet_deck_select_3" aria-current="false"></button>
+<button type="button" data-go="3" aria-label="Capture 4 · Autorisation de R001" data-i18n-label="swarm_fleet_deck_select_4" aria-current="false"></button>
+<button type="button" data-go="4" aria-label="Capture 5 · Refus d’une mission incompatible" data-i18n-label="swarm_fleet_deck_select_5" aria-current="false"></button>
+<button type="button" data-go="5" aria-label="Capture 6 · Affectation compatible" data-i18n-label="swarm_fleet_deck_select_6" aria-current="false"></button>
+</div>
+</div><button class="cf-arrow" type="button" data-next aria-label="Capture suivante" data-i18n-label="swarm_next_image">→</button>
+<span data-i18n="swarm_enlarge_hint" class="swarm-zoom-hint">Sélectionner l’image pour l’agrandir</span>
+<span class="case-visually-hidden" data-slide-status role="status"></span></div></div>
+<p data-i18n="swarm_fleet_result" class="swarm-note">Une autorisation enregistrée dans l’interface influence les affectations du moteur. Le scénario montre le refus d’une affectation imposée puis la prise en charge compatible.</p>
+</div></section>
+<section class="section case-section" id="copilot">
+<div class="container">
+<div class="section-heading">
+<h3 data-i18n="swarm_copilot">SWARM Copilot, assistant opérationnel</h3>
+</div>
+<div class="case-prose">
+<p data-i18n="swarm_copilot_context_1">SWARM Copilot s’appuie sur un parseur local d’intentions en français et réutilise les services métier. Codex intervient dans le développement. Le traitement des demandes de l’application est assuré par des règles locales.</p>
+</div>
+<ol class="swarm-process">
+<li data-i18n="swarm_copilot_process_1">Demande utilisateur</li>
+<li data-i18n="swarm_copilot_process_2">Intention identifiée</li>
+<li data-i18n="swarm_copilot_process_3">Règles vérifiées</li>
+<li data-i18n="swarm_copilot_process_4">Action préparée</li>
+<li data-i18n="swarm_copilot_process_5">Confirmation si nécessaire</li>
+<li data-i18n="swarm_copilot_process_6">Exécution dans le moteur</li>
+</ol>
+<div class="case-carousel case-image-carousel swarm-carousel" data-carousel role="region" aria-label="Parcours de SWARM Copilot" data-i18n-label="swarm_copilot_deck_region" tabindex="0">
+<div class="case-slides">
+<figure class="case-slide" data-slide>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/09_Copilot/01_Recherche_stock_Copilot.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/09_Copilot/01_Recherche_stock_Copilot.webp" width="1920" height="1080" alt="Recherche de stock" data-i18n-alt="swarm_copilot_deck_1_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_copilot_deck_1_title" data-slide-title>Recherche de stock</h4>
+<p data-i18n="swarm_copilot_deck_1_caption">L’assistant retrouve une référence dans le catalogue et indique ses emplacements.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/09_Copilot/02_Apercu_commande_avant_confirmation.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/09_Copilot/02_Apercu_commande_avant_confirmation.webp" width="1920" height="1080" alt="Commande préparée" data-i18n-alt="swarm_copilot_deck_2_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_copilot_deck_2_title" data-slide-title>Commande préparée</h4>
+<p data-i18n="swarm_copilot_deck_2_caption">La demande interprétée est transformée en aperçu avant d’engager l’opération.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/09_Copilot/03_Commande_Copilot_confirmee.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/09_Copilot/03_Commande_Copilot_confirmee.webp" width="1920" height="1080" alt="Confirmation de l’utilisateur" data-i18n-alt="swarm_copilot_deck_3_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_copilot_deck_3_title" data-slide-title>Confirmation de l’utilisateur</h4>
+<p data-i18n="swarm_copilot_deck_3_caption">La confirmation déclenche l’opération dans le moteur via les services métier.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/09_Copilot/04_Demande_ambigue_refusee.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/09_Copilot/04_Demande_ambigue_refusee.webp" width="1920" height="1080" alt="Instruction ambiguë" data-i18n-alt="swarm_copilot_deck_4_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_copilot_deck_4_title" data-slide-title>Instruction ambiguë</h4>
+<p data-i18n="swarm_copilot_deck_4_caption">Une demande insuffisamment précise est refusée. L’état reste intact.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/09_Copilot/05_Robots_disponibles_Copilot.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/09_Copilot/05_Robots_disponibles_Copilot.webp" width="1920" height="1080" alt="Consultation de la flotte" data-i18n-alt="swarm_copilot_deck_5_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_copilot_deck_5_title" data-slide-title>Consultation de la flotte</h4>
+<p data-i18n="swarm_copilot_deck_5_caption">L’assistant retrouve les robots disponibles et présente leurs informations.</p>
+</figcaption></figure>
+</div><div class="case-carousel-controls">
+<button class="cf-arrow" type="button" data-prev aria-label="Capture précédente" data-i18n-label="swarm_previous_image">←</button>
+<div class="case-carousel-position"><span class="cf-counter" data-count aria-hidden="true">1 / 5</span>
+<div class="cf-dots" role="group" aria-label="Choisir une capture" data-i18n-label="swarm_image_choices">
+<button type="button" data-go="0" aria-label="Capture 1 · Recherche de stock" data-i18n-label="swarm_copilot_deck_select_1" aria-current="true"></button>
+<button type="button" data-go="1" aria-label="Capture 2 · Commande préparée" data-i18n-label="swarm_copilot_deck_select_2" aria-current="false"></button>
+<button type="button" data-go="2" aria-label="Capture 3 · Confirmation de l’utilisateur" data-i18n-label="swarm_copilot_deck_select_3" aria-current="false"></button>
+<button type="button" data-go="3" aria-label="Capture 4 · Instruction ambiguë" data-i18n-label="swarm_copilot_deck_select_4" aria-current="false"></button>
+<button type="button" data-go="4" aria-label="Capture 5 · Consultation de la flotte" data-i18n-label="swarm_copilot_deck_select_5" aria-current="false"></button>
+</div>
+</div><button class="cf-arrow" type="button" data-next aria-label="Capture suivante" data-i18n-label="swarm_next_image">→</button>
+<span data-i18n="swarm_enlarge_hint" class="swarm-zoom-hint">Sélectionner l’image pour l’agrandir</span>
+<span class="case-visually-hidden" data-slide-status role="status"></span></div></div>
+</div></section>
+<section class="section case-section section-alt" id="configuration">
+<div class="container">
+<div class="section-heading">
+<h3 data-i18n="swarm_configuration">Configurer et restaurer l’entrepôt</h3>
+<p data-i18n="swarm_configuration_lead" class="section-subtitle">Le plan est configurable. Modifier l’infrastructure permet d’observer d’autres contraintes de budget et de circulation.</p>
+</div>
+<div class="case-carousel case-image-carousel swarm-carousel" data-carousel role="region" aria-label="Configuration de l’environnement" data-i18n-label="swarm_configuration_deck_region" tabindex="0">
+<div class="case-slides">
+<figure class="case-slide" data-slide>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/10_Configuration_Environnement/01_Vue_immersive.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/10_Configuration_Environnement/01_Vue_immersive.webp" width="1920" height="1080" alt="Vue immersive" data-i18n-alt="swarm_configuration_deck_1_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_configuration_deck_1_title" data-slide-title>Vue immersive</h4>
+<p data-i18n="swarm_configuration_deck_1_caption">La carte agrandie facilite l’observation des robots et de leurs opérations.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/10_Configuration_Environnement/02_Editeur_amenagement_et_budget.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/10_Configuration_Environnement/02_Editeur_amenagement_et_budget.webp" width="1920" height="1080" alt="Éditeur d’environnement" data-i18n-alt="swarm_configuration_deck_2_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_configuration_deck_2_title" data-slide-title>Éditeur d’environnement</h4>
+<p data-i18n="swarm_configuration_deck_2_caption">L’éditeur permet d’ajouter robots, rayonnages, bornes, dépôts et obstacles. Ces choix influencent le budget et la circulation.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/10_Configuration_Environnement/03_Parametres_sauvegarde_et_scenarios.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/10_Configuration_Environnement/03_Parametres_sauvegarde_et_scenarios.webp" width="1920" height="1080" alt="Paramètres et sauvegarde" data-i18n-alt="swarm_configuration_deck_3_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_configuration_deck_3_title" data-slide-title>Paramètres et sauvegarde</h4>
+<p data-i18n="swarm_configuration_deck_3_caption">Les options règlent la simulation et permettent d’enregistrer l’état courant.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/10_Configuration_Environnement/04_Mode_clair_carte_personnalisee.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/10_Configuration_Environnement/04_Mode_clair_carte_personnalisee.webp" width="1920" height="1080" alt="Thème clair de SWARM" data-i18n-alt="swarm_configuration_deck_4_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_configuration_deck_4_title" data-slide-title>Thème clair de SWARM</h4>
+<p data-i18n="swarm_configuration_deck_4_caption">L’interface de l’application en mode clair montre un plan personnalisé.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/10_Configuration_Environnement/05_Sauvegarde_restauree_en_pause.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/10_Configuration_Environnement/05_Sauvegarde_restauree_en_pause.webp" width="1920" height="1080" alt="Sauvegarde restaurée" data-i18n-alt="swarm_configuration_deck_5_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_configuration_deck_5_title" data-slide-title>Sauvegarde restaurée</h4>
+<p data-i18n="swarm_configuration_deck_5_caption">Le plan, les robots et l’état enregistré reviennent après rechargement, ici avec la simulation en pause.</p>
+</figcaption></figure>
+</div><div class="case-carousel-controls">
+<button class="cf-arrow" type="button" data-prev aria-label="Capture précédente" data-i18n-label="swarm_previous_image">←</button>
+<div class="case-carousel-position"><span class="cf-counter" data-count aria-hidden="true">1 / 5</span>
+<div class="cf-dots" role="group" aria-label="Choisir une capture" data-i18n-label="swarm_image_choices">
+<button type="button" data-go="0" aria-label="Capture 1 · Vue immersive" data-i18n-label="swarm_configuration_deck_select_1" aria-current="true"></button>
+<button type="button" data-go="1" aria-label="Capture 2 · Éditeur d’environnement" data-i18n-label="swarm_configuration_deck_select_2" aria-current="false"></button>
+<button type="button" data-go="2" aria-label="Capture 3 · Paramètres et sauvegarde" data-i18n-label="swarm_configuration_deck_select_3" aria-current="false"></button>
+<button type="button" data-go="3" aria-label="Capture 4 · Thème clair de SWARM" data-i18n-label="swarm_configuration_deck_select_4" aria-current="false"></button>
+<button type="button" data-go="4" aria-label="Capture 5 · Sauvegarde restaurée" data-i18n-label="swarm_configuration_deck_select_5" aria-current="false"></button>
+</div>
+</div><button class="cf-arrow" type="button" data-next aria-label="Capture suivante" data-i18n-label="swarm_next_image">→</button>
+<span data-i18n="swarm_enlarge_hint" class="swarm-zoom-hint">Sélectionner l’image pour l’agrandir</span>
+<span class="case-visually-hidden" data-slide-status role="status"></span></div></div>
+<p data-i18n="swarm_storage_limit" class="swarm-note">La sauvegarde JSON est conservée dans le stockage local du navigateur utilisé. La restauration s’effectue sur ce même navigateur.</p>
+</div></section>
+</section>
+<section class="swarm-chapter" id="experimentation" aria-labelledby="swarm-heading-experimentation">
+<header class="swarm-chapter-heading"><div class="container">
+<h2 data-i18n="swarm_experimentation_chapter" id="swarm-heading-experimentation">Algorithmique et expérimentation</h2>
+<a data-i18n="swarm_back_contents" href="#swarm-sommaire" class="swarm-back">Sommaire ↑</a>
+</div></header>
+<nav class="swarm-local-index" aria-label="Rubriques d’expérimentation" data-i18n-label="swarm_experiment_links">
+  <div class="container">
+    <a href="#navigation-astar" data-i18n="swarm_jump_astar">Navigation A*</a>
+    <a href="#lab">SWARM Lab</a>
+    <a href="#arena">SWARM Arena</a>
+    <a href="#analytics">Analytics</a>
+  </div>
+</nav>
+<section class="section case-section" id="navigation-astar">
+<div class="container">
+<div class="section-heading">
+<h3 data-i18n="swarm_navigation-astar">A* et navigation autonome</h3>
+</div>
+<div class="swarm-routing-intro">
+<div class="case-prose">
+<p data-i18n="swarm_routing_1">Le moteur représente l’entrepôt par une grille de 24 × 16 cases. Les robots se déplacent horizontalement ou verticalement et évitent les équipements solides, les obstacles et les positions occupées.</p>
+<p data-i18n="swarm_routing_2">A* combine le coût déjà parcouru et une estimation du trajet restant. La distance de Manhattan additionne les écarts horizontal et vertical. Un changement de la carte peut déclencher un nouveau calcul. La coordination reste locale et dépend des passages disponibles.</p>
+</div>
+<aside class="info-card swarm-formula">
+<code>f(n) = g(n) + h(n)</code>
+<ul class="swarm-formula-terms">
+<li data-i18n="swarm_formula_1">g(n) · coût déjà parcouru</li>
+<li data-i18n="swarm_formula_2">h(n) · coût restant estimé</li>
+<li data-i18n="swarm_formula_3">f(n) · coût total estimé</li>
+</ul>
+</aside></div>
+<div class="swarm-comparison" role="group" aria-label="Comparaison du trajet avant et après ajout d’obstacle" data-i18n-label="swarm_before_after">
+<figure class="swarm-frame">
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/05_Algorithmique_Navigation/01_Astar_trajet_avant_obstacle.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/05_Algorithmique_Navigation/01_Astar_trajet_avant_obstacle.webp" width="1920" height="1080" alt="Avant · trajet initial" data-i18n-alt="swarm_path_before_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_path_before_title">Avant · trajet initial</h4>
+<p data-i18n="swarm_path_before_caption">R001 suit un itinéraire calculé sur le plan avant l’ajout de l’obstacle.</p>
+</figcaption></figure>
+<figure class="swarm-frame">
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/05_Algorithmique_Navigation/02_Astar_detour_apres_obstacle.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/05_Algorithmique_Navigation/02_Astar_detour_apres_obstacle.webp" width="1920" height="1080" alt="Après · détour recalculé" data-i18n-alt="swarm_path_after_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_path_after_title">Après · détour recalculé</h4>
+<p data-i18n="swarm_path_after_caption">La nouvelle contrainte de circulation apparaît sur la carte et A* recalcule un détour.</p>
+</figcaption></figure>
+</div>
+<div class="case-carousel case-image-carousel swarm-carousel" data-carousel role="region" aria-label="Poursuite de mission et recharge" data-i18n-label="swarm_astar_deck_region" tabindex="0">
+<div class="case-slides">
+<figure class="case-slide" data-slide>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/05_Algorithmique_Navigation/03_Poursuite_apres_recalcul.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/05_Algorithmique_Navigation/03_Poursuite_apres_recalcul.webp" width="1920" height="1080" alt="Poursuite après recalcul" data-i18n-alt="swarm_astar_deck_1_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_astar_deck_1_title" data-slide-title>Poursuite après recalcul</h4>
+<p data-i18n="swarm_astar_deck_1_caption">Le même robot poursuit sa mission en empruntant le nouvel itinéraire.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/05_Algorithmique_Navigation/04_Station_recharge_en_service.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/05_Algorithmique_Navigation/04_Station_recharge_en_service.webp" width="1920" height="1080" alt="Stations de recharge" data-i18n-alt="swarm_astar_deck_2_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_astar_deck_2_title" data-slide-title>Stations de recharge</h4>
+<p data-i18n="swarm_astar_deck_2_caption">L’écran des stations permet d’observer les robots en charge et l’état des équipements.</p>
+</figcaption></figure>
+</div><div class="case-carousel-controls">
+<button class="cf-arrow" type="button" data-prev aria-label="Capture précédente" data-i18n-label="swarm_previous_image">←</button>
+<div class="case-carousel-position"><span class="cf-counter" data-count aria-hidden="true">1 / 2</span>
+<div class="cf-dots" role="group" aria-label="Choisir une capture" data-i18n-label="swarm_image_choices">
+<button type="button" data-go="0" aria-label="Capture 1 · Poursuite après recalcul" data-i18n-label="swarm_astar_deck_select_1" aria-current="true"></button>
+<button type="button" data-go="1" aria-label="Capture 2 · Stations de recharge" data-i18n-label="swarm_astar_deck_select_2" aria-current="false"></button>
+</div>
+</div><button class="cf-arrow" type="button" data-next aria-label="Capture suivante" data-i18n-label="swarm_next_image">→</button>
+<span data-i18n="swarm_enlarge_hint" class="swarm-zoom-hint">Sélectionner l’image pour l’agrandir</span>
+<span class="case-visually-hidden" data-slide-status role="status"></span></div></div>
+<p data-i18n="swarm_routing_scope" class="swarm-note">Les captures démontrent le détour et montrent la recharge comme mécanisme distinct. La reprise intégrale d’une même commande après une recharge complète n’a pas été isolée.</p>
+<p data-i18n="swarm_routing_skills" class="swarm-note">Compétences illustrées · recherche sur graphes, heuristiques, coordination locale et adaptation à un environnement évolutif.</p>
+</div></section>
+<section class="section case-section section-alt" id="lab">
+<div class="container">
+<div class="section-heading">
+<h3 data-i18n="swarm_lab">SWARM Lab · incidents et résilience</h3>
+<p data-i18n="swarm_lab_lead" class="section-subtitle">Le laboratoire injecte des incidents dans le moteur pour observer leurs effets et évaluer des actions correctives.</p>
+</div>
+<ul class="swarm-incident-list">
+<li data-i18n="swarm_incident_1">Robot en panne</li>
+<li data-i18n="swarm_incident_2">Batterie critique</li>
+<li data-i18n="swarm_incident_3">Passage bloqué</li>
+<li data-i18n="swarm_incident_4">Pic de commandes</li>
+<li data-i18n="swarm_incident_5">Rupture de stock</li>
+<li data-i18n="swarm_incident_6">Borne saturée</li>
+<li data-i18n="swarm_incident_7">Dépôt inaccessible</li>
+<li data-i18n="swarm_incident_8">Robot immobilisé</li>
+<li data-i18n="swarm_incident_9">Pannes simultanées</li>
+<li data-i18n="swarm_incident_10">Zone interdite</li>
+</ul>
+<div class="case-carousel case-image-carousel swarm-carousel" data-carousel role="region" aria-label="Scénarios d’incidents du Lab" data-i18n-label="swarm_lab_deck_region" tabindex="0">
+<div class="cf-profile-tabs swarm-carousel-groups" role="group" aria-label="Sélectionner un scénario" data-i18n-label="swarm_lab_deck_group">
+<button data-i18n="swarm_lab_deck_group_0" type="button" data-go="0" data-go-through="2" aria-current="true">Avant prélèvement</button>
+<button data-i18n="swarm_lab_deck_group_1" type="button" data-go="3" data-go-through="4" aria-current="false">Après prélèvement</button>
+<button data-i18n="swarm_lab_deck_group_2" type="button" data-go="5" data-go-through="5" aria-current="false">Batterie critique</button>
+</div>
+<div class="case-slides">
+<figure class="case-slide" data-slide>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/06_Lab_Incidents/01_Configurer_panne_avant_prelevement.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/06_Lab_Incidents/01_Configurer_panne_avant_prelevement.webp" width="1920" height="1080" alt="Avant prélèvement · préparer la panne" data-i18n-alt="swarm_lab_deck_1_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_lab_deck_1_title" data-slide-title>Avant prélèvement · préparer la panne</h4>
+<p data-i18n="swarm_lab_deck_1_caption">Le Lab introduit une panne ciblée sur un robot qui n’a pas encore récupéré de colis.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/06_Lab_Incidents/02_Panne_sans_colis_reservation_liberee.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/06_Lab_Incidents/02_Panne_sans_colis_reservation_liberee.webp" width="1920" height="1080" alt="Avant prélèvement · libérer la réservation" data-i18n-alt="swarm_lab_deck_2_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_lab_deck_2_title" data-slide-title>Avant prélèvement · libérer la réservation</h4>
+<p data-i18n="swarm_lab_deck_2_caption">Le robot est arrêté. Les marchandises sont encore en rayon et la réservation peut être libérée pour réaffecter la mission.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/06_Lab_Incidents/03_Panne_resolue_apres_reparation.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/06_Lab_Incidents/03_Panne_resolue_apres_reparation.webp" width="1920" height="1080" alt="Avant prélèvement · réparer" data-i18n-alt="swarm_lab_deck_3_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_lab_deck_3_title" data-slide-title>Avant prélèvement · réparer</h4>
+<p data-i18n="swarm_lab_deck_3_caption">La réparation résout l’incident et rend le robot à nouveau disponible dans la simulation.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/06_Lab_Incidents/04_Immobilisation_avec_colis.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/06_Lab_Incidents/04_Immobilisation_avec_colis.webp" width="1920" height="1080" alt="Après prélèvement · immobiliser" data-i18n-alt="swarm_lab_deck_4_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_lab_deck_4_title" data-slide-title>Après prélèvement · immobiliser</h4>
+<p data-i18n="swarm_lab_deck_4_caption">Le robot s’arrête alors qu’une unité est déjà sortie du stock physique. Le colis reste lié au robot.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/06_Lab_Incidents/05_Reparation_et_colis_conserve.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/06_Lab_Incidents/05_Reparation_et_colis_conserve.webp" width="1920" height="1080" alt="Après prélèvement · préserver le colis" data-i18n-alt="swarm_lab_deck_5_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_lab_deck_5_title" data-slide-title>Après prélèvement · préserver le colis</h4>
+<p data-i18n="swarm_lab_deck_5_caption">La réparation conserve la marchandise transportée et préserve le lien avec la commande, ce qui évite perte et duplication.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/06_Lab_Incidents/06_Batterie_critique_diagnostic.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/06_Lab_Incidents/06_Batterie_critique_diagnostic.webp" width="1920" height="1080" alt="Batterie critique · diagnostiquer" data-i18n-alt="swarm_lab_deck_6_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_lab_deck_6_title" data-slide-title>Batterie critique · diagnostiquer</h4>
+<p data-i18n="swarm_lab_deck_6_caption">Le diagnostic expose la contrainte d’autonomie et aide à examiner les actions possibles.</p>
+</figcaption></figure>
+</div><div class="case-carousel-controls">
+<button class="cf-arrow" type="button" data-prev aria-label="Capture précédente" data-i18n-label="swarm_previous_image">←</button>
+<div class="case-carousel-position"><span class="cf-counter" data-count aria-hidden="true">1 / 6</span>
+<div class="cf-dots" role="group" aria-label="Choisir une capture" data-i18n-label="swarm_image_choices">
+<button type="button" data-go="0" aria-label="Capture 1 · Avant prélèvement · préparer la panne" data-i18n-label="swarm_lab_deck_select_1" aria-current="true"></button>
+<button type="button" data-go="1" aria-label="Capture 2 · Avant prélèvement · libérer la réservation" data-i18n-label="swarm_lab_deck_select_2" aria-current="false"></button>
+<button type="button" data-go="2" aria-label="Capture 3 · Avant prélèvement · réparer" data-i18n-label="swarm_lab_deck_select_3" aria-current="false"></button>
+<button type="button" data-go="3" aria-label="Capture 4 · Après prélèvement · immobiliser" data-i18n-label="swarm_lab_deck_select_4" aria-current="false"></button>
+<button type="button" data-go="4" aria-label="Capture 5 · Après prélèvement · préserver le colis" data-i18n-label="swarm_lab_deck_select_5" aria-current="false"></button>
+<button type="button" data-go="5" aria-label="Capture 6 · Batterie critique · diagnostiquer" data-i18n-label="swarm_lab_deck_select_6" aria-current="false"></button>
+</div>
+</div><button class="cf-arrow" type="button" data-next aria-label="Capture suivante" data-i18n-label="swarm_next_image">→</button>
+<span data-i18n="swarm_enlarge_hint" class="swarm-zoom-hint">Sélectionner l’image pour l’agrandir</span>
+<span class="case-visually-hidden" data-slide-status role="status"></span></div></div>
+<ul class="swarm-cards swarm-cards-two" role="list">
+<li class="info-card">
+<h4 data-i18n="swarm_lab_result_1">Avant prélèvement</h4>
+<p data-i18n="swarm_lab_result_1_text">La réservation peut être libérée et la mission réaffectée.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_lab_result_2">Après prélèvement</h4>
+<p data-i18n="swarm_lab_result_2_text">Le colis reste avec le robot. Sa réparation préserve le lien avec la commande.</p>
+</li>
+</ul>
+</div></section>
+<section class="section case-section" id="arena">
+<div class="container">
+<div class="section-heading">
+<h3 data-i18n="swarm_arena">SWARM Arena · évaluer les stratégies</h3>
+</div>
+<div class="case-prose">
+<p data-i18n="swarm_arena_protocol_1">Deux moteurs indépendants démarrent avec le même plan, les mêmes stocks et commandes, la même flotte et le même horizon de simulation. La stratégie d’affectation est la variable principale. Les mesures proviennent de l’activité de chaque moteur.</p>
+</div>
+<ul class="swarm-cards swarm-entities" role="list">
+<li class="info-card">
+<h4 data-i18n="swarm_strategy_1">Sprint</h4>
+<p data-i18n="swarm_strategy_1_text">Privilégie la proximité du robot avec le point de prélèvement.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_strategy_2">Smart Balance</h4>
+<p data-i18n="swarm_strategy_2_text">Combine distance et batterie restante.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_strategy_3">Eco Drive</h4>
+<p data-i18n="swarm_strategy_3_text">Privilégie les missions dont l’énergie estimée est plus faible.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_strategy_4">Priority First</h4>
+<p data-i18n="swarm_strategy_4_text">Traite les commandes urgentes avant les autres.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_strategy_5">Battery Guardian</h4>
+<p data-i18n="swarm_strategy_5_text">Tient compte de la réserve d’autonomie et du retour à une borne.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_strategy_6">Fleet Fairness</h4>
+<p data-i18n="swarm_strategy_6_text">Tient compte du travail déjà attribué pour mieux répartir les missions.</p>
+</li>
+</ul>
+<div class="case-carousel case-image-carousel swarm-carousel" data-carousel role="region" aria-label="Captures de SWARM Arena" data-i18n-label="swarm_arena_deck_region" tabindex="0">
+<div class="case-slides">
+<figure class="case-slide" data-slide>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/07_Arena_Strategies/01_Conditions_et_strategies_Sprint_Priority.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/07_Arena_Strategies/01_Conditions_et_strategies_Sprint_Priority.webp" width="1920" height="1080" alt="Préparer un duel" data-i18n-alt="swarm_arena_deck_1_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_arena_deck_1_title" data-slide-title>Préparer un duel</h4>
+<p data-i18n="swarm_arena_deck_1_caption">Le choix des stratégies intervient après la définition du scénario et de la durée commune.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/07_Arena_Strategies/02_Duel_urgences_en_cours.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/07_Arena_Strategies/02_Duel_urgences_en_cours.webp" width="1920" height="1080" alt="Observer deux simulations" data-i18n-alt="swarm_arena_deck_2_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_arena_deck_2_title" data-slide-title>Observer deux simulations</h4>
+<p data-i18n="swarm_arena_deck_2_caption">Deux entrepôts avancent en parallèle. Le suivi montre comment les affectations divergent à partir d’un même état.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/07_Arena_Strategies/03_Rapport_urgences.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/07_Arena_Strategies/03_Rapport_urgences.webp" width="1920" height="1080" alt="Comparer le traitement des urgences" data-i18n-alt="swarm_arena_deck_3_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_arena_deck_3_title" data-slide-title>Comparer le traitement des urgences</h4>
+<p data-i18n="swarm_arena_deck_3_caption">Le rapport Sprint / Priority First met en regard les livraisons urgentes, le débit total et l’énergie simulée.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/07_Arena_Strategies/04_Rapport_energie_Sprint_Eco.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/07_Arena_Strategies/04_Rapport_energie_Sprint_Eco.webp" width="1920" height="1080" alt="Comparer la consommation" data-i18n-alt="swarm_arena_deck_4_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_arena_deck_4_title" data-slide-title>Comparer la consommation</h4>
+<p data-i18n="swarm_arena_deck_4_caption">Le rapport Sprint / Eco Drive met en relation énergie totale et volume livré. L’interface arrondit les valeurs d’énergie.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/07_Arena_Strategies/05_Rapport_autonomie_Balance_Guardian.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/07_Arena_Strategies/05_Rapport_autonomie_Balance_Guardian.webp" width="1920" height="1080" alt="Examiner l’autonomie" data-i18n-alt="swarm_arena_deck_5_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_arena_deck_5_title" data-slide-title>Examiner l’autonomie</h4>
+<p data-i18n="swarm_arena_deck_5_caption">Smart Balance et Battery Guardian illustrent une comparaison axée sur l’autonomie.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/07_Arena_Strategies/06_Rapport_equite_Sprint_Fairness.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/07_Arena_Strategies/06_Rapport_equite_Sprint_Fairness.webp" width="1920" height="1080" alt="Mesurer l’équité" data-i18n-alt="swarm_arena_deck_6_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_arena_deck_6_title" data-slide-title>Mesurer l’équité</h4>
+<p data-i18n="swarm_arena_deck_6_caption">Le duel Sprint / Fleet Fairness compare la répartition des livraisons et les autres indicateurs, dont l’indice de Jain.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/07_Arena_Strategies/07_Repartition_des_missions_par_robot.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/07_Arena_Strategies/07_Repartition_des_missions_par_robot.webp" width="1920" height="1080" alt="Détailler le travail par robot" data-i18n-alt="swarm_arena_deck_7_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_arena_deck_7_title" data-slide-title>Détailler le travail par robot</h4>
+<p data-i18n="swarm_arena_deck_7_caption">Le détail par robot permet de voir quelles machines contribuent aux résultats agrégés.</p>
+</figcaption></figure>
+<figure class="case-slide" data-slide hidden>
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/07_Arena_Strategies/08_Rapport_strategies_identiques.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/07_Arena_Strategies/08_Rapport_strategies_identiques.webp" width="1920" height="1080" alt="Rejouer les mêmes stratégies" data-i18n-alt="swarm_arena_deck_8_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_arena_deck_8_title" data-slide-title>Rejouer les mêmes stratégies</h4>
+<p data-i18n="swarm_arena_deck_8_caption">Deux équipes Priority First sont comparées à partir du même état initial. Le rejeu documenté a reproduit chaque ligne du rapport.</p>
+</figcaption></figure>
+</div><div class="case-carousel-controls">
+<button class="cf-arrow" type="button" data-prev aria-label="Capture précédente" data-i18n-label="swarm_previous_image">←</button>
+<div class="case-carousel-position"><span class="cf-counter" data-count aria-hidden="true">1 / 8</span>
+<div class="cf-dots" role="group" aria-label="Choisir une capture" data-i18n-label="swarm_image_choices">
+<button type="button" data-go="0" aria-label="Capture 1 · Préparer un duel" data-i18n-label="swarm_arena_deck_select_1" aria-current="true"></button>
+<button type="button" data-go="1" aria-label="Capture 2 · Observer deux simulations" data-i18n-label="swarm_arena_deck_select_2" aria-current="false"></button>
+<button type="button" data-go="2" aria-label="Capture 3 · Comparer le traitement des urgences" data-i18n-label="swarm_arena_deck_select_3" aria-current="false"></button>
+<button type="button" data-go="3" aria-label="Capture 4 · Comparer la consommation" data-i18n-label="swarm_arena_deck_select_4" aria-current="false"></button>
+<button type="button" data-go="4" aria-label="Capture 5 · Examiner l’autonomie" data-i18n-label="swarm_arena_deck_select_5" aria-current="false"></button>
+<button type="button" data-go="5" aria-label="Capture 6 · Mesurer l’équité" data-i18n-label="swarm_arena_deck_select_6" aria-current="false"></button>
+<button type="button" data-go="6" aria-label="Capture 7 · Détailler le travail par robot" data-i18n-label="swarm_arena_deck_select_7" aria-current="false"></button>
+<button type="button" data-go="7" aria-label="Capture 8 · Rejouer les mêmes stratégies" data-i18n-label="swarm_arena_deck_select_8" aria-current="false"></button>
+</div>
+</div><button class="cf-arrow" type="button" data-next aria-label="Capture suivante" data-i18n-label="swarm_next_image">→</button>
+<span data-i18n="swarm_enlarge_hint" class="swarm-zoom-hint">Sélectionner l’image pour l’agrandir</span>
+<span class="case-visually-hidden" data-slide-status role="status"></span></div></div>
+<h4 data-i18n="swarm_arena_metrics" class="swarm-subheading">Comparer plusieurs dimensions</h4>
+<p data-i18n="swarm_arena_metric_list" class="swarm-note">Arena suit les commandes terminées et urgentes, le temps moyen de préparation, la distance, l’énergie simulée, l’attente, les coûts et le travail par robot. L’indice de Jain résume l’équité des livraisons. Une valeur proche de 1 indique une répartition plus homogène.</p>
+<h4 data-i18n="swarm_arena_chart_title" class="swarm-subheading">Deux benchmarks documentés</h4>
+<div class="swarm-benchmarks">
+<figure class="swarm-benchmark info-card">
+<figcaption>
+<h4 data-i18n="swarm_urgency_title">Commandes urgentes</h4>
+<p data-i18n="swarm_urgency_window">100 commandes · 60 secondes simulées</p>
+</figcaption>
+<div class="swarm-bar-group">
+<h5 data-i18n="swarm_urgency_metric_0">Commandes terminées</h5>
+<div class="swarm-bar-axis" aria-hidden="true"><span>0</span><span>100</span></div>
+<dl class="swarm-bar-rows">
+<div class="swarm-bar-row"><dt>Sprint</dt><dd>
+<span class="swarm-bar-track" aria-hidden="true"><span style="--value:30.000%"></span></span>
+<span data-i18n="swarm_urgency_value_0_0" class="swarm-bar-value">30</span>
+</dd></div>
+<div class="swarm-bar-row"><dt>Priority First</dt><dd>
+<span class="swarm-bar-track" aria-hidden="true"><span style="--value:32.000%"></span></span>
+<span data-i18n="swarm_urgency_value_0_1" class="swarm-bar-value">32</span>
+</dd></div>
+</dl></div>
+<div class="swarm-bar-group">
+<h5 data-i18n="swarm_urgency_metric_1">Commandes urgentes terminées</h5>
+<div class="swarm-bar-axis" aria-hidden="true"><span>0</span><span>100</span></div>
+<dl class="swarm-bar-rows">
+<div class="swarm-bar-row"><dt>Sprint</dt><dd>
+<span class="swarm-bar-track" aria-hidden="true"><span style="--value:0.000%"></span></span>
+<span data-i18n="swarm_urgency_value_1_0" class="swarm-bar-value">0</span>
+</dd></div>
+<div class="swarm-bar-row"><dt>Priority First</dt><dd>
+<span class="swarm-bar-track" aria-hidden="true"><span style="--value:32.000%"></span></span>
+<span data-i18n="swarm_urgency_value_1_1" class="swarm-bar-value">32</span>
+</dd></div>
+</dl></div>
+<div class="swarm-bar-group">
+<h5 data-i18n="swarm_urgency_metric_2">Énergie simulée (unités)</h5>
+<div class="swarm-bar-axis" aria-hidden="true"><span>0</span><span>80</span></div>
+<dl class="swarm-bar-rows">
+<div class="swarm-bar-row"><dt>Sprint</dt><dd>
+<span class="swarm-bar-track" aria-hidden="true"><span style="--value:90.750%"></span></span>
+<span data-i18n="swarm_urgency_value_2_0" class="swarm-bar-value">72,60</span>
+</dd></div>
+<div class="swarm-bar-row"><dt>Priority First</dt><dd>
+<span class="swarm-bar-track" aria-hidden="true"><span style="--value:87.375%"></span></span>
+<span data-i18n="swarm_urgency_value_2_1" class="swarm-bar-value">69,90</span>
+</dd></div>
+</dl></div>
+<p data-i18n="swarm_urgency_reading" class="swarm-benchmark-reading">Dans ce scénario, Priority First traite 32 urgences et termine deux commandes de plus que Sprint. Cette conclusion dépend de la charge et du temps simulés.</p>
+</figure>
+<figure class="swarm-benchmark info-card">
+<figcaption>
+<h4 data-i18n="swarm_energy_title">Optimisation énergétique</h4>
+<p data-i18n="swarm_energy_window">50 commandes · 120 secondes simulées</p>
+</figcaption>
+<div class="swarm-bar-group">
+<h5 data-i18n="swarm_energy_metric_0">Commandes terminées</h5>
+<div class="swarm-bar-axis" aria-hidden="true"><span>0</span><span>50</span></div>
+<dl class="swarm-bar-rows">
+<div class="swarm-bar-row"><dt>Sprint</dt><dd>
+<span class="swarm-bar-track" aria-hidden="true"><span style="--value:36.000%"></span></span>
+<span data-i18n="swarm_energy_value_0_0" class="swarm-bar-value">18</span>
+</dd></div>
+<div class="swarm-bar-row"><dt>Eco Drive</dt><dd>
+<span class="swarm-bar-track" aria-hidden="true"><span style="--value:22.000%"></span></span>
+<span data-i18n="swarm_energy_value_0_1" class="swarm-bar-value">11</span>
+</dd></div>
+</dl></div>
+<div class="swarm-bar-group">
+<h5 data-i18n="swarm_energy_metric_1">Énergie simulée (unités)</h5>
+<div class="swarm-bar-axis" aria-hidden="true"><span>0</span><span>220</span></div>
+<dl class="swarm-bar-rows">
+<div class="swarm-bar-row"><dt>Sprint</dt><dd>
+<span class="swarm-bar-track" aria-hidden="true"><span style="--value:77.891%"></span></span>
+<span data-i18n="swarm_energy_value_1_0" class="swarm-bar-value">171,36</span>
+</dd></div>
+<div class="swarm-bar-row"><dt>Eco Drive</dt><dd>
+<span class="swarm-bar-track" aria-hidden="true"><span style="--value:91.200%"></span></span>
+<span data-i18n="swarm_energy_value_1_1" class="swarm-bar-value">200,64</span>
+</dd></div>
+</dl></div>
+<p data-i18n="swarm_energy_reading" class="swarm-benchmark-reading">Eco Drive estime le coût d’une mission. Dans ce scénario, il livre moins de commandes et consomme davantage au total, ce qui illustre l’intérêt de mesurer les effets sur l’ensemble de la flotte.</p>
+</figure>
+</div>
+<p data-i18n="swarm_arena_rounding" class="swarm-note">Les graphiques utilisent les valeurs des benchmarks archivés. Le rapport affiché dans les captures arrondit certaines métriques.</p>
+<aside class="swarm-evidence">
+<h4 data-i18n="swarm_arena_replay_title">Reproductibilité du rejeu</h4>
+<p data-i18n="swarm_arena_replay">Le duel Priority First contre Priority First a reproduit toutes les lignes du rapport au rejeu. Ce contrôle aide à distinguer un effet de stratégie d’un changement dans les conditions d’expérience.</p>
+<a data-i18n="swarm_arena_docs" href="https://github.com/ThileepanEdvin/SWARM-Warehouse-Intelligence/blob/9dd3541/ARENA.md" target="_blank" rel="noopener noreferrer">Documentation Arena et protocole complet ↗</a>
+</aside>
+</div></section>
+<section class="section case-section section-alt" id="analytics">
+<div class="container">
+<div class="section-heading">
+<h3 data-i18n="swarm_analytics">Des événements du moteur à la décision</h3>
+<p data-i18n="swarm_analytics_lead" class="section-subtitle">Réservations, prélèvements, déplacements, incidents et consommation énergétique produisent les données que le tableau de bord agrège.</p>
+</div>
+<ol class="swarm-process">
+<li data-i18n="swarm_analytics_flow_1">Événements du moteur</li>
+<li data-i18n="swarm_analytics_flow_2">Données de simulation</li>
+<li data-i18n="swarm_analytics_flow_3">Agrégations et calculs</li>
+<li data-i18n="swarm_analytics_flow_4">Indicateurs de performance</li>
+<li data-i18n="swarm_analytics_flow_5">Analyse et décision</li>
+</ol>
+<div class="swarm-data-figures">
+<figure class="swarm-frame">
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/08_Analytics_Data/01_Analytics_apres_charge_reelle.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/08_Analytics_Data/01_Analytics_apres_charge_reelle.webp" width="1920" height="1533" alt="Tableau de bord Analytics" data-i18n-alt="swarm_overview_kpi_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_overview_kpi_title">Tableau de bord Analytics</h4>
+<p data-i18n="swarm_overview_kpi_caption">Le tableau de bord suit notamment les délais, distances, coûts, recettes, énergie et évolution des livraisons. La capture montre une simulation de 25 commandes terminées.</p>
+</figcaption></figure>
+<figure class="swarm-frame">
+<a class="case-shot" href="assets/images/SWARM_Portfolio_Assets/08_Analytics_Data/02_Journal_evenements_operationnels.webp" target="_blank" rel="noopener noreferrer" data-image-zoom>
+<img src="assets/images/SWARM_Portfolio_Assets/08_Analytics_Data/02_Journal_evenements_operationnels.webp" width="1920" height="1080" alt="Journal opérationnel" data-i18n-alt="swarm_operation_log_alt" loading="lazy" decoding="async">
+</a>
+<figcaption class="case-caption">
+<h4 data-i18n="swarm_operation_log_title">Journal opérationnel</h4>
+<p data-i18n="swarm_operation_log_caption">Le journal permet de remonter des indicateurs aux événements et aux décisions produits par le moteur.</p>
+</figcaption></figure>
+</div>
+<p data-i18n="swarm_analytics_limit" class="swarm-note">Les indicateurs proviennent des opérations du simulateur, des déplacements aux livraisons. L’historique est borné et couvre une fenêtre d’observation locale.</p>
+</div></section>
+</section>
+<section class="swarm-chapter" id="validation" aria-labelledby="swarm-heading-validation">
+<header class="swarm-chapter-heading"><div class="container">
+<h2 data-i18n="swarm_validation_chapter" id="swarm-heading-validation">Validation et bilan</h2>
+<a data-i18n="swarm_back_contents" href="#swarm-sommaire" class="swarm-back">Sommaire ↑</a>
+</div></header>
+<section class="section case-section section-alt" id="tests-fiabilite">
+<div class="container">
+<div class="section-heading">
+<h3 data-i18n="swarm_tests-fiabilite">Tests, fiabilité et validation</h3>
+</div>
+<p data-i18n="swarm_test_provenance" class="swarm-note">Les chiffres ci-dessous proviennent des exécutions archivées du 9 octobre 2026 pour la révision 9dd3541. Ils documentent la validation du simulateur.</p>
+<ul class="swarm-cards swarm-entities" role="list">
+<li class="info-card">
+<h4 data-i18n="swarm_test_1">Vitest · 113 tests</h4>
+<p data-i18n="swarm_test_1_text">Neuf suites ont couvert le moteur, A*, les commandes, les stocks, les autorisations, les incidents, la persistance et les stratégies.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_test_2">Playwright · 30 tests</h4>
+<p data-i18n="swarm_test_2_text">Six fichiers Chromium ont couvert les interactions, commandes, approvisionnements, incidents, duels Arena, sauvegardes et parcours responsive.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_test_3">Validation statique</h4>
+<p data-i18n="swarm_test_3_text">Contrôle TypeScript, ESLint après correction et build de production Vite réussis.</p>
+</li>
+</ul>
+<h4 data-i18n="swarm_load_title" class="swarm-subheading">Test de saturation sur une configuration déterminée</h4>
+<dl class="swarm-stats">
+<div>
+<dt data-i18n="swarm_load_1">Robots</dt>
+<dd class="swarm-stat-value"><strong>24</strong></dd></div>
+<div>
+<dt data-i18n="swarm_load_2">Commandes achevées sur 112</dt>
+<dd class="swarm-stat-value"><strong>112</strong></dd></div>
+<div>
+<dt data-i18n="swarm_load_3">Ticks de simulation</dt>
+<dd class="swarm-stat-value"><strong>1 000</strong></dd></div>
+<div>
+<dt data-i18n="swarm_load_4">Secondes simulées</dt>
+<dd class="swarm-stat-value"><strong>500</strong></dd></div>
+<div>
+<dt data-i18n="swarm_load_5">Réservation résiduelle</dt>
+<dd class="swarm-stat-value"><strong>0</strong></dd></div>
+</dl>
+<p data-i18n="swarm_load_check" class="swarm-note">Le scénario vérifie aussi l’unicité des positions à chaque tick. Ces résultats portent sur la cohérence du simulateur dans la configuration testée.</p>
+<h4 data-i18n="swarm_reliability_title" class="swarm-subheading">Garanties vérifiées</h4>
+<ul class="swarm-list-columns">
+<li data-i18n="swarm_reliability_1">Validation des entrées et contrôle des références.</li>
+<li data-i18n="swarm_reliability_2">Protection des réservations et conservation des colis pendant les incidents.</li>
+<li data-i18n="swarm_reliability_3">Gestion des erreurs de sauvegarde et vérification du JSON restauré.</li>
+<li data-i18n="swarm_reliability_4">Reproductibilité des expériences et séparation du moteur et de l’affichage.</li>
+</ul>
+<div class="swarm-evidence-links">
+<a data-i18n="swarm_archived_tests" href="https://github.com/ThileepanEdvin/SWARM-Warehouse-Intelligence/tree/9dd3541/captures/tests" target="_blank" rel="noopener noreferrer">Rapports archivés sur GitHub ↗</a>
+<a data-i18n="swarm_validation_docs" href="https://github.com/ThileepanEdvin/SWARM-Warehouse-Intelligence/blob/9dd3541/VALIDATION.md" target="_blank" rel="noopener noreferrer">Synthèse de validation ↗</a>
+</div>
+</div></section>
+<section class="section case-section" id="bilan">
+<div class="container">
+<div class="section-heading">
+<h3 data-i18n="swarm_bilan">Bilan personnel et perspectives</h3>
+</div>
+<div class="case-prose">
+<p data-i18n="swarm_takeaway_1">SWARM m’a permis de concevoir un système qui associe simulation, règles métier, algorithmique et analyse de données. J’ai appris à raisonner sur plusieurs contraintes qui interagissent, du stock et des autorisations à l’autonomie, à la circulation et aux urgences.</p>
+<p data-i18n="swarm_takeaway_2">Arena m’a montré l’importance de mesurer les stratégies dans des conditions comparables. Le pilotage avec Codex m’a appris à exprimer des besoins précis, à arbitrer entre évolutions et à examiner les résultats avec un regard critique.</p>
+</div>
+<ul class="swarm-cards swarm-entities" role="list">
+<li class="info-card">
+<h4 data-i18n="swarm_skill_1">Analyse et conception</h4>
+<p data-i18n="swarm_skill_1_text">Analyse des besoins, règles métier, modélisation et conception de systèmes d’information.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_skill_2">Algorithmique</h4>
+<p data-i18n="swarm_skill_2_text">A*, heuristiques, affectation de ressources, contraintes et simulation.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_skill_3">Data et expérimentation</h4>
+<p data-i18n="swarm_skill_3_text">Calcul d’indicateurs, comparaisons, reproductibilité et interprétation.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_skill_4">Fiabilité</h4>
+<p data-i18n="swarm_skill_4_text">Validation des données, tests, incidents et contrôle de cohérence.</p>
+</li>
+<li class="info-card">
+<h4 data-i18n="swarm_skill_5">Développement assisté par IA</h4>
+<p data-i18n="swarm_skill_5_text">Formalisation des exigences, pilotage de l’agent, arbitrages, qualité et amélioration continue.</p>
+</li>
+</ul>
+<h4 data-i18n="swarm_future" class="swarm-subheading">Pistes d’évolution du prototype</h4>
+<p data-i18n="swarm_future_scope" class="swarm-note">Aujourd’hui, SWARM fonctionne localement sur des données synthétiques et ses robots sont simulés. Les pistes suivantes concernent de futures versions.</p>
+<ul class="swarm-list-columns">
+<li data-i18n="swarm_future_options_1">Intégrer PostgreSQL et historiser les mouvements et événements.</li>
+<li data-i18n="swarm_future_options_2">Créer une API backend indépendante et alimenter un outil décisionnel.</li>
+<li data-i18n="swarm_future_options_3">Optimiser la coordination et tester des plans d’entrepôt plus complexes.</li>
+<li data-i18n="swarm_future_options_4">Étudier une éventuelle intégration de données logistiques réelles.</li>
+</ul>
+<div class="hero-actions">
+<a data-i18n="swarm_projects" href="index.html#projets" class="btn btn-primary">Retour aux projets</a>
+<a data-i18n="swarm_contact" href="index.html#contact" class="btn btn-secondary">Me contacter</a>
+</div>
+</div></section>
+</section>
+<nav class="project-pager" aria-label="Navigation des projets" data-i18n-label="navProjects"><div class="container">
+<a data-i18n="swarm_previous_climat" href="climat-fitness.html" class="pager-link">← Climat Fitness</a>
+<a data-i18n="swarm_next_stage" href="stage.html" class="pager-link">Stage AP-HP →</a>
+</div></nav>
+</main>
+<footer class="site-footer">
+  <div class="container footer-container">
+    <p>© 2026 Thileepan Edvin — Portfolio</p>
+    <a href="index.html#projets" data-i18n="navPortfolio">Projets</a>
+  </div>
+</footer>
+</body>
+</html>

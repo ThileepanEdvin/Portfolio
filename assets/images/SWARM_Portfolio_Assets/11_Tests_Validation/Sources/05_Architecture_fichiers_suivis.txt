@@ -1,0 +1,18 @@
+Architecture · fichiers suivis
+Source : git ls-tree -r --name-only HEAD · sélection de chemins réels
+Sélection des points d’entrée et des modules métier, pas une liste exhaustive.
+
+playwright.config.ts
+scripts/arena-benchmark.mjs
+src/App.tsx
+src/Warehouse.tsx
+src/arenaStrategies.ts
+src/copilot.ts
+src/duel.ts
+src/engine.ts
+src/labSession.ts
+src/operations.ts
+src/pathfinding.ts
+src/persistence.ts
+src/supply.ts
+tests/arena.spec.ts

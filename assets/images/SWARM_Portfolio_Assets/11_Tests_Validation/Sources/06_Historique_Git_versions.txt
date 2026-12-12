@@ -1,0 +1,16 @@
+Historique Git · points de restauration
+Source : git log --all --format=%h %as %d %s
+Historique du dépôt local examiné pendant cette campagne. Noms et adresses d’auteur non affichés.
+
+9dd3541 2026-10-09  (HEAD -> main, origin/main, origin/HEAD)
+    docs: add final Codex screenshot for TP3 evidence
+1272000 2026-10-09 
+    docs: finalize TP3 screenshots and validation evidence
+855c5cf 2026-10-09 
+    Finalize SWARM with advanced Arena and French project documentation
+579a1e9 2026-10-09  (tag: restore/swarm-1.4-before-arena, master)
+    Restore point: stable SWARM 1.4 before advanced Arena
+6b05bf0 2026-10-09  (tag: restore/swarm-1.3-before-supply)
+    Restore point: SWARM 1.3 before simplified supply workflow
+fbfda91 2026-10-09  (tag: restore/swarm-1.2-before-ux)
+    Restore point: SWARM 1.2 before map-first UX

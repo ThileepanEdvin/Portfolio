@@ -1,0 +1,21 @@
+Playwright · parcours Chromium
+Source : captures/tests/playwright.txt
+30 tests réussis · 3 workers · exécution archivée du 9 octobre 2026.
+
+> swarm-warehouse@1.4.0 test:e2e
+> playwright test --workers=3 --reporter=list,json
+
+[WebServer] (node:11372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 30 tests using 3 workers
+
+  ok 25 [chromium] › tests\supply.spec.ts:13:1 › visible validation refuses insufficient stock and invalid quantities; shelf settings do not supply stock (2.6s)
+  ok 26 [chromium] › tests\supply.spec.ts:16:1 › new product supply and Copilot use the same large-quantity workflow on mobile (2.1s)
+  ok 22 [chromium] › tests\ux.spec.ts:9:1 › six-step presentation: map stock, automatic stock, location, robot rules, real delivery and paid Lab repair (24.4s)
+  ok 27 [chromium] › tests\ux.spec.ts:17:1 › map multi-selection can cancel without changes, then persists only confirmed locations (2.6s)
+  ok 28 [chromium] › tests\ux.spec.ts:20:1 › Lab exposes relevant parameters only, selects a free cell and keeps separate incident resolutions across navigation (2.2s)
+  ok 29 [chromium] › tests\ux.spec.ts:23:1 › new map workspaces and Copilot remain readable at laptop and mobile sizes (3.0s)
+  ok 30 [chromium] › tests\ux.spec.ts:27:1 › fleet actions follow real availability, charge repairs once and reactivate administrative suspension (1.8s)
+
+  30 passed (2.1m)

@@ -1,0 +1,1038 @@
+{
+  "browserVersions": [
+    "158.0.4370.61"
+  ],
+  "revision": "9dd3541341e675614b66a5a608c56f032288277f",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "observations": {
+    "analytics": {
+      "tick": 174,
+      "commandes": 25,
+      "tempsMoyen": 47.88,
+      "throughput": 1034.4827586206895,
+      "distance": 634,
+      "energie": 98.22000000000101,
+      "depenses": 22.716000000000843,
+      "recettes": 5240,
+      "samples": 8,
+      "events": 77
+    },
+    "lab": {
+      "avantPrelevement": {
+        "robot": "R001",
+        "mission": "O055",
+        "reserveAvant": 1,
+        "reserveApres": 0,
+        "reparation": 90
+      },
+      "avecColis": {
+        "robot": "R001",
+        "mission": "O071",
+        "colisEnPanne": 1,
+        "etatApresReparation": "carrying",
+        "reparation": 90
+      }
+    },
+    "recharge": {
+      "robot": "R003",
+      "batterie": 12.04000000000001,
+      "etat": "charging"
+    },
+    "configuration": {
+      "initial": {
+        "budget": 12500,
+        "robots": 6,
+        "tiles": 47
+      },
+      "final": {
+        "budget": 9710,
+        "robots": 7,
+        "tiles": 51
+      },
+      "restaurationIdentique": true
+    },
+    "commande": {
+      "id": "O060",
+      "robot": "R001",
+      "initial": {
+        "stock": 100,
+        "revenue": 0,
+        "budget": 11700
+      },
+      "reservation": {
+        "stock": 100,
+        "reserved": 1,
+        "cargo": 0
+      },
+      "dechargement": {
+        "tick": 27,
+        "etat": "unloading",
+        "cargo": 1
+      },
+      "transport": {
+        "stock": 99,
+        "reserved": 1,
+        "cargo": 1,
+        "delivered": 0
+      },
+      "final": {
+        "stock": 90,
+        "revenue": 120,
+        "delivered": 10,
+        "assignments": 10,
+        "tick": 444
+      }
+    },
+    "permissions": {
+      "robotRestreint": "R001",
+      "produit": "FANTA",
+      "quantity": 3,
+      "livrees": 3,
+      "robots": [
+        "R002",
+        "R003",
+        "R004"
+      ]
+    },
+    "approvisionnement": {
+      "fanta": [
+        [
+          "A-2",
+          30
+        ],
+        [
+          "A-3",
+          30
+        ],
+        [
+          "A-4",
+          5
+        ]
+      ],
+      "plan": "Coût d’approvisionnement : 360 €\n\nEmplacements retenus :\n\nA-2 · 10 unités\nA-3 · 30 unités\nA-4 · 5 unités",
+      "sandbox": {
+        "quantite": 12,
+        "budgetAvant": 11180,
+        "budgetApres": 11180,
+        "coutNonDebite": 96
+      }
+    },
+    "copilot": {
+      "commandeApresConfirmation": {
+        "sku": "COCA",
+        "quantite": 5,
+        "priorite": 3
+      },
+      "etatInchangeApresRefus": true
+    },
+    "arena": [
+      {
+        "key": "urgences",
+        "preset": "urgent",
+        "count": 100,
+        "ticks": 120,
+        "a": "nearest",
+        "b": "priority",
+        "label": "Sprint / Priority First",
+        "seconds": 60,
+        "winner": "PRIORITY FIRST remporte ce scénario",
+        "rows": [
+          [
+            "Préparation moyenne des urgences",
+            "0.0 s",
+            "37.8 s",
+            "Non comparable"
+          ],
+          [
+            "Batteries critiques (≤ 15 %)",
+            "0",
+            "0",
+            "Égalité"
+          ],
+          [
+            "Robots en panne",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Commandes urgentes livrées",
+            "0",
+            "32",
+            "PRIORITY FIRST"
+          ],
+          [
+            "Équité des livraisons (Jain)",
+            "98.7 %",
+            "99.2 %",
+            "PRIORITY FIRST"
+          ],
+          [
+            "Colis livrés",
+            "30",
+            "32",
+            "—"
+          ],
+          [
+            "Robots en recharge",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Commandes en attente",
+            "64",
+            "64",
+            "—"
+          ],
+          [
+            "Commandes restantes (attente, cours, blocage)",
+            "70",
+            "68",
+            "—"
+          ],
+          [
+            "Robots occupés",
+            "6",
+            "4",
+            "—"
+          ],
+          [
+            "Missions impossibles / bloquées",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Commandes terminées",
+            "30",
+            "32",
+            "PRIORITY FIRST"
+          ],
+          [
+            "Distance parcourue",
+            "458 m",
+            "440 m",
+            "PRIORITY FIRST"
+          ],
+          [
+            "Énergie consommée",
+            "72.6 unités",
+            "69.9 unités",
+            "PRIORITY FIRST"
+          ],
+          [
+            "Préparation moyenne",
+            "37.1 s",
+            "37.8 s",
+            "SPRINT"
+          ],
+          [
+            "Temps d’attente cumulé",
+            "4.5 s",
+            "7.5 s",
+            "—"
+          ],
+          [
+            "Robots bloqués / en attente / en panne",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Coût de fonctionnement",
+            "1.83 €",
+            "1.76 €",
+            "—"
+          ]
+        ]
+      },
+      {
+        "key": "energie",
+        "preset": "energy",
+        "count": 50,
+        "ticks": 240,
+        "a": "nearest",
+        "b": "eco",
+        "label": "Sprint / Eco Drive",
+        "seconds": 120,
+        "winner": "SPRINT remporte ce scénario",
+        "rows": [
+          [
+            "Préparation moyenne des urgences",
+            "62.0 s",
+            "56.0 s",
+            "ECO DRIVE"
+          ],
+          [
+            "Batteries critiques (≤ 15 %)",
+            "0",
+            "0",
+            "Égalité"
+          ],
+          [
+            "Robots en panne",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Commandes urgentes livrées",
+            "7",
+            "5",
+            "SPRINT"
+          ],
+          [
+            "Équité des livraisons (Jain)",
+            "94.0 %",
+            "90.6 %",
+            "SPRINT"
+          ],
+          [
+            "Colis livrés",
+            "38",
+            "25",
+            "—"
+          ],
+          [
+            "Robots en recharge",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Commandes en attente",
+            "29",
+            "34",
+            "—"
+          ],
+          [
+            "Commandes restantes (attente, cours, blocage)",
+            "32",
+            "39",
+            "—"
+          ],
+          [
+            "Robots occupés",
+            "6",
+            "6",
+            "—"
+          ],
+          [
+            "Missions impossibles / bloquées",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Commandes terminées",
+            "18",
+            "11",
+            "SPRINT"
+          ],
+          [
+            "Distance parcourue",
+            "1115 m",
+            "1218 m",
+            "SPRINT"
+          ],
+          [
+            "Énergie consommée",
+            "171.4 unités",
+            "200.6 unités",
+            "SPRINT"
+          ],
+          [
+            "Préparation moyenne",
+            "64.9 s",
+            "66.8 s",
+            "SPRINT"
+          ],
+          [
+            "Temps d’attente cumulé",
+            "3.5 s",
+            "2.0 s",
+            "—"
+          ],
+          [
+            "Robots bloqués / en attente / en panne",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Coût de fonctionnement",
+            "4.46 €",
+            "4.87 €",
+            "—"
+          ]
+        ]
+      },
+      {
+        "key": "autonomie",
+        "preset": "batteries",
+        "count": 50,
+        "ticks": 240,
+        "a": "balanced",
+        "b": "guardian",
+        "label": "Smart Balance / Battery Guardian",
+        "seconds": 120,
+        "winner": "SMART BALANCE remporte ce scénario",
+        "rows": [
+          [
+            "Préparation moyenne des urgences",
+            "52.4 s",
+            "53.9 s",
+            "SMART BALANCE"
+          ],
+          [
+            "Batteries critiques (≤ 15 %)",
+            "0",
+            "0",
+            "Égalité"
+          ],
+          [
+            "Robots en panne",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Commandes urgentes livrées",
+            "8",
+            "8",
+            "Égalité"
+          ],
+          [
+            "Équité des livraisons (Jain)",
+            "92.0 %",
+            "92.5 %",
+            "BATTERY GUARDIAN"
+          ],
+          [
+            "Colis livrés",
+            "56",
+            "55",
+            "—"
+          ],
+          [
+            "Robots en recharge",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Commandes en attente",
+            "21",
+            "22",
+            "—"
+          ],
+          [
+            "Commandes restantes (attente, cours, blocage)",
+            "24",
+            "25",
+            "—"
+          ],
+          [
+            "Robots occupés",
+            "5",
+            "5",
+            "—"
+          ],
+          [
+            "Missions impossibles / bloquées",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Commandes terminées",
+            "26",
+            "25",
+            "SMART BALANCE"
+          ],
+          [
+            "Distance parcourue",
+            "828 m",
+            "841 m",
+            "SMART BALANCE"
+          ],
+          [
+            "Énergie consommée",
+            "127.9 unités",
+            "122.5 unités",
+            "BATTERY GUARDIAN"
+          ],
+          [
+            "Préparation moyenne",
+            "66.0 s",
+            "64.0 s",
+            "BATTERY GUARDIAN"
+          ],
+          [
+            "Temps d’attente cumulé",
+            "10.0 s",
+            "7.0 s",
+            "—"
+          ],
+          [
+            "Robots bloqués / en attente / en panne",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Coût de fonctionnement",
+            "7.30 €",
+            "7.29 €",
+            "—"
+          ]
+        ]
+      },
+      {
+        "key": "equite",
+        "preset": "fleet",
+        "count": 100,
+        "ticks": 600,
+        "a": "nearest",
+        "b": "fairness",
+        "label": "Sprint / Fleet Fairness",
+        "seconds": 300,
+        "winner": "SPRINT remporte ce scénario",
+        "rows": [
+          [
+            "Préparation moyenne des urgences",
+            "93.0 s",
+            "96.5 s",
+            "SPRINT"
+          ],
+          [
+            "Batteries critiques (≤ 15 %)",
+            "0",
+            "0",
+            "Égalité"
+          ],
+          [
+            "Robots en panne",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Commandes urgentes livrées",
+            "41",
+            "41",
+            "Égalité"
+          ],
+          [
+            "Équité des livraisons (Jain)",
+            "99.8 %",
+            "99.7 %",
+            "SPRINT"
+          ],
+          [
+            "Colis livrés",
+            "100",
+            "100",
+            "—"
+          ],
+          [
+            "Robots en recharge",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Commandes en attente",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Commandes restantes (attente, cours, blocage)",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Robots occupés",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Missions impossibles / bloquées",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Commandes terminées",
+            "100",
+            "100",
+            "Égalité"
+          ],
+          [
+            "Distance parcourue",
+            "1204 m",
+            "1248 m",
+            "SPRINT"
+          ],
+          [
+            "Énergie consommée",
+            "184.9 unités",
+            "193.6 unités",
+            "SPRINT"
+          ],
+          [
+            "Préparation moyenne",
+            "92.6 s",
+            "95.8 s",
+            "SPRINT"
+          ],
+          [
+            "Temps d’attente cumulé",
+            "9.0 s",
+            "23.5 s",
+            "—"
+          ],
+          [
+            "Robots bloqués / en attente / en panne",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Coût de fonctionnement",
+            "4.82 €",
+            "4.99 €",
+            "—"
+          ]
+        ]
+      },
+      {
+        "key": "rejeu",
+        "preset": "urgent",
+        "count": 25,
+        "ticks": 120,
+        "a": "priority",
+        "b": "priority",
+        "label": "Priority First / Priority First",
+        "seconds": 60,
+        "winner": "Égalité sur les critères de résultat",
+        "rows": [
+          [
+            "Préparation moyenne des urgences",
+            "18.8 s",
+            "18.8 s",
+            "Égalité"
+          ],
+          [
+            "Batteries critiques (≤ 15 %)",
+            "0",
+            "0",
+            "Égalité"
+          ],
+          [
+            "Robots en panne",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Commandes urgentes livrées",
+            "8",
+            "8",
+            "Égalité"
+          ],
+          [
+            "Équité des livraisons (Jain)",
+            "99.2 %",
+            "99.2 %",
+            "Égalité"
+          ],
+          [
+            "Colis livrés",
+            "25",
+            "25",
+            "—"
+          ],
+          [
+            "Robots en recharge",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Commandes en attente",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Commandes restantes (attente, cours, blocage)",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Robots occupés",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Missions impossibles / bloquées",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Commandes terminées",
+            "25",
+            "25",
+            "Égalité"
+          ],
+          [
+            "Distance parcourue",
+            "348 m",
+            "348 m",
+            "Égalité"
+          ],
+          [
+            "Énergie consommée",
+            "55.8 unités",
+            "55.8 unités",
+            "Égalité"
+          ],
+          [
+            "Préparation moyenne",
+            "31.5 s",
+            "31.5 s",
+            "Égalité"
+          ],
+          [
+            "Temps d’attente cumulé",
+            "6.5 s",
+            "6.5 s",
+            "—"
+          ],
+          [
+            "Robots bloqués / en attente / en panne",
+            "0",
+            "0",
+            "—"
+          ],
+          [
+            "Coût de fonctionnement",
+            "1.39 €",
+            "1.39 €",
+            "—"
+          ]
+        ],
+        "rejeuIdentique": true
+      }
+    ],
+    "arenaEntrepotInchange": true,
+    "validation": {
+      "freshRun": false,
+      "vitest": 113,
+      "playwright": 30,
+      "build": 0,
+      "typecheck": 0,
+      "eslint": 0
+    },
+    "hero": {
+      "robot": "R001",
+      "commandes": 5,
+      "charge": 1
+    },
+    "detourConfirme": {
+      "robot": "R001",
+      "mission": "O058",
+      "obstacle": {
+        "colonne": 7,
+        "ligne": 7
+      },
+      "avant": {
+        "tick": 1,
+        "destination": {
+          "x": 16,
+          "y": 12
+        },
+        "chemin": [
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 5,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 7,
+            "y": 6
+          },
+          {
+            "x": 8,
+            "y": 6
+          },
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 10,
+            "y": 6
+          },
+          {
+            "x": 11,
+            "y": 6
+          },
+          {
+            "x": 12,
+            "y": 6
+          },
+          {
+            "x": 13,
+            "y": 6
+          },
+          {
+            "x": 14,
+            "y": 6
+          },
+          {
+            "x": 15,
+            "y": 6
+          },
+          {
+            "x": 16,
+            "y": 6
+          },
+          {
+            "x": 16,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 8
+          },
+          {
+            "x": 16,
+            "y": 9
+          },
+          {
+            "x": 16,
+            "y": 10
+          },
+          {
+            "x": 16,
+            "y": 11
+          },
+          {
+            "x": 16,
+            "y": 12
+          }
+        ]
+      },
+      "apres": {
+        "tick": 2,
+        "destination": {
+          "x": 16,
+          "y": 12
+        },
+        "chemin": [
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 4,
+            "y": 7
+          },
+          {
+            "x": 4,
+            "y": 8
+          },
+          {
+            "x": 4,
+            "y": 9
+          },
+          {
+            "x": 4,
+            "y": 10
+          },
+          {
+            "x": 5,
+            "y": 10
+          },
+          {
+            "x": 6,
+            "y": 10
+          },
+          {
+            "x": 7,
+            "y": 10
+          },
+          {
+            "x": 8,
+            "y": 10
+          },
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 10,
+            "y": 10
+          },
+          {
+            "x": 11,
+            "y": 10
+          },
+          {
+            "x": 12,
+            "y": 10
+          },
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 10
+          },
+          {
+            "x": 15,
+            "y": 10
+          },
+          {
+            "x": 16,
+            "y": 10
+          },
+          {
+            "x": 16,
+            "y": 11
+          },
+          {
+            "x": 16,
+            "y": 12
+          }
+        ],
+        "ancienChemin": [
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 5,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 7,
+            "y": 6
+          },
+          {
+            "x": 8,
+            "y": 6
+          },
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 10,
+            "y": 6
+          },
+          {
+            "x": 11,
+            "y": 6
+          },
+          {
+            "x": 12,
+            "y": 6
+          },
+          {
+            "x": 13,
+            "y": 6
+          },
+          {
+            "x": 14,
+            "y": 6
+          },
+          {
+            "x": 15,
+            "y": 6
+          },
+          {
+            "x": 16,
+            "y": 6
+          },
+          {
+            "x": 16,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 8
+          },
+          {
+            "x": 16,
+            "y": 9
+          },
+          {
+            "x": 16,
+            "y": 10
+          },
+          {
+            "x": 16,
+            "y": 11
+          },
+          {
+            "x": 16,
+            "y": 12
+          }
+        ]
+      },
+      "poursuite": {
+        "tick": 26,
+        "cargo": 1
+      }
+    }
+  }
+}

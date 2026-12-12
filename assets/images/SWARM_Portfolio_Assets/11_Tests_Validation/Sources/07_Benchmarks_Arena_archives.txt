@@ -1,0 +1,19 @@
+Benchmarks Arena · mesures historiques
+Source : artifacts/arena-benchmarks.json · projection des champs A et B
+Quatre scénarios archivés en octobre. Les duels de la campagne sont documentés séparément.
+
+batteries · 50 commandes · 120 s · nearest / guardian
+  Complètes 26 / 25   Urgentes 8 / 8
+  Énergie 123.60 / 122.46   Jain 92.83 % / 92.51 %
+
+urgent · 100 commandes · 60 s · nearest / priority
+  Complètes 30 / 32   Urgentes 0 / 32
+  Énergie 72.60 / 69.90   Jain 98.68 % / 99.22 %
+
+energy · 50 commandes · 120 s · nearest / eco
+  Complètes 18 / 11   Urgentes 7 / 5
+  Énergie 171.36 / 200.64   Jain 94.01 % / 90.58 %
+
+fleet · 100 commandes · 300 s · nearest / fairness
+  Complètes 100 / 100   Urgentes 41 / 41
+  Énergie 184.92 / 193.56   Jain 99.80 % / 99.68 %
