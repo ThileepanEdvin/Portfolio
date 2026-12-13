@@ -259,3 +259,121 @@
   });
   dialog.addEventListener("close", () => opener?.focus());
 })();
+
+/* Paillettes du curseur : effet léger, uniquement sur les fonds libres. */
+(() => {
+  const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const root = document.documentElement;
+  const background = 'body, main, main section, main .container, main .hero-grid, main .hero-text, main .about-grid, main .contact-grid, main .projects-list, main .skills-grid, main .case-reading, main .case-subsection, main .project-gallery';
+  const protectedContent = 'a, button, input, textarea, select, label, [role="button"], [contenteditable], [data-carousel], [data-profile-gallery], header, footer, nav, article, aside, figure, dialog, .text-card, .info-card, .skill-card, .project-row, .hero-feature, .swarm-frame, .swarm-stats, .tags, .hero-tags, .contact-card';
+  const MAX_PARTICLES = 48;
+  let canvas, ctx, width = 0, height = 0, frame = 0;
+  let particles = [];
+  let lastTime = -Infinity, lastX = -Infinity, lastY = -Infinity;
+  let theme, colors;
+
+  function isBackground(element) {
+    return !!element && element.matches(background) && !element.closest(protectedContent);
+  }
+  function freeAt(x, y, margin = 0) {
+    if (!isBackground(document.elementFromPoint(x, y))) return false;
+    if (!margin) return true;
+    return [[-margin, 0], [margin, 0], [0, -margin], [0, margin]].every(
+      ([dx, dy]) => isBackground(document.elementFromPoint(x + dx, y + dy))
+    );
+  }
+  function resize() {
+    if (!canvas) return;
+    clear();
+    const scale = Math.min(window.devicePixelRatio || 1, 1.5);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  }
+  function init() {
+    if (canvas) return true;
+    canvas = document.createElement('canvas');
+    ctx = canvas.getContext('2d');
+    if (!ctx) { canvas = null; return false; }
+    canvas.className = 'cursor-sparkles';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.append(canvas);
+    resize();
+    return true;
+  }
+  function clear() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    particles = [];
+    if (ctx) ctx.clearRect(0, 0, width, height);
+    lastTime = -Infinity;
+    lastX = lastY = -Infinity;
+  }
+  function palette() {
+    const current = root.dataset.theme;
+    if (!colors || current !== theme) {
+      theme = current;
+      const style = getComputedStyle(root);
+      colors = [style.getPropertyValue('--sparkle-color').trim() || (current === 'dark' ? '#fff' : '#244e87'),
+        style.getPropertyValue('--sparkle-accent').trim() || (current === 'dark' ? '#a9e1f7' : '#397bb3')];
+    }
+    return colors;
+  }
+  function render(now) {
+    frame = 0;
+    if (!enabled.matches || document.hidden || document.querySelector('dialog[open]')) { clear(); return; }
+    ctx.clearRect(0, 0, width, height);
+    const shades = palette();
+    particles = particles.filter(p => now - p.birth < p.life);
+    for (const p of particles) {
+      const t = Math.max(0, (now - p.birth) / p.life);
+      const alpha = p.alpha * Math.min(1, t * 9 + .2) * (1 - t) ** 1.35;
+      const r = p.size * (1 - .5 * t);
+      const x = p.x, y = p.y - t * 3;
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = shades[p.color];
+      ctx.beginPath();
+      if (p.star) {
+        ctx.moveTo(x, y - r);
+        ctx.quadraticCurveTo(x + r * .19, y - r * .19, x + r, y);
+        ctx.quadraticCurveTo(x + r * .19, y + r * .19, x, y + r);
+        ctx.quadraticCurveTo(x - r * .19, y + r * .19, x - r, y);
+        ctx.quadraticCurveTo(x - r * .19, y - r * .19, x, y - r);
+        ctx.closePath();
+      } else {
+        ctx.arc(x, y, r * .48, 0, Math.PI * 2);
+      }
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (particles.length) frame = requestAnimationFrame(render);
+  }
+  document.addEventListener('pointermove', event => {
+    if (!enabled.matches || event.pointerType !== 'mouse' || event.buttons || document.hidden || document.querySelector('dialog[open]')) { if (particles.length) clear(); return; }
+    if (!isBackground(event.target)) { if (particles.length) clear(); return; }
+    const now = performance.now(), x = event.clientX, y = event.clientY;
+    if (now - lastTime < 28 || Math.hypot(x - lastX, y - lastY) < 6) return;
+    lastTime = now; lastX = x; lastY = y;
+    if (!init()) return;
+    for (let i = 0; i < 3 && particles.length < MAX_PARTICLES; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 6 + Math.random() * 18;
+      const px = x + Math.cos(angle) * distance;
+      const py = y + Math.sin(angle) * distance;
+      if (!freeAt(px, py, 8)) continue;
+      particles.push({ x: px, y: py, birth: now, life: 360 + Math.random() * 260,
+        size: 1.5 + Math.random() * 2, star: Math.random() > .38,
+        alpha: .48 + Math.random() * .38, color: Math.random() > .7 ? 1 : 0 });
+    }
+    if (particles.length && !frame) frame = requestAnimationFrame(render);
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', clear, { passive: true });
+  window.addEventListener('blur', clear);
+  window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('scroll', () => { if (particles.length) clear(); }, { passive: true, capture: true });
+  document.addEventListener('visibilitychange', clear);
+  document.addEventListener('pointerdown', clear, { passive: true });
+  enabled.addEventListener('change', clear);
+})();

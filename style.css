@@ -787,3 +787,64 @@ a.project-row:is(:hover, :focus-visible) .project-link { color: var(--accent-hov
   .home-page .profile-dna-domains { gap: 7px; }
   .home-page .profile-dna-domains li { padding: 9px; font-size: .78rem; }
 }
+
+/* Thème clair — bleu doux renforcé, sans modifier le thème sombre. */
+:root:not([data-theme="dark"]) {
+  --canvas: #b0cce6;
+  --surface: #c3d9ee;
+  --surface-top: #ccdef0;
+  --subtle: #adcbe6;
+  --raised: #9ebfdf;
+  --line: #8baecf;
+  --line-strong: #6485ad;
+  --header: #b9d1e8;
+  --hero-edge: #91b7dc;
+  --hero-glow: #85b2db;
+  --spotlight: #b4d0e9;
+  --spotlight-end: #86acd3;
+  --photo-mat: #aecbe5;
+  --contact: #92b9de;
+  --muted: #263e58;
+  --accent: #193d6c;
+  --spotlight-muted: #233f66;
+  --accent-hover: #173863;
+  --logo-mat: #cbdff0;
+  --light-gradient-a: #bfd6eb;
+  --light-gradient-b: #accbe6;
+  --light-gradient-c: #96b9dc;
+}
+:root:not([data-theme="dark"]) body {
+  background: linear-gradient(120deg, var(--light-gradient-a), var(--light-gradient-b) 56%, var(--light-gradient-c));
+}
+:root:not([data-theme="dark"]) .section {
+  background: linear-gradient(115deg, var(--light-gradient-a), var(--light-gradient-b) 58%, var(--light-gradient-c));
+}
+:root:not([data-theme="dark"]) .section-alt {
+  background: linear-gradient(155deg, var(--light-gradient-b), var(--light-gradient-a) 56%, var(--light-gradient-c));
+}
+:root:not([data-theme="dark"]) :is(.hero, .project-hero) {
+  background: linear-gradient(115deg, var(--light-gradient-a), var(--light-gradient-b) 58%, var(--light-gradient-c));
+}
+:root:not([data-theme="dark"]) .contact-section {
+  background: radial-gradient(ellipse at 85% 0%, var(--contact), transparent 76%),
+    linear-gradient(125deg, var(--light-gradient-a), var(--light-gradient-b) 56%, var(--light-gradient-c));
+}
+:root:not([data-theme="dark"]) :is(.site-header, .site-footer, .case-contents, .swarm-chapter-heading, .swarm-local-index, .project-pager) {
+  background: linear-gradient(110deg, var(--surface), var(--subtle));
+}
+
+/* Paillettes du curseur : décoration indépendante du contenu. */
+:root { --sparkle-color: #244e87; --sparkle-accent: #397bb3; }
+[data-theme="dark"] { --sparkle-color: #ffffff; --sparkle-accent: #a9e1f7; }
+.cursor-sparkles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 7;
+  pointer-events: none;
+  user-select: none;
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-sparkles { display: none; }
+}
